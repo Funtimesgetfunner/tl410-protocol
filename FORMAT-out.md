@@ -220,10 +220,15 @@ controller walks the outline from the four ±`e3 01` records plus the opaque
 moves. Bytes that look like move opcodes in fixtures sit inside `c0`/padding
 and are not a polyline before `e2 02`.
 
+**Fixture parity (2026-12-13):** reskin of AutoLaser `rectangle.out` to 69×69 mm
+is **byte-identical** to AutoLaser `square69.out` body. Axis-aligned rectangles
+therefore need no path-move injection to match vendor exports.
+
 KizamuBeam therefore **clones a real AutoLaser body** (`reskin_rect_scaffold` +
 optional zeroed `c0`/`c5`) instead of emitting a minimal hand-built stream.
 Optional experimental `insert_path_moves_before_section_end` exists but is
-**not** on the default Start/Job path.
+**not** on the default job path. **Start remains disabled** until non-rect
+geometry encoding is proven (circle/triangle exports still missing).
 
 **Power / laser-on:** non-zero `c0` power slots and Start with S>0 are encoded to
 match AutoLaser exports and are **assumed correct but untested live** — shop

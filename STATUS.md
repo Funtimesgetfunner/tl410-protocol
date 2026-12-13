@@ -204,15 +204,24 @@ KB Start with S=0 proves transfer + Range geometry only — not a cut.
 
 ### Start disabled until real `.out` paths (TPR-9)
 
-KizamuBeam TopWisdom **Start is disabled** (UI + Rust). Today’s builder still
-reskins an AutoLaser **bounding-box rectangle scaffold** and can overlay max
-layer power — a tube-on Start would cut a full-power rectangle, not the design
-paths. Frame / Range / motion / “In Steuerung speichern” (upload without
-Start-tail) remain.
+KizamuBeam TopWisdom **Start is disabled** (UI + Rust). Frame / Range / motion /
+“In Steuerung speichern” (upload without Start-tail) remain.
 
-Needed AutoLaser file-only exports to finish path encoding (no tube):
-known **100×50 mm** rectangle; same shape at two speeds; same at two powers;
-circle or triangle. See “Next experiments” below.
+**Breakthrough (fixtures on disk, 2026-12-13):** AutoLaser **rectangle / square
+exports are extents-only**. `reskin_rect_scaffold(rectangle.out → 69×69)` is
+**byte-identical** to AutoLaser `square69.out` body (no `0x80`–`0x83` path moves).
+So for axis-aligned rectangles, “path encoding” **is** the ±`e3 01` extents +
+opaque scaffold — our builder already matches vendor files for that class.
+
+**Why Start stays off:** a non-rectangle design (circle, polyline, multi-shape)
+would still be emitted as a **bbox rect + max layer power** — tube-on would cut
+the box, not the art. Until we have AutoLaser exports of **non-rect** geometry
+(or a proven path-move writer), Start must not ship.
+
+Needed file-only exports (no tube) to close the remaining gap:
+- **100×50 mm** rectangle (parity / scale cross-check)
+- same shape at two speeds; same at two powers
+- **circle or triangle** (first look at non-extents geometry / `0x80`–`0x83`)
 
 Vendor `SendData.dll` decompile / proxy DLL artifacts are **not published** here
 (scrubbed from the tree and history).
