@@ -8,8 +8,9 @@ AutoLaser V3.5.4).
 SHA-256 of the reference file:
 `BE869317BA7141EB0FBD9E7D93782E471913F7472F8976BF7694EE9B3B42FB4B`
 
-Everything below was **predicted from the decompile and then confirmed** — it is
-observed, not inferred.
+Everything below was **predicted from SendData.dll RE** (vendor decompile **not
+published** in this repo) **and then confirmed** against fixtures — observed, not
+inferred.
 
 ---
 
@@ -150,7 +151,7 @@ and 9 are zero.
 Two identical non-zero values bracketing a pair of zeros - consistent with a
 per-axis extent or symmetric offset, but **not confirmed**.
 
-### Move opcodes (from the decompile, not yet seen in this file)
+### Move opcodes (from SendData RE, not yet seen in AutoLaser rect/square files)
 
 `FUN_1800072e0` and `FUN_180007950` show a move family where the low two bits
 select how coordinates are packed:

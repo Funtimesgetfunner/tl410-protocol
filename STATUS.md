@@ -4,7 +4,7 @@ Target: an open-source TopWisdom TL-410C driver integrated into KizamuBeam.
 Laser host: `192.168.0.127` (user `Funtimesgetfunner`), AutoLaser V3.5.4 at `C:\AutoLaser`.
 Workspace: `E:\autolaser\rea-work`.
 
-**Test suite: 61 passing** (44 lib + 7 parity + 10 container).
+**Test suite: 72 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 62 lib + 10 `topwisdom_out` container).
 
 ---
 
@@ -112,7 +112,7 @@ of full scale**, consistent with a power setting.
 
 - Rust: `core/src/topwisdom_body.rs` (11 tests)
 
-### 4. Move opcodes — **from the decompile**
+### 4. Move opcodes — **from SendData RE** (decompile not published)
 
 `0x80` both axes 35-bit · `0x81` both 14-bit · `0x82` X only · `0x83` Y only ·
 `0xa0` flagged 35-bit. Low two bits select the packing; `0x40` is a flag bit

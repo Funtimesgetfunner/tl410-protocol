@@ -9,7 +9,15 @@
 
 Open protocol notes and driver map for **TopWisdom / TZ** laser controllers used with KizamuBeam.
 
-**License:** [GPL-3.0-or-later](LICENSE). These notes are OK to reuse in KizamuBeam under the same terms. Vendor AutoLaser binaries / decompiled vendor code are **not** part of this repo.
+## Maintainer snapshot
+
+| | |
+|---|---|
+| **License** | [GPL-3.0-or-later](LICENSE) — OK to reuse in KizamuBeam under the same terms |
+| **Not in this repo** | Vendor AutoLaser binaries as a product, **Ghidra decompile trees**, and **proxy DLL builds** (scrubbed from history). Protocol facts stay in the markdown. |
+| **Start / Job** | **Disabled** in the driver until non-rect `.out` path encoding is proven. Axis-aligned rect/square exports are extents-only (scaffold reskin). Frame / Range / motion / upload-without-Start remain. Details: [`STATUS.md`](STATUS.md). |
+| **Driver fork** | [`Funtimesgetfunner/kizamubeam-tl410`](https://github.com/Funtimesgetfunner/kizamubeam-tl410) branch `topwisdom-tl410` · unsigned beta [`v0.1.0-beta.1`](https://github.com/Funtimesgetfunner/kizamubeam-tl410/releases/tag/v0.1.0-beta.1) |
+| **Upstream PR notes** | [`docs/UPSTREAM-PR.md`](docs/UPSTREAM-PR.md) (also mirrored under the driver tree) |
 
 Firmware id in the app: **`topwisdom`**. Each MCU model gets its own profile under [`models/`](models/) so boards can be added and smoke-tested without treating TL-410C defaults as universal.
 
@@ -20,7 +28,7 @@ Firmware id in the app: **`topwisdom`**. Each MCU model gets its own profile und
 | **Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — UI → machine → session → wire |
 | **Panel (shop TL-410C)** | [`PANEL-GUIDE.md`](PANEL-GUIDE.md) · [`PANEL-MENU.md`](PANEL-MENU.md) |
 | **Live status** | [`STATUS.md`](STATUS.md) |
-| **Safety** | Shop TL-410C has **no chiller** → no powered Start/cut in reference tests |
+| **Safety** | Shop TL-410C has **no chiller** → no powered Start/cut in reference tests · **Start button gated off** until real path encoding |
 
 ---
 
@@ -33,6 +41,7 @@ Firmware id in the app: **`topwisdom`**. Each MCU model gets its own profile und
 | **Operate the TL-410C panel** | [`PANEL-GUIDE.md`](PANEL-GUIDE.md) · [`PANEL-MENU.md`](PANEL-MENU.md) |
 | **Read opcodes / `.out` format** | [`WIRE-online.md`](WIRE-online.md) · [`FORMAT-out.md`](FORMAT-out.md) |
 | **Build / COM host split** | [`BUILD-HOST.md`](BUILD-HOST.md) |
+| **Upstream KizamuBeam PR notes** | [`docs/UPSTREAM-PR.md`](docs/UPSTREAM-PR.md) |
 
 ---
 
