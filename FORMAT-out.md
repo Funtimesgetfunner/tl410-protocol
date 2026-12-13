@@ -346,7 +346,9 @@ Rules **CONFIRMED** on this file (the old `2*i` / `2*i+1` emit-index guess is **
 - Layer 9 `e0 11` byte 5 `0x66` is **unexplained** (generic KB emit writes `00` there).
 - Orange rectangle path is `80` + dummy `82` + four `a0` corner pairs (58 B), not a G1 polyline.
 
-Save / upload use id + rank + Cut/En. **Start stays gated**; `build_centred_job_out` is not on Start.
+Save / upload use id + rank + Cut/En, and emit **Cuts before Engrave** (stable within
+each group) so a job with layers 2, 4-En, 9 matches v2 file order 2, 9, 4. **Start
+stays gated**; `build_centred_job_out` is not on Start.
 
 **Gaps (do not pretend these are done):**
 

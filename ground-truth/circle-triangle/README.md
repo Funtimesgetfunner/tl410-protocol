@@ -35,7 +35,7 @@ Path packing (CONFIRMED vs this file): `0xa1` = 5-byte 14-bit XY (`0x81 | 0x20`)
 Work tab: Layer 2 blue Cut 30/100; Layer 4 green En 20/300; Layer 9 orange Cut 69/50.
 Body 21799 B = two-layer Tzoutput + **138 B** orange follow-on (`80` B header + `58` B rect) inserted at the first `e2 02`. Suffix after orange matches Tzoutput from that point. +X 141.277 mm.
 
-`cd`/`e0 11` use AutoLaser 0-based ids `1`/`8`/`3`, not emit index. See FORMAT-out §4F. Start stays gated.
+`cd`/`e0 11` use AutoLaser 0-based ids `1`/`8`/`3`, not emit index. File order is Cuts then Engrave (2, 9, 4), not Work-tab 2, 4, 9. See FORMAT-out §4F. Start stays gated.
 
 KizamuBeam `build_two_layer_job_out` **byte-matches the two-layer Tzoutput body**
 (replayed path/fill `PathOp`s + reskinned headers). Canvas polyline/circle/hatch
