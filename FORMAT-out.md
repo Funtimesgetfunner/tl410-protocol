@@ -309,9 +309,24 @@ body; **only** `c5` sub2 and `c0` power ids change. Path + ±`e3 01` identical.
 
 † Filename says `5cutspeed`; bytes are **15 mm/s** (15000 µm/s). Trust bytes.
 
-Also in the same folder: `base-rectnagle-engrave.out` (22397 B) — Engrave fill of
-the rect: **1001×** `80`/`a0` hatch pairs; `c5` **300000 / 300000** (both slots).
-Cut sweep above keeps sub4 at 100000; Engrave raises both feeds.
+#### Engrave fill of same 100×50 (secondary; Cyrus settings 2026-12-13)
+
+`base-rectnagle-engrave.out` (22397 B). Work tab: **Layer 9 Engraving**, speed
+**300 mm/s**, **X unidirectional**, accuracy **0.050 mm**, Laser1 **min 20 % /
+max 40 %**.
+
+| Field | Cut 50 mm/s 50% | Engrave |
+|---|---|---|
+| `cd 01` | **00** (Cut) | **02** (Engrave) |
+| `e0 11` | Layer 9 `00 08 … 66 … 7f` | same Layer 9 |
+| `c5` sub2 / sub4 | 50000 / **100000** | **300000 / 300000** |
+| `c0` id1 / id2 | 30 % / 50 % | **20 % / 40 %** |
+| ±`e3 01` | ±100×±50 mm | identical |
+| Path | `80`+`82`+4×`a0` outline | `80`+`82`+`a0`(100 mm,0) then **1000×** `80`/`a0` scanlines |
+
+Hatch packing: every line is horizontal L→R (`x0=0` → `x1=100000`), y = 0, 50,
+100, … 50000 µm (**50 µm** = accuracy 0.050 mm) → **1001** lines. No `a1`/`a2`.
+Engrave `c5` sets **both** slots to speed µm/s (unlike Cut’s fixed sub4=100000).
 
 **Map (CONFIRMED):** Cut `c5` sub2 = cut speed **µm/s** (= mm/s × 1000); sub4 stays
 **100000** on every Cut file in this sweep. `c0` id1 = Work-tab **min** %, id2 =
