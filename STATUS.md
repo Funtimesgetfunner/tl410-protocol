@@ -4,7 +4,7 @@ Target: an open-source TopWisdom TL-410C driver integrated into KizamuBeam.
 Laser host: `192.168.0.127` (user `Funtimesgetfunner`), AutoLaser V3.5.4 at `C:\AutoLaser`.
 Workspace: `E:\autolaser\rea-work`.
 
-**Test suite: 95 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 77 lib + 7 parity + 1 filename + 10 `topwisdom_out` container).
+**Test suite: 97 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 79 lib + 7 parity + 1 filename + 10 `topwisdom_out` container).
 
 ---
 
@@ -253,7 +253,8 @@ stamping AutoLaser filename padding `c5 00 00`.
 `build_centred_job_out` is not on the Start path.
 
 **`cd` / `e0 11`:** layers 0–1 match Tzoutput; index ≥ 2 is inferred (`2*i` /
-`2*i+1`). No vendor 3-layer file. Hatch-from-SVG still a gap. See FORMAT-out §4F.
+`2*i+1`). No vendor 3-layer file. Isolated horizontal G1 scan fill → `80`/`a0`
+hatch; SVG closed-path raster still a gap. See FORMAT-out §4F.
 
 Optional extra file-only AutoLaser saves (no Start/cut):
 

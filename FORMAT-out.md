@@ -334,7 +334,7 @@ document has. Per-layer S/F → that layer’s `c0`/`c5` (not job-max bbox power
 
 | Gap | Why |
 |---|---|
-| Hatch-from-SVG / closed fill | Inkscape SVG was `fill:none`; AutoLaser fill is a 50 µm scan + `80`/`a0` run we can **replay** or emit from **given** segments. G-code fill arrives as cut polylines (scanlines), not AutoLaser `80`/`a0`. |
+| Hatch-from-SVG / closed fill | Inkscape SVG was `fill:none`; AutoLaser fill is a 50 µm scan + `80`/`a0`. **KB scan fill** (isolated horizontal G1) now emits that form. Arbitrary SVG closed-path raster still not AutoLaser-identical. |
 | `cd` / `e0 11` for N>2 | Only two layers CONFIRMED on disk. Extra layers are a linear guess from A/B. |
 | `0x20` flag | Cut vs traverse still INFERENCE. Canvas cut geom uses `flag20=true`. |
 | Start | **Gated.** Do not fire. |
