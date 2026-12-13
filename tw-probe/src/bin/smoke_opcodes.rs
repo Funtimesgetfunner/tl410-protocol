@@ -3,21 +3,21 @@
 //! **Hard no fire:** no Start/cut with power, no Pulse, no Range Laser On,
 //! no non-zero `c0`/PWM. Tube assumed OFF (no chiller).
 //!
-//! Skipped always: `机器原点` `0x2B` / D2 channel `0x03`; **`E1 00`/`E1 01`** (wedge COM).
+//! Skipped always: `机器原点` `0x2B` / D2 channel `0x03`; **all `E1` subtypes**
+//! (00/01/03/04/08/09/0F — `E1 00`/`01` wedged COM; other E1 not smoked).
+//! After each probe, re-poll `D1 12` and **exit 4** if it dies.
 //!
 //! Usage: smoke_opcodes.exe [COM3]
-//! Env: SKIP_JOB=1 SKIP_CMD7=1 SKIP_E1=1 SKIP_D171=1 SKIP_XOR_AA=1 SKIP_SPR=1
+//! Env: SKIP_CMD7=1 SKIP_D171=1 SKIP_SPR=1 SKIP_D5=1
+//! (`SKIP_E1` / `SKIP_JOB` / `SKIP_XOR_AA` are always on.)
 //!
 //! Host: msi COM3 @ 19200. Logs TX/RX, MPos Δ, CE. LCD is IRL (host cannot paint it).
 
-use kizamubeam_core::topwisdom_body::build_centred_job_out;
 use kizamubeam_core::topwisdom_session::{Session, TopWisdomTransport};
 use kizamubeam_core::topwisdom_wire::{
-    encode_cmd7_xy, encode_cmd9_d5_rel_xy, encode_d1_00, encode_d1_71_74, encode_d4_read,
-    encode_e1_03, encode_e1_04_d1_00, encode_e1_08_ce, encode_e1_09,
-    encode_e1_0f, encode_job_pause, encode_job_resume, encode_job_stop, encode_read_position,
-    encode_soft_reset, encode_status_ce, xor_frame, PositionUm, AXIS_ID_A, AXIS_ID_B, AXIS_ID_C,
-    AXIS_ID_D, AXIS_ID_E, XOR_KEY_ALT, XOR_KEY_DEFAULT,
+    encode_cmd7_xy, encode_cmd9_d5_rel_xy, encode_d1_71_74, encode_d4_read, encode_job_pause,
+    encode_job_resume, encode_job_stop, encode_status_ce, xor_frame, PositionUm, AXIS_ID_A,
+    AXIS_ID_B, AXIS_ID_C, AXIS_ID_D, AXIS_ID_E, XOR_KEY_DEFAULT,
 };
 use std::io::{Read, Write};
 use std::time::{Duration, Instant};
@@ -74,7 +74,8 @@ fn read_pos(sess: &mut Session<SerialIo>, label: &str) -> Option<PositionUm> {
             Err(e) => eprintln!("  pos retry {attempt}/5 ({label}): {e}"),
         }
     }
-    None
+    eprintln!("STOP D1 12 dead ({label}) — wedged, not sending more");
+    std::process::exit(4);
 }
 
 fn ce_note(sess: &mut Session<SerialIo>) -> String {
@@ -111,7 +112,7 @@ fn main() {
     let port_name = std::env::args().nth(1).unwrap_or_else(|| "COM3".into());
     println!("=== smoke_opcodes port={port_name} key=0x{XOR_KEY_DEFAULT:02X} ===");
     println!("ASSUME: tube OFF / no chiller; AutoLaser closed; gantry clear");
-    println!("SKIP: Start/cut power, Pulse, Range Laser On, D2 0x03, 0x2B 机器原点");
+    println!("SKIP: Start/cut power, Pulse, Range Laser On, D2 0x03, 0x2B, ALL E1, D6 复位, XOR 0xAA");
     println!(
         "UNTESTED-ASSUMED-OK: powered Start, Pulse, Range Laser On=Yes, non-zero c0/PWM DSP cut"
     );
@@ -242,36 +243,7 @@ fn main() {
         }
     }
 
-    // --- E1 subtypes (arg 0; E1 08 bounded RX) ---
-    if env_skip("SKIP_E1") {
-        println!("SKIP E1");
-    } else {
-        println!("--- E1 subtypes (laser-off queries; arg=0) ---");
-        let e1s: Vec<(&str, Vec<u8>)> = vec![
-            // E1 00/01 banned: live COM3 2026-12-13 D1 12 0-byte then connect FAIL; do not TX.
-            ("E1_03", encode_e1_03(0).to_vec()),
-            ("E1_08_CE", encode_e1_08_ce().to_vec()),
-            ("E1_09", encode_e1_09().to_vec()),
-            ("E1_0F", encode_e1_0f(0).to_vec()),
-            ("D1_00_cmd10", encode_d1_00().to_vec()),
-        ];
-        for (name, logical) in e1s {
-            let before = read_pos(&mut sess, "pre-e1");
-            let rx = sess.exchange_logical(&logical, 0).unwrap_or_default();
-            sess.drain_rx();
-            let after = read_pos(&mut sess, "post-e1");
-            log_row(
-                name,
-                &logical,
-                XOR_KEY_DEFAULT,
-                &rx,
-                before.as_ref(),
-                after.as_ref(),
-                &ce_note(&mut sess),
-            );
-            std::thread::sleep(Duration::from_millis(120));
-        }
-    }
+    println!("SKIP E1 (all subtypes — live ban)");
 
     // --- Cmd 7 tiny: abs vs rel (X-only 0x82 +1000 twice) ---
     if env_skip("SKIP_CMD7") {
@@ -357,57 +329,8 @@ fn main() {
         }
     }
 
-    // --- XOR 0x63 vs 0xAA ---
-    if env_skip("SKIP_XOR_AA") {
-        println!("SKIP XOR AA");
-    } else {
-        println!("--- XOR live 0x63 vs 0xAA (D1 12 only; restore 0x63) ---");
-        sess.set_xor_key(XOR_KEY_ALT);
-        let rx = sess
-            .exchange_logical(&encode_read_position(), 12)
-            .unwrap_or_default();
-        log_row(
-            "XOR_AA_D1_12",
-            &encode_read_position(),
-            XOR_KEY_ALT,
-            &rx,
-            None,
-            None,
-            "expect fail/garbage vs 0x63",
-        );
-        sess.set_xor_key(XOR_KEY_DEFAULT);
-        match sess.read_position_retries(4) {
-            Ok(p) => println!(
-                "  restored XOR 0x63 D1 12 OK X={:.3} Y={:.3}",
-                mm(&p).0,
-                mm(&p).1
-            ),
-            Err(e) => println!("  FAIL restore 0x63 position: {e}"),
-        }
-    }
-
-    // --- $X / 0x4D 复位 TX (alarm-clear still IRL) ---
-    println!("--- 0x4D/D6 soft reset TX (alarm-clear needs panel alarm IRL) ---");
-    {
-        let before = read_pos(&mut sess, "pre-4d");
-        let ce_b = ce_note(&mut sess);
-        match sess.soft_reset() {
-            Ok(()) => {
-                std::thread::sleep(Duration::from_millis(400));
-                let after = read_pos(&mut sess, "post-4d");
-                log_row(
-                    "D6_soft_reset",
-                    &encode_soft_reset(),
-                    XOR_KEY_DEFAULT,
-                    &[],
-                    before.as_ref(),
-                    after.as_ref(),
-                    &format!("before {ce_b} after {}", ce_note(&mut sess)),
-                );
-            }
-            Err(e) => println!("FAIL soft_reset: {e}"),
-        }
-    }
+    println!("SKIP XOR AA");
+    println!("SKIP D6 soft reset (not an alarm-clear; Laser 1 err is IRL-only)");
 
     // --- SPR during laser-off motion (0x2C abs, not a cut) ---
     if env_skip("SKIP_SPR") {
@@ -490,48 +413,7 @@ fn main() {
         }
     }
 
-    // --- S=0 .out + Start-tail (no tube) ---
-    if env_skip("SKIP_JOB") {
-        println!("SKIP job start-tail");
-    } else {
-        println!("--- S=0 SMOKE.out + E1 04 D1 00 (no cut power) ---");
-        match build_centred_job_out("SMOKEOP", 10.0, 10.0) {
-            Ok(out) => {
-                println!("  .out {} bytes (sanitized c0=0)", out.len());
-                let before = read_pos(&mut sess, "pre-job");
-                match sess.send_out_file_ex(&out, true, None) {
-                    Ok(()) => println!("  TX .out + start tail"),
-                    Err(e) => println!("  FAIL job: {e}"),
-                }
-                let post_job = read_pos(&mut sess, "post-job-immed");
-                log_row(
-                    "E1_04_D1_00_after_out",
-                    &encode_e1_04_d1_00(),
-                    XOR_KEY_DEFAULT,
-                    &[],
-                    before.as_ref(),
-                    post_job.as_ref(),
-                    "start-tail; watch MPos 2s",
-                );
-                let p1 = read_pos(&mut sess, "job-t0");
-                std::thread::sleep(Duration::from_millis(800));
-                let p2 = read_pos(&mut sess, "job-t800");
-                std::thread::sleep(Duration::from_millis(800));
-                let p3 = read_pos(&mut sess, "job-t1600");
-                if let (Some(a), Some(c)) = (p1.as_ref(), p3.as_ref()) {
-                    println!(
-                        "  DSP motion over ~1.6s dx={} dy={} um (any Δ = tail ran geometry)",
-                        c.x - a.x,
-                        c.y - a.y
-                    );
-                }
-                let _ = p2;
-                let _ = sess.job_stop();
-                println!("  LCD: check file SMOKEOP listed? (IRL)");
-            }
-            Err(e) => println!("FAIL build .out: {e}"),
-        }
-    }
+    println!("SKIP job start-tail (E1 04)");
 
     let end = read_pos(&mut sess, "end").unwrap_or(p0);
     let _ = sess.disconnect();

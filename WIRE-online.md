@@ -245,9 +245,9 @@ Live laser-off probes: `tw-probe` **`smoke_opcodes`** ([`SMOKE-OPCODES.md`](SMOK
 - Live XOR key `0x63` vs `0xAA` (`smoke_opcodes` tries `D1 12` under `0xAA` then restores `0x63`)
 - Names of `D4` parameter ids (read-only dump of known ids; Axis A–E + bed already labeled)
 - Meaning of cmd 9 `D5` mode / five 35-bit fields (rel XY speeds=0 live: field1 ΔX, field3 ΔY)
-- Effect of OnlineOperate `E1` subtypes `03`/`08`/`09`/`0F` (`smoke_opcodes` TX/RX; semantics open)
-- **`E1 00` (cmd `0x3F`) and `E1 01` (cmd `0x3E`) — do not send.** Live msi COM3, tube off:
+- Effect of OnlineOperate `E1` subtypes `03`/`08`/`09`/`0F` (**not TX’d** by `smoke_opcodes`; semantics open)
+- **All `E1` — do not send live.** `E1 00` (cmd `0x3F`) and `E1 01` (cmd `0x3E`) on msi COM3, tube off:
   - ~11:16 America/Tijuana: `E1 01` → `D1 12` 0-byte, `D1 03` writes failed, probe hung. LCD **`Laser 1 err`**.
   - Second smoke (no `E1 01`): **`E1 00`** also → `D1 12` 0-byte; **later Connects FAIL**.
-  KizamuBeam must **never** TX `E1 00`/`E1 01`. **Do not send recovery opcodes.** IRL clear unknown (Cooling Check / WP / power cycle).
-- Live DSP effect of Start-gated `E1 04 D1 00` after S=0 `.out` (suite sends it; **tube-on** still untested)
+  KizamuBeam must **never** TX `E1 00`/`E1 01` (or other `E1` until a dedicated safe probe). **Do not send recovery opcodes.** IRL clear unknown (Cooling Check / WP / power cycle).
+- Live DSP effect of Start-gated `E1 04 D1 00` after S=0 `.out` (**not TX’d** by suite; **tube-on** still untested)
