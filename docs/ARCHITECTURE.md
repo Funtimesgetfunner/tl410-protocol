@@ -252,7 +252,7 @@ flowchart TB
   UI["Start / Save .out / In Steuerung speichern"] --> BJ["buildJob"]
   BJ --> RJ["machine.runJob<br/>optional ;KB_TW_UPLOAD=1 · ;KB_OUT="]
   RJ --> RUN["TopWisdomStreamer::run_job"]
-  RUN --> OUT["build_out_from_gcode_lines<br/>→ build_centred_job_out*"]
+  RUN --> OUT["build_out_from_gcode_lines<br/>→ build_save_out_from_gcode (N layers)"]
   OUT --> CONT["topwisdom:: encode<br/>XOR file container"]
   CONT --> SEND["Session::send_out_file_ex"]
   SEND --> RAW["write_raw slices"]
@@ -266,8 +266,8 @@ flowchart TB
 | TS | `buildJob` → `machine.runJob` | optional `;KB_TW_UPLOAD=1`, `;KB_OUT=` |
 | TS | `uploadTopWisdomToController` / Save | upload-only or file download |
 | Streamer | `run_job` → body builder | |
-| Body | `build_out_from_gcode_lines` → `build_centred_job_out*` / `reskin_rect_scaffold` | extents + power overlay (Start path) |
-| Body (RE) | `build_layered_job_out` / `build_job_out_from_canvas` | path layers from PathOp or canvas polyline/circle/hatch; not Start |
+| Body | `build_out_from_gcode_lines` → `build_save_out_from_gcode` | Save/upload: N path layers, per-layer S/F |
+| Body (bbox) | `build_centred_job_out*` | SMOKE / tests only — **not** Start |
 | Container | `topwisdom::` encode | XOR file |
 | Session | `send_out_file_ex` / `append_start_tail` | raw serial; Start-tail unless upload-only |
 

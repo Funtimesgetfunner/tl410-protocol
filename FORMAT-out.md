@@ -320,21 +320,24 @@ geometry from the vendor slice (not re-rasterized from the SVG).
 ### Full two-layer writer
 
 On `build_two_layer_job_out` / `build_layered_job_out` (Tzoutput body parity).
-Canvas geometry (no vendor clone): `topwisdom_geom::build_job_out_from_canvas`
-takes millimetre **polyline**, **circle** (sampled, default 192 steps, CCW from
-east), and **hatch** segments (`0x80` start + `0xa0` end, as in Tzoutput fill).
-Job origin is the design bbox min; extents from that bbox. Default layer tables
-use Tzoutput `e0 11`/`cd` with **zero** `c0`/`c5` (no invented fire). Not wired
-to Start / Save — those still call `build_centred_job_out`.
+Canvas geometry: `build_job_out_from_canvas` / `build_save_out_from_gcode`.
+KizamuBeam UI layers map **1:1** via `;KB_TW_LAYER=` (G-code from TopWisdom
+`gcodeLines`) into N `PathLayer`s — same idea as GRBL/Ruida, as many as the
+document has. Per-layer S/F → that layer’s `c0`/`c5` (not job-max bbox power).
+
+`cd` / `e0 11`: layer 0 and 1 **match Tzoutput**. Index ≥ 2 uses
+`cd_sub = 2*i` and `e0 11` byte1 = `2*i+1` with `0x7f` in the layer-B slot
+(**INFERENCE**, no AutoLaser file with 3+ layers). Save / upload use this path.
+**Start stays gated**; `build_centred_job_out` is not on Start.
 
 **Gaps (do not pretend these are done):**
 
 | Gap | Why |
 |---|---|
-| Hatch-from-SVG / closed fill | Inkscape SVG was `fill:none`; AutoLaser fill is a 50 µm scan + `80`/`a0` run we can **replay** or emit from **given** segments. We do not scan-convert arbitrary closed paths to match AutoLaser. KizamuBeam already has `fillLines` in TS — not connected. |
-| Arbitrary layer count | Two layers CONFIRMED (`cd 01 00` then `cd 01 02`, distinct `e0 11`). A 3rd+ layer reuses layer-B `cd`/`e0 11` (**INFERENCE**, no vendor file). |
+| Hatch-from-SVG / closed fill | Inkscape SVG was `fill:none`; AutoLaser fill is a 50 µm scan + `80`/`a0` run we can **replay** or emit from **given** segments. G-code fill arrives as cut polylines (scanlines), not AutoLaser `80`/`a0`. |
+| `cd` / `e0 11` for N>2 | Only two layers CONFIRMED on disk. Extra layers are a linear guess from A/B. |
 | `0x20` flag | Cut vs traverse still INFERENCE. Canvas cut geom uses `flag20=true`. |
-| Save / Start | Still extents-only bbox. **Start stays gated.** |
+| Start | **Gated.** Do not fire. |
 
 **Power / laser-on:** non-zero `c0` power slots and Start with S>0 are encoded to
 match AutoLaser exports and are **assumed correct but untested live** — shop
