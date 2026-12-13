@@ -238,9 +238,13 @@ circle/triangle job would still cut the box at max layer power, not the art.
 
 **Sample in (2026-12-13 10:42 America/Tijuana):** AutoLaser **circle+triangle**
 `.out` (21697 B) + SVG in `ground-truth/circle-triangle/`. Path opcodes are
-real (`0xa1` circle ≈192 pts; second layer `0x81`/`0xa2` + `0x80`/`0xa0` run).
+real (`0xa1` relative circle ≈192 pts; layer B `0x81`/`0xa2` + `0x80`/`0xa0`).
 Per-layer `c5`/`c0` differ from rect (100000 @ 20/30 % vs 300000 @ 0/20 %).
-See `FORMAT-out.md` §4F. **Writer + Start still off.**
+See `FORMAT-out.md` §4F.
+
+**Writer sketch:** `PathOp` / `encode_rel_polyline` — **dry circle slice
+byte-identical** to vendor `0x14B..0x519`; layer B slice round-trips. **Not**
+wired into `build_centred_job_out`. **Start still off.**
 
 Optional extra file-only AutoLaser saves (no Start/cut):
 

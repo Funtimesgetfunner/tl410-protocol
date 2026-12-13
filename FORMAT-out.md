@@ -265,9 +265,9 @@ square→100 mm reskin; `generated_100mm.out` is **incomplete** (still contains
 
 KizamuBeam therefore **clones a real AutoLaser body** (`reskin_rect_scaffold` +
 optional zeroed `c0`/`c5`) instead of emitting a minimal hand-built stream.
-Optional experimental `insert_path_moves_before_section_end` exists but is
-**not** on the default job path. **Start remains disabled** until non-rect
-geometry encoding is proven (circle/triangle exports still missing).
+Optional experimental path helpers (`PathOp` / `encode_rel_polyline`) exist but
+are **not** on the default job path. **Start remains disabled** until a full
+job file (not only a path slice) is emitted from art.
 
 ### F. Non-rect sample — circle + triangle (2026-12-13)
 
@@ -290,22 +290,25 @@ power `c0` 3276 ≈ 20 %):
 
 **Path packing (CONFIRMED on this file):**
 
-| Opcode | Size | Role here |
+| Opcode | Size | Role |
 |---|---|---|
-| `0x80` | 11 | absolute 35-bit XY start (non-zero) |
-| `0x82` | 3 | X-only 14-bit (often 0 after start) |
-| `0xa1` (`0x81\|0x20`) | 5 | 14-bit XY — **192** records ≈ circle |
-| `0x81` / `0xa2` | 5 / 3 | triangle outline mix |
-| `0x80` / `0xa0` pairs | 11-ish | ~869 after the triangle (fill/hatch?) |
+| `0x80` | 11 | **absolute** 35-bit XY (µm) |
+| `0x82` | 3 | relative X 14-bit; vendor emits `0x82 00 00` right after the start `0x80` |
+| `0xa1` (`0x81\|0x20`) | 5 | **relative** 14-bit XY — 192 steps around the circle, closing on start |
+| `0x81` / `0xa2` | 5 / 3 | relative XY / X (`0xa2` = `0x82\|0x20`) — triangle outline |
+| `0xa0` + two 35-bit | 11 | hatch/pair form (870 with matching `0x80` in layer B) |
 
-`0x20` flag (cut vs traverse) is **INFERENCE**. Encoder in KizamuBeam is still
+Circle geometry: start `(72.612, 36.306)` mm, centroid `(36.306, 36.306)`, r≈36.306 mm
+(= SVG radius). `encode_rel_polyline` **byte-matches** body `0x14B..0x519`.
+Layer B path `0x569..0x5498` round-trips `encode(decode(slice))`.
+
+`0x20` flag (cut vs traverse) is still **INFERENCE**. Default job path is still
 extents-only — **do not re-enable Start**.
 
-### Blocked — emitting paths
+### Blocked — full job writer
 
-We can **read** circle/triangle packing from this sample. We cannot yet **write**
-an equivalent `.out` from KizamuBeam art. Optional extra: 100×50 rect, isolated
-speed/power sweeps. See STATUS.
+Path **slices** encode. A whole `.out` (two layer headers + fill from SVG) is
+not on `build_centred_job_out`. See STATUS.
 
 **Power / laser-on:** non-zero `c0` power slots and Start with S>0 are encoded to
 match AutoLaser exports and are **assumed correct but untested live** — shop
