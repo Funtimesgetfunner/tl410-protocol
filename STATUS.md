@@ -194,7 +194,7 @@ Not a Save-path failure for Range. Path proof = LCD preview / KB **Kontur**
 | Devices: preset + serial @ 19200, hide GRBL baud/net/fire/homeOnConnect | **done** |
 | Connect (COM, DTR, no GRBL home) | **done** (Rust forces 19200) |
 | Move: relative `$J`→D2; abs G0/click/selection→`0x2C`/`0x85`; Home `$H`; no hold-jog | **done** (abs non-zero **live HIT** msi COM3) |
-| Laser: Frame/Contour laser-off via abs `0x2C` corners | **done** |
+| Laser: Frame/Contour laser-off via abs `0x2C` (densify+stream; IRL stairs OK) | **done** (good-enough; no more densify) |
 | Frame prep: skip GRBL `$$`/Marlin `M400` fence on TW (use D1 12 MPos) | **done** |
 | Laser: Start → `.out` + Start-tail (S from job; cut **untested**) | **done** software |
 | Laser: Save `.out` / Import `.out` | **done** |
@@ -277,13 +277,30 @@ Start **gated**.
 **Start hazard (keep gated):** if Start were re-enabled on `build_centred_job_out`
 (rectangle scaffold + max layer power), a tube-on Start would cut a **full-power
 extents rectangle**, not the design. Save/upload already use path emit
-(`build_save_out_from_gcode`). Contour densify + mid-stream `0x2C` fire (less per-chord pause) in KB `run_frame`.
+(`build_save_out_from_gcode`).
+
+**Contour (2026-12-13 America/Tijuana, IRL on `b710318`):** densify ≤0.8 mm +
+mid-stream `0x2C` fire made Contour **smoother but still stairs**. Cyrus: **skip
+further smoothness** — Contour is **good-enough**; do **not** idle on densify.
+Path proof stays LCD preview / Contour / eventual Start (gated).
+
+**KB Save path proof (circle+triangle, 2026-12-13 ~14:25 America/Tijuana):**
+emitted `ground-truth/circle-triangle/kb-circle-triangle-save.out` via
+`emit_kb_circle_triangle_tz` (Tzoutput placement). Dump
+`tools/dump_kb_vs_tzoutput_paths.py` vs vendor `Tzoutput.out`:
+
+| Check | Result |
+|---|---|
+| Extents ±`e3` | **PASS** 72.612×128.791 mm identical |
+| Layer A circle | **PASS** `80`+`82` + **192×`a1`** (chord phase ≠ vendor; packing OK) |
+| Layer B outline | **PASS** line-style **`81`/`a2`** (not circle `a1`) |
+| `c5` speeds | **PASS** 100000 + 300000 µm/s family |
+| Hatch `a0` | **GAP** vendor ~870 vs KB sample/outline (SVG `fill:none`) |
+| Start | **gated** — Save-only; no ungating without Cyrus OK (incl. 0% Start) |
 
 **KB Save vs Tzoutput gaps still open (path encode):** vendor hatch `80`/`a0` fill
-(~870 segs; SVG `fill:none` → KB outline-only); layer `c5`/`c0` magnitude vs Work
-tab; placement/extents (Tz ±72.6×128.8 vs KB combined bbox); triangle vendor
-`81`/`a2` mix vs KB `a1`+Rel14. Rel14 long-edge Abs→compact **done**
-(`cursor/tw-polyline-subdivide-63ca`).
+density (~870 segs); optional triangle edge densification byte-identity; `c0`
+1‑LSB rounding (3277 vs 3276). Rel14 long-edge Abs→compact **done**.
 
 Optional extra **file-only** AutoLaser saves (no Start/cut) — drop on msi
 `kizamubeam-tl410\` or USB; we auto-COM3 upload when useful:

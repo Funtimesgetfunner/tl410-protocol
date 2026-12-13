@@ -42,3 +42,15 @@ KizamuBeam `build_two_layer_job_out` **byte-matches the two-layer Tzoutput body*
 emit is `build_job_out_from_canvas` (does **not** clone that file). Hatch-from-SVG
 is still a gap (this SVG is `fill:none`; AutoLaser filled in the layer). Default
 Start is still bbox-reskin — **do not Start**.
+
+## KB Save proof (2026-12-13 ~14:25 America/Tijuana)
+
+| File | Size | SHA-256 | Notes |
+|---|---|---|---|
+| `kb-circle-triangle-save.out` | 1562 | `00c16e18…e55c5e` | Canvas emit at Tzoutput placement (`KBCT`) |
+| Emit | `kizamubeam-core` example `emit_kb_circle_triangle_tz` | | |
+| Dump | `tools/dump_kb_vs_tzoutput_paths.py` | | |
+
+Vs `Tzoutput.out`: extents **PASS**; layer A **192×a1 PASS**; layer B **81/a2 PASS**;
+`c5` 100000/300000 **PASS**; hatch `a0` density **GAP** (expected). Start **gated**.
+Contour IRL: smoother but still stairs — **good-enough**, no further densify.
