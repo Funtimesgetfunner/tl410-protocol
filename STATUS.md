@@ -161,7 +161,9 @@ Preference: drive next safe step; ask only for gantry motion, risky/destructive 
 
 ### Still open on wire
 
-**Usable driver (laser-off):** firmware `topwisdom` — serial @ 19200 on **msi** COM3 (FTDI). MPos poll; Move relative `$J` = D2 (X/`0x02`, Y/`0x01`+`param0=1`). **Absolute Move / Frame** = OnlineOperate **`0x2C`/`0x85`** work µm — `(0,0)` and **non-zero XY live-proven** (`probe_abs_2c` +2/+2 mm HIT). **Start/Job** = `build_centred_job_out` → serial raw `.out` + **`E1 04 D1 00`**. **Stop/Pause/Resume** = `D1 01`/`02`/`03`. **Home `$H`** = same `0x2C`/`0x85`+(0,0). Host e-stop = Stop/`D1 01`. **Panel LCD:** host OnlineOperate moves update wire/`D1 12` (KB MPos) but the physical LCD paints only on panel key UI — no RE refresh opcode; post-move host re-poll + no-op `0x84` tick do not claim LCD sync.
+**Usable driver (laser-off):** firmware `topwisdom` — serial @ 19200 on **msi** COM3 (FTDI). MPos poll; Move relative `$J` = D2 (X/`0x02`, Y/`0x01`+`param0=1`). **Absolute Move / Frame** = OnlineOperate **`0x2C`/`0x85`** work µm — `(0,0)` and **non-zero XY live-proven** (`probe_abs_2c` +2/+2 mm HIT). **Start/Job** stays **gated** (no live fire). **Stop/Pause/Resume** = `D1 01`/`02`/`03`. **Home `$H`** = same `0x2C`/`0x85`+(0,0). Host e-stop = Stop/`D1 01`. **Panel LCD:** host OnlineOperate moves update wire/`D1 12` (KB MPos) but the physical LCD paints only on panel key UI — no RE refresh opcode; post-move host re-poll + no-op `0x84` tick do not claim LCD sync.
+
+**`E1 01` banned (live, 2026-12-13 ~11:16 America/Tijuana):** COM3 `smoke_opcodes` after OnlineOperate `E1 01` → `D1 12` **0-byte**; `D1 03` resume **writes failed**; probe hung (killed). **Do not send `E1 01` from KizamuBeam** (codec exists for RE tests only). Recover: close COM, reopen, Connect (`D1 09`). Resume/`$X` did not unwedge a failed-write port. See `WIRE-online.md`.
 
 ### Safety constraint (Funtimesgetfunner, 2026-12-12 America/Tijuana)
 

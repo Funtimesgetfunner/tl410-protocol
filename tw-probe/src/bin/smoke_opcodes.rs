@@ -3,7 +3,7 @@
 //! **Hard no fire:** no Start/cut with power, no Pulse, no Range Laser On,
 //! no non-zero `c0`/PWM. Tube assumed OFF (no chiller).
 //!
-//! Skipped always: `机器原点` `0x2B` / D2 channel `0x03`.
+//! Skipped always: `机器原点` `0x2B` / D2 channel `0x03`; **`E1 01`** (wedges COM).
 //!
 //! Usage: smoke_opcodes.exe [COM3]
 //! Env: SKIP_JOB=1 SKIP_CMD7=1 SKIP_E1=1 SKIP_D171=1 SKIP_XOR_AA=1 SKIP_SPR=1
@@ -14,7 +14,7 @@ use kizamubeam_core::topwisdom_body::build_centred_job_out;
 use kizamubeam_core::topwisdom_session::{Session, TopWisdomTransport};
 use kizamubeam_core::topwisdom_wire::{
     encode_cmd7_xy, encode_cmd9_d5_rel_xy, encode_d1_00, encode_d1_71_74, encode_d4_read,
-    encode_e1_00, encode_e1_01, encode_e1_03, encode_e1_04_d1_00, encode_e1_08_ce, encode_e1_09,
+    encode_e1_00, encode_e1_03, encode_e1_04_d1_00, encode_e1_08_ce, encode_e1_09,
     encode_e1_0f, encode_job_pause, encode_job_resume, encode_job_stop, encode_read_position,
     encode_soft_reset, encode_status_ce, xor_frame, PositionUm, AXIS_ID_A, AXIS_ID_B, AXIS_ID_C,
     AXIS_ID_D, AXIS_ID_E, XOR_KEY_ALT, XOR_KEY_DEFAULT,
@@ -249,7 +249,7 @@ fn main() {
         println!("--- E1 subtypes (laser-off queries; arg=0) ---");
         let e1s: Vec<(&str, Vec<u8>)> = vec![
             ("E1_00", encode_e1_00(0).to_vec()),
-            ("E1_01", encode_e1_01(0).to_vec()),
+            // E1 01 banned: live COM3 2026-12-13 wedged D1 12 (0-byte) then writes; do not TX.
             ("E1_03", encode_e1_03(0).to_vec()),
             ("E1_08_CE", encode_e1_08_ce().to_vec()),
             ("E1_09", encode_e1_09().to_vec()),

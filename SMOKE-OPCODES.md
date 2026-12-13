@@ -2,7 +2,7 @@
 
 **Tube off / no chiller.** Do not run Pulse, Range Laser On=Yes, powered Start, or a `.out` with non-zero `c0`/PWM. Those DSP effects are **assumed OK from AutoLaser RE, untested**.
 
-**Never smoked here:** `机器原点` (`0x2B` / D2 channel `0x03`).
+**Never smoked here:** `机器原点` (`0x2B` / D2 channel `0x03`). **`E1 01` banned** after a live COM3 wedge (2026-12-13).
 
 **Live run 2026-12-13 ~10:07 America/Tijuana:** msi `192.168.0.127` ping/SSH timeout (host off). Suite compiled; no COM3 on the build box. Re-run on msi when awake.
 
@@ -26,7 +26,8 @@ Each step prints a `ROW` line: logical TX, XOR TX, RX hex (truncated), MPos Δ �
 |---|---|---|
 | `D1 01/02/03` during laser-off **0x2C** move | TX + MPos/CE samples mid-move | Same cmds during a **cut** (no chiller → skip) |
 | `$X` / `0x4D`/`D6` | TX + MPos/CE (idle) | Alarm-clear when the panel actually shows an alarm |
-| E1 `00`/`01`/`03`/`08`/`09`/`0F` (+ cmd10 `D1 00`) | TX/RX + MPos | Meaning of payloads / preview bitmap |
+| E1 `00`/`03`/`08`/`09`/`0F` (+ cmd10 `D1 00`) | TX/RX + MPos | Meaning of payloads / preview bitmap |
+| **`E1 01`** | **not run** (banned) | Live 2026-12-13: 0-byte `D1 12`, then failed writes / hung probe |
 | `E1 04 D1 00` after S=0 `.out` | Transfer + tail + MPos 1.6 s | Tube-on Start (skip) |
 | Cmd 7 `0x82`/`0x83` scale abs vs rel | Two +1000 X hops; Y ±1 | If neither hop moves, scale still unknown |
 | Cmd 9 `D5` fields | Rel XY speeds=0 ±300 µm | Full mode-byte dictionary |
