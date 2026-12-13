@@ -4,7 +4,7 @@ Target: an open-source TopWisdom TL-410C driver integrated into KizamuBeam.
 Laser host: `192.168.0.127` (user `Funtimesgetfunner`), AutoLaser V3.5.4 at `C:\AutoLaser`.
 Workspace: `E:\autolaser\rea-work`.
 
-**Test suite: 97 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 79 lib + 7 parity + 1 filename + 10 `topwisdom_out` container).
+**Test suite: 98 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 80 lib + 7 parity + 1 filename + 10 `topwisdom_out` container).
 
 ---
 
@@ -260,6 +260,7 @@ Optional extra file-only AutoLaser saves (no Start/cut):
 
 | Ask | Why |
 |---|---|
+| **Three AutoLaser layers** in one `.out` | Confirm or refute `cd`/`e0 11` inference for index ≥ 2 |
 | Rectangle **100×50 mm** | Distinct-axis parity vs 425.578×240.622 / 69×69 |
 | Same shape @ **two speeds** | Isolate feed (`c5`) vs geometry (we now have two speeds **across layers**) |
 | Same shape @ **two powers** | Confirm `c0` (we now have 0 / 20 / 30 % across slots) |

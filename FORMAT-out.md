@@ -325,10 +325,15 @@ KizamuBeam UI layers map **1:1** via `;KB_TW_LAYER=` (G-code from TopWisdom
 `gcodeLines`) into N `PathLayer`s — same idea as GRBL/Ruida, as many as the
 document has. Per-layer S/F → that layer’s `c0`/`c5` (not job-max bbox power).
 
-`cd` / `e0 11`: layer 0 and 1 **match Tzoutput**. Index ≥ 2 uses
-`cd_sub = 2*i` and `e0 11` byte1 = `2*i+1` with `0x7f` in the layer-B slot
-(**INFERENCE**, no AutoLaser file with 3+ layers). Save / upload use this path.
-**Start stays gated**; `build_centred_job_out` is not on Start.
+`cd` / `e0 11` (8 bytes after `e0 11`):
+
+| Layer index | `cd 01` | `e0 11` payload | Status |
+|---|---|---|---|
+| 0 | `00` | `00 01 00 7f 00 00 00 00` | CONFIRMED Tzoutput A |
+| 1 | `02` | `00 03 00 00 00 7f 00 00` | CONFIRMED Tzoutput B |
+| ≥2 | `2*i` | `00 (2i+1) 00 00 00 7f 00 00` | **INFERENCE** — need a 3-layer AutoLaser `.out` |
+
+Save / upload use this path. **Start stays gated**; `build_centred_job_out` is not on Start.
 
 **Gaps (do not pretend these are done):**
 
