@@ -1,0 +1,27 @@
+# Circle + triangle AutoLaser export
+
+**America/Tijuana 2026-12-13 ~10:42.** File-save only (no Start). Start stays disabled in KizamuBeam.
+
+| File | Size | mtime | SHA-256 |
+|---|---|---|---|
+| Source `E:\autolaser\rea-work\Tzoutput.out` | 21697 | 10:42:26 | `45cca399…5c950013` |
+| `Tzoutput.out` (copy) | 21697 | | same |
+| `red-circle-green-triangle-inkscape.svg` | 809 | 10:39:26 | — |
+
+SVG on disk: **red** circle `#ff0000` (r≈36.306 mm) + **green** triangle `#00ff00`. User said the AutoLaser layer for the circle was changed **red→blue**; that is a controller/layer colour, not this SVG. `.out` stores per-layer **speed/power**, not SVG hex.
+
+## Vs square69 / rectangle (430 B, extents-only)
+
+| | Rect / square69 | This file |
+|---|---|---|
+| File size | 430 | **21697** |
+| Body | 394 B, one `e2 02` | **21661 B**, two `e2 02` (two layers) |
+| Path moves | tail `0x80`/`0x82` **all zero** | **real** `0x80` + `0xa1`/`0x81`/`0xa2` |
+| `c5` | 7000 / 100000 (one table) | **layer A 100000/100000**, **layer B 300000/300000** |
+| `c0` 01/02 | both 3276 (20 %) | A: **3276 / 4915 (20 % / 30 %)**; B: **0 / 3276** |
+
+Extents (±`e3 01`): **72.612 × 128.791 mm** = SVG circle diameter + stacked triangle height.
+
+Path packing (CONFIRMED vs this file): `0xa1` = 5-byte 14-bit XY (`0x81 | 0x20`). Circle ≈ 192 `0xa1` after one absolute `0x80`. Triangle layer uses `0x81`/`0xa2` then a long `0x80`/`0xa0` run (likely fill). Flag `0x20` meaning still INFERENCE.
+
+KizamuBeam still must **not** Start: our writer is bbox-reskin only and would not emit this polyline.

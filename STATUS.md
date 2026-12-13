@@ -233,23 +233,22 @@ exports are extents-only**. `reskin_rect_scaffold(rectangle.out → 69×69)` is
 So for axis-aligned rectangles, “path encoding” **is** the ±`e3 01` extents +
 opaque scaffold — our builder already matches vendor files for that class.
 
-**Why Start stays off:** a non-rectangle design (circle, polyline, multi-shape)
-would still be emitted as a **bbox rect + max layer power** — tube-on would cut
-the box, not the art. Until we have AutoLaser exports of **non-rect** geometry
-(or a proven path-move writer), Start must not ship.
+**Why Start stays off:** KizamuBeam still **writes** bbox-reskin only. A
+circle/triangle job would still cut the box at max layer power, not the art.
 
-Needed file-only AutoLaser exports (draw → Save `.out` only; **no Start/cut**, no
-chiller). Drop files under `tl410-protocol/ground-truth/` (or hand to DESKTOP):
+**Sample in (2026-12-13 10:42 America/Tijuana):** AutoLaser **circle+triangle**
+`.out` (21697 B) + SVG in `ground-truth/circle-triangle/`. Path opcodes are
+real (`0xa1` circle ≈192 pts; second layer `0x81`/`0xa2` + `0x80`/`0xa0` run).
+Per-layer `c5`/`c0` differ from rect (100000 @ 20/30 % vs 300000 @ 0/20 %).
+See `FORMAT-out.md` §4F. **Writer + Start still off.**
+
+Optional extra file-only AutoLaser saves (no Start/cut):
 
 | Ask | Why |
 |---|---|
-| **Circle** (e.g. ⌀50 mm) **or triangle** | First non-rect geometry — only way to see if/where `0x80`–`0x83` (or other) path records appear. **Blocked without this.** |
-| Rectangle **100×50 mm** | Distinct-axis parity vs current 425.578×240.622 / 69×69 fixtures |
-| Same shape @ **two speeds** | Isolate feed (`c5`) vs geometry |
-| Same shape @ **two powers** | Confirm `c0` 14-bit scale (3276 ≈ 20%) |
-
-Until a circle/triangle `.out` exists, further path RE from disk is exhausted:
-all on-disk AutoLaser jobs are extent-reskins of one scaffold (see FORMAT-out).
+| Rectangle **100×50 mm** | Distinct-axis parity vs 425.578×240.622 / 69×69 |
+| Same shape @ **two speeds** | Isolate feed (`c5`) vs geometry (we now have two speeds **across layers**) |
+| Same shape @ **two powers** | Confirm `c0` (we now have 0 / 20 / 30 % across slots) |
 
 Vendor `SendData.dll` decompile / proxy DLL artifacts are **not published** here
 (scrubbed from the tree and history).

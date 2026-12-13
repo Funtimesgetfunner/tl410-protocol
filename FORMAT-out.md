@@ -269,10 +269,43 @@ Optional experimental `insert_path_moves_before_section_end` exists but is
 **not** on the default job path. **Start remains disabled** until non-rect
 geometry encoding is proven (circle/triangle exports still missing).
 
-### Blocked — need non-rect sample
+### F. Non-rect sample — circle + triangle (2026-12-13)
 
-No further path-opcode discovery is possible from current disk fixtures. Exact
-ask: one AutoLaser **circle or triangle** `.out` (file save only). See STATUS.
+Files: [`ground-truth/circle-triangle/`](ground-truth/circle-triangle/)
+(`Tzoutput.out` 21697 B, SHA-256 `45CCA399…`). Inkscape SVG alongside (red
+circle + green triangle; AutoLaser layer colour may be blue).
+
+This **breaks** the extents-only rule. Two layer sections (`e2 02` at body
+`0x0519` and `0x5498`). Combined ±`e3 01` = **72.612 × 128.791 mm** (SVG circle
+⌀72.612 mm + triangle below).
+
+**Layer cut params vs rect/square** (rect had one table, `c5` 7000/100000, all
+power `c0` 3276 ≈ 20 %):
+
+| | `c5` sub2 / sub4 | `c0` id1 / id2 (and 15/16, 17/18) |
+|---|---|---|
+| Rect/square | 7000 / 100000 | 3276 / 3276 (20 % / 20 %) |
+| Layer A (circle outline) | **100000 / 100000** | **3276 / 4915 (20 % / 30 %)** |
+| Layer B (triangle + long `80`/`a0` run) | **300000 / 300000** | **0 / 3276 (0 % / 20 %)** |
+
+**Path packing (CONFIRMED on this file):**
+
+| Opcode | Size | Role here |
+|---|---|---|
+| `0x80` | 11 | absolute 35-bit XY start (non-zero) |
+| `0x82` | 3 | X-only 14-bit (often 0 after start) |
+| `0xa1` (`0x81\|0x20`) | 5 | 14-bit XY — **192** records ≈ circle |
+| `0x81` / `0xa2` | 5 / 3 | triangle outline mix |
+| `0x80` / `0xa0` pairs | 11-ish | ~869 after the triangle (fill/hatch?) |
+
+`0x20` flag (cut vs traverse) is **INFERENCE**. Encoder in KizamuBeam is still
+extents-only — **do not re-enable Start**.
+
+### Blocked — emitting paths
+
+We can **read** circle/triangle packing from this sample. We cannot yet **write**
+an equivalent `.out` from KizamuBeam art. Optional extra: 100×50 rect, isolated
+speed/power sweeps. See STATUS.
 
 **Power / laser-on:** non-zero `c0` power slots and Start with S>0 are encoded to
 match AutoLaser exports and are **assumed correct but untested live** — shop
