@@ -99,8 +99,8 @@ XOR **entire** pull; no type-4 ack parse. USB slice ≤ `0x1000`; serial ≤ `0x
 
 - Live DSP effect of `E1 04 D1 00` after serial/eth drain (EXE Start sets the gate) — **assumed OK, untested** (no chiller → no powered Start)
 - Non-zero `.out` power/`c0` and panel Pulse / laser-on — **assumed OK, untested**
-- Effect of `E1 00` / `E1 03` / `E1 08` / `E1 09` / `E1 0F` on machine
-- **`E1 01`:** live COM3 2026-12-13 — wedges `D1 12` (0-byte) and later writes; **do not TX** (see `WIRE-online.md`)
+- Effect of `E1 03` / `E1 08` / `E1 09` / `E1 0F` on machine
+- **`E1 00` / `E1 01`:** live COM3 2026-12-13 — wedge `D1 12` (0-byte); `E1 00` then Connect FAIL; **do not TX** (see `WIRE-online.md`)
 - Multi-job storage / select
 - Live `context+0x38` value (framed vs raw) for AutoLaser COM3
 - Meaning of header counter starting at `0x70`

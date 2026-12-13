@@ -21,7 +21,7 @@ Grounded in `TZ_TransFileOperate` / `FUN_180003e20` / `FUN_18000a690` + `WIRE-tr
 |---|---|---|---|
 | `0x33` | `FUN_18000ad10` | `E1 08 CE` | `E1 08` + two 14-bit dims + `w*h` raster |
 | `0x3E` | `FUN_18000a3d0` | `E1 01` + 14-bit | **Do not TX live** (COM3 wedge 2026-12-13; `WIRE-online.md`) |
-| `0x3F` | `FUN_18000a3f0` | `E1 00` + 14-bit twice | not parsed |
+| `0x3F` | `FUN_18000a3f0` | `E1 00` + 14-bit twice | **Do not TX live** (COM3 wedge 2026-12-13; `WIRE-online.md`) |
 | `0x40` | `FUN_18000a440` | `E1 03` + 14-bit | not parsed |
 | `0x44` | `FUN_18000a430` | `E1 09` | not parsed |
 | `0x4F` | `FUN_18000de10` | `E1 0F` + 14-bit | not parsed |

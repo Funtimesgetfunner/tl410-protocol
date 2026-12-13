@@ -162,7 +162,10 @@ Preference: drive next safe step; ask only for gantry motion, risky/destructive 
 
 **Usable driver (laser-off):** firmware `topwisdom` — serial @ 19200 on **msi** COM3 (FTDI). MPos poll; Move relative `$J` = D2 (X/`0x02`, Y/`0x01`+`param0=1`). **Absolute Move / Frame** = OnlineOperate **`0x2C`/`0x85`** work µm — `(0,0)` and **non-zero XY live-proven** (`probe_abs_2c` +2/+2 mm HIT). **Start/Job** stays **gated** (no live fire). **Stop/Pause/Resume** = `D1 01`/`02`/`03`. **Home `$H`** = same `0x2C`/`0x85`+(0,0). Host e-stop = Stop/`D1 01`. **Panel LCD:** host OnlineOperate moves update wire/`D1 12` (KB MPos) but the physical LCD paints only on panel key UI — no RE refresh opcode; post-move host re-poll + no-op `0x84` tick do not claim LCD sync.
 
-**`E1 01` banned (live, 2026-12-13 ~11:16 America/Tijuana):** COM3 `smoke_opcodes` after OnlineOperate `E1 01` → `D1 12` **0-byte**; `D1 03` resume **writes failed**; probe hung (killed). **Do not send `E1 01` from KizamuBeam** (codec exists for RE tests only). Recover: close COM, reopen, Connect (`D1 09`). Resume/`$X` did not unwedge a failed-write port. See `WIRE-online.md`.
+**`E1 00` and `E1 01` banned (live, 2026-12-13 America/Tijuana, msi COM3):**
+- ~11:16: `E1 01` → `D1 12` **0-byte**; `D1 03` writes failed; probe hung.
+- Second smoke (no `E1 01`): **`E1 00`** also → `D1 12` **0-byte**; **later Connects FAIL**.
+**Do not send `E1 00`/`E1 01` from KizamuBeam** (codec/tests only). **Do not send recovery opcodes.** See `WIRE-online.md`.
 
 **Panel after that smoke (IRL, ~11:18 America/Tijuana):** LCD **`Laser 1 err`**. Treat as Laser 1 protection/alarm left by the stall. **Do not try extra opcodes to clear it.** Recovery unknown — possible panel Cooling Check / WP / power cycle only (Cyrus). Start **gated**.
 
@@ -214,7 +217,8 @@ Hard skips: Start/cut with power, Pulse, Range Laser On, non-zero `c0`, `0x2B`/`
 |---|---|---|
 | `D1 01/02/03` mid laser-off `0x2C` | TX + MPos/CE | Same during a **cut** (no chiller → skip) |
 | `$X` `0x4D`/`D6` | TX + idle MPos/CE | Alarm-clear when panel shows an alarm |
-| E1 `00`/`01`/`03`/`08`/`09`/`0F` | TX/RX + MPos | Payload meaning / preview bitmap |
+| E1 `03`/`08`/`09`/`0F` | TX/RX + MPos | Payload meaning / preview bitmap |
+| E1 `00`/`01` | **banned** — do not TX | 0-byte `D1 12`; `E1 00` then Connect FAIL |
 | `E1 04 D1 00` after S=0 `.out` | Transfer + tail + MPos | Tube-on Start (assumed OK, untested) |
 | Cmd 7 `0x82`/`0x83` | Dual +1000 X; Y ±1 | Scale if no Δ |
 | `D5` field1/3 rel | ±300 µm | Full mode map |

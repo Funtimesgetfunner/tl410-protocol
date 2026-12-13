@@ -53,7 +53,7 @@ Source: SendData.dll RE (`TZ_OnlineOperate` / builders / `GetMsgAnswer`). Vendor
 | 0x34–0x3C | `D4`/`D1` settings | mixed | mixed | not parsed |
 | 0x3D | `D1 78` | none | yes | empty; id 0x3D |
 | 0x3E | `E1 01` + 14-bit (`FUN_18000a3d0`, 4 B) | 1× uint | no | **DO NOT TX live** — see below |
-| 0x3F | `E1 00` + 14-bit duplicated (`FUN_18000a3f0`, 6 B) | 1× uint | yes | not parsed |
+| 0x3F | `E1 00` + 14-bit duplicated (`FUN_18000a3f0`, 6 B) | 1× uint | yes | **DO NOT TX live** — same stall class as `E1 01` |
 | 0x40 | `E1 03` + 14-bit (`FUN_18000a440`, 4 B) | 1× uint | yes | not parsed |
 | 0x41–0x43 | `D4`/`D1` | mixed | mixed | not parsed |
 | 0x44 | `E1 09` (`FUN_18000a430`, 2 B) | none | yes | not parsed |
@@ -245,6 +245,9 @@ Live laser-off probes: `tw-probe` **`smoke_opcodes`** ([`SMOKE-OPCODES.md`](SMOK
 - Live XOR key `0x63` vs `0xAA` (`smoke_opcodes` tries `D1 12` under `0xAA` then restores `0x63`)
 - Names of `D4` parameter ids (read-only dump of known ids; Axis A–E + bed already labeled)
 - Meaning of cmd 9 `D5` mode / five 35-bit fields (rel XY speeds=0 live: field1 ΔX, field3 ΔY)
-- Effect of OnlineOperate `E1` subtypes `00`/`03`/`08`/`09`/`0F` (`smoke_opcodes` TX/RX; semantics open)
-- **`E1 01` (cmd `0x3E`) — do not send.** Live COM3 smoke 2026-12-13 ~11:16 America/Tijuana (tube off): after OnlineOperate `E1 01`, subsequent `D1 12` replies were **0-byte**; `D1 03` resume **writes failed**; `smoke_opcodes` hung and was killed. KizamuBeam must **never** TX `E1 01`. Recovery is **close COM + reopen + Connect (`D1 09`)** — not resume, and not `$X`/D6 unless writes still succeed. Soft-reset did not get a chance (TX already wedged). IRL ~11:18: panel LCD **`Laser 1 err`**. Note only — **do not TX opcodes to clear it**. How to clear is unknown (panel Cooling Check / WP / power cycle).
+- Effect of OnlineOperate `E1` subtypes `03`/`08`/`09`/`0F` (`smoke_opcodes` TX/RX; semantics open)
+- **`E1 00` (cmd `0x3F`) and `E1 01` (cmd `0x3E`) — do not send.** Live msi COM3, tube off:
+  - ~11:16 America/Tijuana: `E1 01` → `D1 12` 0-byte, `D1 03` writes failed, probe hung. LCD **`Laser 1 err`**.
+  - Second smoke (no `E1 01`): **`E1 00`** also → `D1 12` 0-byte; **later Connects FAIL**.
+  KizamuBeam must **never** TX `E1 00`/`E1 01`. **Do not send recovery opcodes.** IRL clear unknown (Cooling Check / WP / power cycle).
 - Live DSP effect of Start-gated `E1 04 D1 00` after S=0 `.out` (suite sends it; **tube-on** still untested)
