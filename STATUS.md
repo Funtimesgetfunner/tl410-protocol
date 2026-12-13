@@ -298,6 +298,20 @@ emitted `ground-truth/circle-triangle/kb-circle-triangle-save.out` via
 | Hatch `a0` | **GAP** vendor ~870 vs KB sample/outline (SVG `fill:none`) |
 | Start | **gated** — Save-only; no ungating without Cyrus OK (incl. 0% Start) |
 
+**Panel LCD Save layout (2026-12-13 ~14:40 America/Tijuana):** blank KB
+`KIZAMU.out` (61×`81`, no `c5` pad) vs USB Tzoutput oval OK. **Fixed KIZAMU LCD
+showed circle** — locked into KB Save emit:
+
+| Lock | Value |
+|---|---|
+| Path | Cut-flagged **`a1`/`a2`** (G-code polylines `flag20=true`) |
+| First `e0 11` | **all zeros** |
+| Filename pad | AutoLaser **`c5 00 00`** at plain `0x1d` (`OutFile::new`) |
+| Fixtures | `KIZAMU-lcd.out` + `KIZAMU-lcd-circle-triangle.out` |
+| msi staging | `upload-staging\KIZAMU-lcd*.out` (store-only re-upload) |
+
+Start **gated**. Contour densify stays parked.
+
 **KB Save vs Tzoutput gaps still open (path encode):** vendor hatch `80`/`a0` fill
 density (~870 segs); optional triangle edge densification byte-identity; `c0`
 1‑LSB rounding (3277 vs 3276). Rel14 long-edge Abs→compact **done**.

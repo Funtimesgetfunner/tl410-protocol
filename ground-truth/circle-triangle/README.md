@@ -54,3 +54,15 @@ Start is still bbox-reskin — **do not Start**.
 Vs `Tzoutput.out`: extents **PASS**; layer A **192×a1 PASS**; layer B **81/a2 PASS**;
 `c5` 100000/300000 **PASS**; hatch `a0` density **GAP** (expected). Start **gated**.
 Contour IRL: smoother but still stairs — **good-enough**, no further densify.
+
+## Panel LCD layout (locked 2026-12-13 ~14:40 America/Tijuana)
+
+Cyrus: fixed KIZAMU LCD **shows circle**. Locked into KB Save:
+
+| File | Size | Notes |
+|---|---|---|
+| `KIZAMU-lcd.out` | 1346 | 192×`a1`, `e0 11` zeros, `c5 00 00` pad |
+| `KIZAMU-lcd-circle-triangle.out` | 1537 | same + cut-flagged triangle (`a1`/`a2`) |
+| Emit | `emit_kizamu_lcd_fix` [`--triangle`] | |
+
+msi: `upload-staging\KIZAMU-lcd*.out` for store-only re-upload. Start gated.
