@@ -4,7 +4,7 @@ Target: an open-source TopWisdom TL-410C driver integrated into KizamuBeam.
 Laser host: `192.168.0.127` (user `Funtimesgetfunner`), AutoLaser V3.5.4 at `C:\AutoLaser`.
 Workspace: `E:\autolaser\rea-work`.
 
-**Test suite: 89 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 71 lib + 7 parity + 1 filename + 10 `topwisdom_out` container).
+**Test suite: 93 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 75 lib + 7 parity + 1 filename + 10 `topwisdom_out` container).
 
 ---
 
@@ -245,8 +245,15 @@ See `FORMAT-out.md` §4F.
 
 **Two-layer writer:** `build_two_layer_job_out` — vendor **body byte-identical**
 (headers + circle path + layer-B table + triangle/fill). XOR file matches after
-stamping AutoLaser filename padding `c5 00 00`. **Not** wired into
-`build_centred_job_out`. **Start still off.**
+stamping AutoLaser filename padding `c5 00 00`.
+
+**Canvas geom (no Tzoutput clone):** `topwisdom_geom::build_job_out_from_canvas`
+emits polyline / circle / hatch layers from millimetres (`0x80`+rel, sampled
+circle, hatch as `80`/`a0`). Power/feed default **0**. **Not** wired into
+`build_centred_job_out` / Start / Save. **Start still off.**
+
+Gaps: hatch-from-SVG (AutoLaser fill ≠ SVG fill); 3+ layers (`cd`/`e0 11`
+unconfirmed). See FORMAT-out §4F.
 
 Optional extra file-only AutoLaser saves (no Start/cut):
 

@@ -266,8 +266,10 @@ square→100 mm reskin; `generated_100mm.out` is **incomplete** (still contains
 KizamuBeam therefore **clones a real AutoLaser body** (`reskin_rect_scaffold` +
 optional zeroed `c0`/`c5`) instead of emitting a minimal hand-built stream.
 `PathOp` / `encode_rel_polyline` plus [`build_two_layer_job_out`] reconstruct
-the circle+triangle vendor **body** (headers + fill + paths). Default Start
-still uses extents-only [`build_centred_job_out`]. **Start remains disabled.**
+the circle+triangle vendor **body** (headers + fill + paths). Canvas millimetre
+polyline / circle / hatch go through `build_job_out_from_canvas` (does not clone
+Tzoutput). Default Start still uses extents-only [`build_centred_job_out`].
+**Start remains disabled.**
 
 ### F. Non-rect sample — circle + triangle (2026-12-13)
 
@@ -317,8 +319,22 @@ geometry from the vendor slice (not re-rasterized from the SVG).
 
 ### Full two-layer writer
 
-On `build_two_layer_job_out` (tests vs `Tzoutput.out`). Not wired to
-`build_centred_job_out` / Start. See STATUS.
+On `build_two_layer_job_out` / `build_layered_job_out` (Tzoutput body parity).
+Canvas geometry (no vendor clone): `topwisdom_geom::build_job_out_from_canvas`
+takes millimetre **polyline**, **circle** (sampled, default 192 steps, CCW from
+east), and **hatch** segments (`0x80` start + `0xa0` end, as in Tzoutput fill).
+Job origin is the design bbox min; extents from that bbox. Default layer tables
+use Tzoutput `e0 11`/`cd` with **zero** `c0`/`c5` (no invented fire). Not wired
+to Start / Save — those still call `build_centred_job_out`.
+
+**Gaps (do not pretend these are done):**
+
+| Gap | Why |
+|---|---|
+| Hatch-from-SVG / closed fill | Inkscape SVG was `fill:none`; AutoLaser fill is a 50 µm scan + `80`/`a0` run we can **replay** or emit from **given** segments. We do not scan-convert arbitrary closed paths to match AutoLaser. KizamuBeam already has `fillLines` in TS — not connected. |
+| Arbitrary layer count | Two layers CONFIRMED (`cd 01 00` then `cd 01 02`, distinct `e0 11`). A 3rd+ layer reuses layer-B `cd`/`e0 11` (**INFERENCE**, no vendor file). |
+| `0x20` flag | Cut vs traverse still INFERENCE. Canvas cut geom uses `flag20=true`. |
+| Save / Start | Still extents-only bbox. **Start stays gated.** |
 
 **Power / laser-on:** non-zero `c0` power slots and Start with S>0 are encoded to
 match AutoLaser exports and are **assumed correct but untested live** — shop
