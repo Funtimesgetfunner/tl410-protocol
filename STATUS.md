@@ -266,11 +266,13 @@ Vendor `SendData.dll` decompile / proxy DLL artifacts are **not published** here
 | `WIRE-transfer.md` | Eth job: 1024-byte chunks + 50-byte header, ack-before-next; no proven start-job |
 | `TRANSFER-sketch.md` | Encode stubs for serial/eth file chunks + optional `E1 04 D1 00`; OnlineOperate does **not** send `.out` |
 
-### Body config blocks (~250 B) still not fully delimited
+### Body config blocks — framed, ids unnamed
 
-`e3 03` / `e3 05` / `e0` runs remain opaque. **Mitigation:** job path clones a
-real AutoLaser scaffold (`rectangle.out`) via `reskin_rect_scaffold` instead of
-emitting a hand-built minimal body. Full opcode table still open for RE.
+394-byte AutoLaser rect/square body is **sequentially delimited** (`walk_rect_scaffold_body`,
+48 records; `FORMAT-out.md` §4E). `e3 03` is a 67-byte blob; `e0` sizes are
+pinned; tail `0x80`/`0x82` are **all-zero** (not art). Semantic names of `e0`
+ids / `dd`/`cd` still need speed/power/circle samples. Job path still clones
+the vendor scaffold via `reskin_rect_scaffold`.
 
 ---
 

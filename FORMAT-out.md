@@ -168,12 +168,11 @@ select how coordinates are packed:
 opcode and a flagged move share a value. Disambiguating them needs a file
 where geometry actually differs.
 
-### Still unresolved
+### Still unresolved (semantics, not framing)
 
-About 250 of the 394 body bytes remain unaccounted for, concentrated in the
-first `0x110` bytes - the `e3`/`e0` configuration blocks. The `e3` sub-records
-(`e3 01 ...`, `e3 03 ...`, `e3 05 ...`) carry varied lengths and are not yet
-delimited.
+The 394-byte AutoLaser rect/square body is **fully delimited** (see §4E). Open:
+names of `e0` ids, `e3 03` inner bytes, `dd`/`d1`/`cd`, and whether empty
+`0x80`/`0x82` tail records ever become real path moves (need circle/triangle).
 
 ### D. Axis extent record - 9 bytes: `e3 01 axis id2 value[5]`
 
@@ -201,16 +200,38 @@ So the reference rectangle spans **425.578 mm in X and 240.622 mm in Y**,
 symmetric about the origin. The `a0` record carrying `212789` independently
 corroborates the X extent.
 
-### E. Other `e3` sub-records
+### E. Other `e3` / `e0` records — sequential scaffold (2026-12-13)
 
-```
-0x002d  e3 03 00 00 ...     config block, length not yet delimited
-0x00ed  e3 05 00 ...        config block
-0x00f5  e3 05 01 ...        config block
-```
+Both AutoLaser bodies (394 B) share **one skeleton**; only ±extent 5-byte blobs
+differ. `tools/walk_scaffold.py` / `walk_rect_scaffold_body` cover **all 394
+bytes** (48 records). Inner payload meaning of `e3 03` / most `e0` ids is still
+unnamed (no speed/power sweep files).
 
-These are followed by large runs of zeros and `e0` parameters. They are the
-remaining unknown.
+| At | Kind | Len | Notes |
+|---|---|---|---|
+| `0x00` | 4 × `e3 01` | 9 each | ±X ±Y extents |
+| `0x24` | pad | 9 | zeros |
+| `0x2d` | `e3 03` blob | 67 | includes inner `e0 12 00 3b 0e` + sparse `0e`; ends at `dd` |
+| `0x70` | `dd 00 00` | 3 | unclassified |
+| `0x73` | `d1 11` / `d1 00` | 2+2 | unclassified (not OnlineOperate D1) |
+| `0x77`… | `e0` table | see ids | `e0 07`/`09`/`04`/`16` duplicate +X/+Y |
+| `0xed` | 2 × `e3 05` | 8 each | `e3 05 00` then `e3 05 01` + 5-byte zeros |
+| `0xfd` | `cd 01 00` | 3 | unclassified |
+| `0x100` | `e0 11` | 10 | zeros |
+| `0x10a` | `c3 01 00` | 3 | flag param |
+| `0x10d` | `c5 02` / `c5 04` | 7 each | feed 7000 / 100000 |
+| `0x11b` | 12 × `c0` | 4 each | power table (3276 ≈ 20 %) |
+| `0x14b` | `0x80` + zeros | 11 | **empty** full move, not art |
+| `0x156` | `0x82 00 00` | 3 | **empty** X-short move |
+| `0x159` | 4 × `a0` pair | 11 each | `a0` + two 5-byte fields; copies of +X/+Y |
+| `0x185` | `e2 02` | 2 | section end |
+| `0x187` | `e0 00 d0` | 3 | trailer (outside checksum) |
+
+`e0` sizes in this scaffold (including opcode): `00`→3, `04`→16, `05`→12,
+`06`/`07`/`08`/`09`/`0c`→7, `0a`/`0b`/`0e`→3, `11`→10, `16`→23.
+
+`generated_100mm_all.out` walks the same skeleton; `generated_100mm.out` does not
+(incomplete extent copies).
 
 ### Job generation (KizamuBeam / live 2026-12-12 America/Tijuana)
 
@@ -218,8 +239,8 @@ remaining unknown.
 (OG SMOKE: reskin of AutoLaser `rectangle.out` / square69-class body). The
 controller walks the outline from the four ±`e3 01` records plus the opaque
 `e3`/`e0`/`c5`/`c0`/`a0` config scaffold — **not** from `0x80`–`0x83` path
-moves. Bytes that look like move opcodes in fixtures sit inside `c0`/padding
-and are not a polyline before `e2 02`.
+moves. Tail `0x80`/`0x82` in the vendor scaffold are **all-zero** records, not
+a design polyline.
 
 **Fixture parity (2026-12-13):** reskin of AutoLaser `rectangle.out` to 69×69 mm
 is **byte-identical** to AutoLaser `square69.out` body. Axis-aligned rectangles
@@ -320,11 +341,11 @@ values — the controller holds its own. Treat as a starting point only.
 
 ## What is NOT yet known
 
-- **Live wire protocol.** The `.out` container is understood; the serial/USB
-  streaming path (`TzStCommThrd_2`, `TZ_OnlineOperate`) is not. Sending a job
-  live needs that separate layer.
-- Several body opcodes (`c3`, `d0`, `d1`, `dd`) are unclassified.
-- Power/speed mapping between layer parameters and the `e3` blocks.
+- Live serial/USB streaming is in `WIRE-*.md` / the KizamuBeam driver (this file
+  is the `.out` container + body).
+- Names of `e0` ids; `e3 03` inner bytes; `dd` / body-`d1` / `cd`.
+- Power/speed mapping vs layer S/F (need two-speed / two-power AutoLaser saves).
+- Whether empty tail `0x80`/`0x82` become polylines on non-rect drawings.
 - Whether the `0x2a` checksum seed is constant across firmware versions.
 
 ## Next verification steps
