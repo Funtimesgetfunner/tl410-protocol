@@ -1,3 +1,11 @@
+tl410-protocol - TopWisdom / TL-410 protocol notes
+Copyright (C) 2026 Funtimesgetfunner and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This file contains the GNU General Public License version 3, plus an
+additional permission (section 7) at the end for use with KizamuBeam.
+Vendor AutoLaser binaries and decompiled vendor code are not part of
+this licensed corpus and are not published in this repository.
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
@@ -684,4 +692,4 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 This repository's protocol notes and maps may be reused in KizamuBeam under
 GPL-3.0-or-later. Do not treat vendor AutoLaser binaries or decompiled vendor
-code as part of this licensed corpus — those are not published here.
+code as part of this licensed corpus - those are not published here.

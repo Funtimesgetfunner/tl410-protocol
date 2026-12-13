@@ -93,10 +93,12 @@ Layer diagrams and per-action function chains: [`docs/ARCHITECTURE.md`](docs/ARC
 
 ## Contributing
 
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Short version:
+
 1. Copy [`models/_template.md`](models/_template.md) → `models/<slug>.md`.
-2. Laser-off smokes only until tube policy is clear.
+2. Laser-off smokes only until tube policy is clear; **do not re-enable Start** until non-rect path encoding is proven.
 3. Record **CONFIRMED** vs guess; attach captures.
 4. Add registry row + preset JSON; call out baud/axis/XOR diffs (may need a small Rust patch in the driver tree).
-5. Do **not** invent hardware opcodes.
+5. Do **not** invent hardware opcodes or publish vendor decompile / proxy DLLs.
 
 Protocol docs are shop RE for the open driver. Prefer evidence-backed, small PRs.
