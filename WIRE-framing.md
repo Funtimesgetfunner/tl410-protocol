@@ -1,6 +1,6 @@
 # Wire protocol — reply / receive framing
 
-Source: decompile [`decompiled-ntfs/0x180004a70.c`](decompiled-ntfs/0x180004a70.c) (`GetMsgAnswer`) and related RX helpers under `decompiled-ntfs/`. Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana. Decompile-only. CONFIRMED vs INFERENCE as marked below.
+Source: SendData.dll RE (`GetMsgAnswer` / RX helpers). Vendor decompile is **not published** in this repo. Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana. Decompile-derived notes. CONFIRMED vs INFERENCE as marked below.
 
 ## Headline
 

@@ -161,7 +161,7 @@ Preference: drive next safe step; ask only for gantry motion, risky/destructive 
 
 ### Still open on wire
 
-**Usable driver (laser-off):** firmware `topwisdom` — serial @ 19200 on **msi** COM3 (FTDI). MPos poll; Move relative `$J` = D2 (X/`0x02`, Y/`0x01`+`param0=1`). **Absolute Move / Frame** = OnlineOperate **`0x2C`/`0x85`** work µm — `(0,0)` and **non-zero XY live-proven** (`probe_abs_2c` +2/+2 mm HIT). **Start/Job** = `build_centred_job_out` → serial raw `.out` + **`E1 04 D1 00`**. **Stop/Pause/Resume** = `D1 01`/`02`/`03`. **Home `$H`** = same `0x2C`/`0x85`+(0,0). Host e-stop = Stop/`D1 01`. Panel LCD sync deferred.
+**Usable driver (laser-off):** firmware `topwisdom` — serial @ 19200 on **msi** COM3 (FTDI). MPos poll; Move relative `$J` = D2 (X/`0x02`, Y/`0x01`+`param0=1`). **Absolute Move / Frame** = OnlineOperate **`0x2C`/`0x85`** work µm — `(0,0)` and **non-zero XY live-proven** (`probe_abs_2c` +2/+2 mm HIT). **Start/Job** = `build_centred_job_out` → serial raw `.out` + **`E1 04 D1 00`**. **Stop/Pause/Resume** = `D1 01`/`02`/`03`. **Home `$H`** = same `0x2C`/`0x85`+(0,0). Host e-stop = Stop/`D1 01`. **Panel LCD:** host OnlineOperate moves update wire/`D1 12` (KB MPos) but the physical LCD paints only on panel key UI — no RE refresh opcode; post-move host re-poll + no-op `0x84` tick do not claim LCD sync.
 
 ### Safety constraint (Funtimesgetfunner, 2026-12-12 America/Tijuana)
 
@@ -202,9 +202,24 @@ KB Start with S=0 proves transfer + Range geometry only — not a cut.
 
 **Build host:** DESKTOP-9NLC4RM (`E:\autolaser\rea-work`) — see `BUILD-HOST.md`. msi = COM3 hardware only.
 
+### Start disabled until real `.out` paths (TPR-9)
+
+KizamuBeam TopWisdom **Start is disabled** (UI + Rust). Today’s builder still
+reskins an AutoLaser **bounding-box rectangle scaffold** and can overlay max
+layer power — a tube-on Start would cut a full-power rectangle, not the design
+paths. Frame / Range / motion / “In Steuerung speichern” (upload without
+Start-tail) remain.
+
+Needed AutoLaser file-only exports to finish path encoding (no tube):
+known **100×50 mm** rectangle; same shape at two speeds; same at two powers;
+circle or triangle. See “Next experiments” below.
+
+Vendor `SendData.dll` decompile / proxy DLL artifacts are **not published** here
+(scrubbed from the tree and history).
+
 ## Not done
 
-### Live wire protocol — decompile + first captures in; driver incomplete
+### Live wire protocol — RE notes + first captures in; driver incomplete
 
 | Doc | Coverage |
 |---|---|

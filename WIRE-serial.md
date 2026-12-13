@@ -1,6 +1,6 @@
 # Wire protocol — serial transport
 
-Source: decompile [`decompiled-ntfs/0x18000fb70.c`](decompiled-ntfs/0x18000fb70.c) (port open) via callers [`0x180010620.c`](decompiled-ntfs/0x180010620.c) / [`0x180010a90.c`](decompiled-ntfs/0x180010a90.c). Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana. Evidence: Ghidra pseudocode + instruction immediates in `SendData.dll` (base `0x180000000`). Pseudocode drops `sprintf_s` varargs; baud/parity come from those immediates.
+Source: SendData.dll RE (port open / callers). Vendor decompile is **not published** in this repo. Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana. Evidence: Ghidra pseudocode + instruction immediates in `SendData.dll` (base `0x180000000`). Pseudocode drops `sprintf_s` varargs; baud/parity come from those immediates.
 
 ## Headline
 

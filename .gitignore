@@ -17,3 +17,8 @@ Thumbs.db
 *.swp
 .vscode/
 .idea/
+
+# Vendor RE artifacts — not published
+decompiled-ntfs/
+proxy/
+

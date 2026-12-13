@@ -1,6 +1,6 @@
 # Wire protocol — online / manual opcodes (`TZ_OnlineOperate`)
 
-Source: decompile [`decompiled-ntfs/0x180002770.c`](decompiled-ntfs/0x180002770.c) (`TZ_OnlineOperate`) plus related builders / [`GetMsgAnswer`](decompiled-ntfs/0x180004a70.c). Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana.
+Source: SendData.dll RE (`TZ_OnlineOperate` / builders / `GetMsgAnswer`). Vendor decompile is **not published** in this repo. Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana.
 
 ## Headline
 

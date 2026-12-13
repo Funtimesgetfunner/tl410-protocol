@@ -9,6 +9,8 @@
 
 Open protocol notes and driver map for **TopWisdom / TZ** laser controllers used with KizamuBeam.
 
+**License:** [GPL-3.0-or-later](LICENSE). These notes are OK to reuse in KizamuBeam under the same terms. Vendor AutoLaser binaries / decompiled vendor code are **not** part of this repo.
+
 Firmware id in the app: **`topwisdom`**. Each MCU model gets its own profile under [`models/`](models/) so boards can be added and smoke-tested without treating TL-410C defaults as universal.
 
 | | |

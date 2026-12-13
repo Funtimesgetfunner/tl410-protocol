@@ -1,6 +1,6 @@
 # Wire protocol — job file transfer / start
 
-Source: decompile [`decompiled-ntfs/0x180003e20.c`](decompiled-ntfs/0x180003e20.c) (transfer thread) and wire path [`decompiled-ntfs/0x18000ebd0.c`](decompiled-ntfs/0x18000ebd0.c). Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana. Decompile-only; no live capture.
+Source: SendData.dll RE (transfer thread / wire path). Vendor decompile is **not published** in this repo. Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana. Decompile-derived notes; no live capture.
 
 ## Headline
 
