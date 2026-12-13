@@ -200,7 +200,7 @@ flowchart TB
 | TS | `jogToLines` / `frameGCode` / Home | G0 / `$J=G90` / `$H` |
 | Streamer | `goto_abs_mm` | bed mm → wire µm |
 | Streamer | `goto_wire_um` | `$H` seeks wire (0,0); settle + cancel poll |
-| Streamer | `run_frame` | laser-off corners via abs |
+| Streamer | `run_frame` | densify + mid-stream `0x2C` fire; settle endpoints |
 | Session | `cmd_0x2c` | |
 | Wire | `encode_cmd_0x2c` | opcode `0x85` + XY + speed% |
 
