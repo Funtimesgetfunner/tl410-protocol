@@ -233,15 +233,17 @@ Worked ethernet position query (key `0x63`): header clear + payload `B2 71` (`D1
 
 ## Not determined
 
-- Whether `D1 01`/`02`/`03` abort/hold a *running* cut the same as the panel (TX confirmed; effect during cut uncaptured)
+Live laser-off probes: `tw-probe` **`smoke_opcodes`** ([`SMOKE-OPCODES.md`](SMOKE-OPCODES.md)). Cut/Pulse/Range-laser/non-zero `c0` stay **assumed OK, untested** (no chiller). Do not smoke `机器原点` `0x2B`/D2 ch3.
+
+- Whether `D1 01`/`02`/`03` abort/hold a *running cut* (idle TX confirmed; **laser-off mid-`0x2C`** is in `smoke_opcodes`; cut effect uncaptured)
 - Whether `机器原点` `0x2B`/D2 ch3 is limit-seek vs large move (still unsafe — do not smoke casually)
 - Distinct host e-stop opcode (RE: none — panel HW only)
-- Meaning of `CE` aux / 35-bit status integer
-- Cmd 7 unit and absolute vs relative (packing confirmed; scale/meaning need capture)
+- Meaning of `CE` aux / 35-bit status integer (layout + idle samples automated; no DLL enum)
+- Cmd 7 unit and absolute vs relative (packing confirmed; `smoke_opcodes` dual `0x82` +1000 / `0x83` ±1)
 - Sign → gantry direction
 - Whether jog reply is echo, new position, or only eth ACK
-- Live XOR key `0x63` vs `0xAA`
-- Names of `D4` parameter ids
-- Meaning of cmd 9 `D5` mode / five 35-bit fields (capture values only)
-- Effect of OnlineOperate `E1` subtypes `00`/`01`/`03`/`08`/`09`/`0F` on the machine
-- Live DSP effect of Start-gated `E1 04 D1 00` after `.out` drain (EXE Start sets `+0x24`)
+- Live XOR key `0x63` vs `0xAA` (`smoke_opcodes` tries `D1 12` under `0xAA` then restores `0x63`)
+- Names of `D4` parameter ids (read-only dump of known ids; Axis A–E + bed already labeled)
+- Meaning of cmd 9 `D5` mode / five 35-bit fields (rel XY speeds=0 live: field1 ΔX, field3 ΔY)
+- Effect of OnlineOperate `E1` subtypes `00`/`01`/`03`/`08`/`09`/`0F` (`smoke_opcodes` TX/RX; semantics open)
+- Live DSP effect of Start-gated `E1 04 D1 00` after S=0 `.out` (suite sends it; **tube-on** still untested)

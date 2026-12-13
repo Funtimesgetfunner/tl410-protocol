@@ -202,6 +202,26 @@ KB Start with S=0 proves transfer + Range geometry only — not a cut.
 
 **Build host:** DESKTOP-9NLC4RM (`E:\autolaser\rea-work`) — see `BUILD-HOST.md`. msi = COM3 hardware only.
 
+### Laser-off opcode smoke (TPR-10)
+
+Suite: `tw-probe` bin **`smoke_opcodes`** · write-up [`SMOKE-OPCODES.md`](SMOKE-OPCODES.md).
+Hard skips: Start/cut with power, Pulse, Range Laser On, non-zero `c0`, `0x2B`/`D2 0x03`.
+
+| Opcode | Automated | IRL still needed |
+|---|---|---|
+| `D1 01/02/03` mid laser-off `0x2C` | TX + MPos/CE | Same during a **cut** (no chiller → skip) |
+| `$X` `0x4D`/`D6` | TX + idle MPos/CE | Alarm-clear when panel shows an alarm |
+| E1 `00`/`01`/`03`/`08`/`09`/`0F` | TX/RX + MPos | Payload meaning / preview bitmap |
+| `E1 04 D1 00` after S=0 `.out` | Transfer + tail + MPos | Tube-on Start (assumed OK, untested) |
+| Cmd 7 `0x82`/`0x83` | Dual +1000 X; Y ±1 | Scale if no Δ |
+| `D5` field1/3 rel | ±300 µm | Full mode map |
+| `CE` aux/35-bit | Samples | Map to Idle/Run (DLL has no enum) |
+| `D4` ids | Read-only known set | Names beyond Axis A–E / bed |
+| `D1 71`–`74` | TX + MPos | UI mapping |
+| XOR `0x63` vs `0xAA` | `D1 12` under AA, restore 63 | `SetMainFramWnd(...,1)` |
+
+Powered Start / Pulse / Range Laser On / non-zero PWM: **assumed OK, untested**.
+
 ### Start disabled until real `.out` paths (TPR-9)
 
 KizamuBeam TopWisdom **Start is disabled** (UI + Rust). Frame / Range / motion /

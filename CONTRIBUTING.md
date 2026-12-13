@@ -20,6 +20,10 @@ These protocol notes are **GPL-3.0-or-later** ([LICENSE](LICENSE)). They are int
 
 See [docs/UPSTREAM-PR.md](docs/UPSTREAM-PR.md). Fork branch: `topwisdom-tl410` on `Funtimesgetfunner/kizamubeam-tl410`.
 
+## Laser-off opcode smoke
+
+`tw-probe` bin `smoke_opcodes` on **msi COM3** — [`SMOKE-OPCODES.md`](SMOKE-OPCODES.md). No tube, no `0x2B` / D2 `0x03`.
+
 ## Samples that unblock path RE
 
 AutoLaser **file save only** (no Start/cut): **circle or triangle** `.out`, plus optional 100×50 mm rect and speed/power sweeps — drop under `ground-truth/`.

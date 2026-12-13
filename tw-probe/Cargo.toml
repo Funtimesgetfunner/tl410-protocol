@@ -97,3 +97,7 @@ path = "src/bin/probe_abs_2c.rs"
 name = "probe_soft_reset"
 path = "src/bin/probe_soft_reset.rs"
 
+[[bin]]
+name = "smoke_opcodes"
+path = "src/bin/smoke_opcodes.rs"
+

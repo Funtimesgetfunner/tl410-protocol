@@ -26,3 +26,12 @@ Non-zero `0x2C`/`0x85` **PASS** (`probe_abs_2c` +2/+2 mm). No retest needed unle
 ## Soft-reset `$X` (TX done)
 
 `probe_soft_reset` msi COM3: **TX OK**, MPos unchanged. If panel ever shows an alarm, try Move → Entsperren / `$X` and note whether it clears (tube off) — that effect still untested.
+
+## Opcode smoke leftovers (after `smoke_opcodes`)
+
+Automated: see [`SMOKE-OPCODES.md`](SMOKE-OPCODES.md). Still needs eyes on the panel:
+
+1. LCD Idle vs `CE` aux while the suite runs (host does not paint LCD).
+2. File list after S=0 `SMOKEOP.out` + start-tail (expect a file; **do not Start**).
+3. If an **alarm** is on screen, `$X` / Entsperren whether it clears.
+4. Never: Pulse, Range Laser On=Yes, powered Start, `机器原点`.
