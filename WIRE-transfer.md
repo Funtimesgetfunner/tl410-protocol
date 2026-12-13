@@ -1,7 +1,6 @@
 # Wire protocol — job file transfer / start
 
-Source: [File transfer RE](bc-ff3b68de-c6f2-5f54-9620-450799c01809) (Grok 4.7 xhigh), 2026-12-12 America/Tijuana.
-Decompile-only. No live capture.
+Source: decompile [`decompiled-ntfs/0x180003e20.c`](decompiled-ntfs/0x180003e20.c) (transfer thread) and wire path [`decompiled-ntfs/0x18000ebd0.c`](decompiled-ntfs/0x18000ebd0.c). Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana. Decompile-only; no live capture.
 
 ## Headline
 

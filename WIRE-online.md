@@ -1,7 +1,6 @@
 # Wire protocol — online / manual opcodes (`TZ_OnlineOperate`)
 
-Source: [Online opcodes RE](bc-ce4accbf-c2f0-5e07-a661-3eee00f85d3b) (Grok 4.7 xhigh), 2026-12-12 America/Tijuana.
-Decompile of `0x180002770.c` + related builders / `GetMsgAnswer`.
+Source: decompile [`decompiled-ntfs/0x180002770.c`](decompiled-ntfs/0x180002770.c) (`TZ_OnlineOperate`) plus related builders / [`GetMsgAnswer`](decompiled-ntfs/0x180004a70.c). Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana.
 
 ## Headline
 

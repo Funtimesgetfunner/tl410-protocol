@@ -1,7 +1,6 @@
 # Wire protocol — serial transport
 
-Source: [Serial transport RE](bc-0db20370-e626-5fea-b158-bd9b486b9d87) (Grok 4.7 xhigh), 2026-12-12 America/Tijuana.
-Evidence: Ghidra pseudocode + instruction immediates in `SendData.dll` (base `0x180000000`). Pseudocode drops `sprintf_s` varargs; baud/parity come from those immediates.
+Source: decompile [`decompiled-ntfs/0x18000fb70.c`](decompiled-ntfs/0x18000fb70.c) (port open) via callers [`0x180010620.c`](decompiled-ntfs/0x180010620.c) / [`0x180010a90.c`](decompiled-ntfs/0x180010a90.c). Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana. Evidence: Ghidra pseudocode + instruction immediates in `SendData.dll` (base `0x180000000`). Pseudocode drops `sprintf_s` varargs; baud/parity come from those immediates.
 
 ## Headline
 

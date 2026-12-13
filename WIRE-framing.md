@@ -1,7 +1,6 @@
 # Wire protocol — reply / receive framing
 
-Source: [Reply framing RE](bc-e887d088-7dbd-59c4-a0f5-06779a611a1d) (Grok 4.7 xhigh), 2026-12-12 America/Tijuana.
-Decompile-only. CONFIRMED vs INFERENCE as marked in the agent report.
+Source: decompile [`decompiled-ntfs/0x180004a70.c`](decompiled-ntfs/0x180004a70.c) (`GetMsgAnswer`) and related RX helpers under `decompiled-ntfs/`. Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana. Decompile-only. CONFIRMED vs INFERENCE as marked below.
 
 ## Headline
 
