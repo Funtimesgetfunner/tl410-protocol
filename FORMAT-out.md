@@ -205,7 +205,7 @@ corroborates the X extent.
 Both AutoLaser bodies (394 B) share **one skeleton**; only ±extent 5-byte blobs
 differ. `tools/walk_scaffold.py` / `walk_rect_scaffold_body` cover **all 394
 bytes** (48 records). Inner payload meaning of `e3 03` / most `e0` ids is still
-unnamed (no speed/power sweep files).
+unnamed. **Speed/power** mapped on the 2026-12-13 100×50 Cut sweep (below).
 
 | At | Kind | Len | Notes |
 |---|---|---|---|
@@ -284,24 +284,53 @@ This file **adds real path moves** (cut/preview content) on top of the same
 `0x0519` and `0x5498`). Combined ±`e3 01` = **72.612 × 128.791 mm** (SVG circle
 ⌀72.612 mm + triangle below) — that rectangle is what panel **Range** walks.
 
-**Layer cut params vs rect/square** (rect had one table, `c5` 7000/100000, all
-power `c0` 3276 ≈ 20 %):
+**Layer cut params vs rect/square** (legacy square69 / early rect had one table,
+`c5` 7000/100000, all power `c0` 3276 ≈ 20 %):
 
 | | `c5` sub2 / sub4 | `c0` id1 / id2 (and 15/16, 17/18) |
 |---|---|---|
-| Rect/square | 7000 / 100000 | 3276 / 3276 (20 % / 20 %) |
+| Rect/square (legacy) | 7000 / 100000 | 3276 / 3276 (20 % / 20 %) |
 | Layer A (circle outline) | **100000 / 100000** | **3276 / 4915 (20 % / 30 %)** |
 | Layer B (triangle + long `80`/`a0` run) | **300000 / 300000** | **0 / 3276 (0 % / 20 %)** |
 
-**Path packing (CONFIRMED on this file):**
+#### 100×50 Cut speed/power sweep (America/Tijuana 2026-12-13)
+
+Five AutoLaser exports under `rectangle test/` (also
+`kizamubeam-src/.../fixtures/topwisdom/rectangle-100x50/`). Same 430 B / 394 B
+body; **only** `c5` sub2 and `c0` power ids change. Path + ±`e3 01` identical.
+
+| File (label) | `c5` sub2 | `c5` sub4 | `c0` id1 (min %) | `c0` id2 (max %) |
+|---|---|---|---|---|
+| 50cutspeed-50maxpw | **50000** | **100000** | 4915 (**30**) | 8192 (**50**) |
+| 150cutspeed-50maxpw | **150000** | 100000 | 4915 (30) | 8192 (50) |
+| 5cutspeed-50maxpw | **15000**† | 100000 | 4915 (30) | 8192 (50) |
+| 50cutspeed-5maxpw | 50000 | 100000 | 819 (**5**) | 819 (**5**) |
+| 50cutspeed-95maxpw | 50000 | 100000 | 4915 (30) | 15564 (**95**) |
+
+† Filename says `5cutspeed`; bytes are **15 mm/s** (15000 µm/s). Trust bytes.
+
+Also in the same folder: `base-rectnagle-engrave.out` (22397 B) — Engrave fill of
+the rect: **1001×** `80`/`a0` hatch pairs; `c5` **300000 / 300000** (both slots).
+Cut sweep above keeps sub4 at 100000; Engrave raises both feeds.
+
+**Map (CONFIRMED):** Cut `c5` sub2 = cut speed **µm/s** (= mm/s × 1000); sub4 stays
+**100000** on every Cut file in this sweep. `c0` id1 = Work-tab **min** %, id2 =
+**max** % on 14-bit scale (`per_mille_to_14bit`). Ids 0x15/0x17 copy id1; 0x16/0x18
+copy id2. KB Save: `cut_params_from_layer_smin_smax` + `;KB_TW_LAYER=… sMin= sMax=`.
+
+**AABB rect path (CONFIRMED on all five):** `0x80` Abs(0,0) + pad `0x82 00 00`
+then four `0xa0` absolute corners `(0,50k)→(100k,50k)→(100k,0)→(0,0)` — **no**
+cut-flagged `0xa1`/`0xa2`.
+
+**Path packing (CONFIRMED on circle+triangle file):**
 
 | Opcode | Size | Role |
 |---|---|---|
 | `0x80` | 11 | **absolute** 35-bit XY (µm) |
-| `0x82` | 3 | relative X 14-bit; vendor emits `0x82 00 00` right after the start `0x80` |
+| `0x82` | 3 | relative X 14-bit; vendor emits `0x82 00 00` right after the start `0x80` (circle / empty scaffold) |
 | `0xa1` (`0x81\|0x20`) | 5 | **relative** 14-bit XY — 192 steps around the circle, closing on start |
 | `0x81` / `0xa2` | 5 / 3 | relative XY / X (`0xa2` = `0x82\|0x20`) — triangle outline |
-| `0xa0` + two 35-bit | 11 | hatch/pair form (870 with matching `0x80` in layer B) |
+| `0xa0` + two 35-bit | 11 | absolute waypoint (AABB rect corners) **or** hatch end (with matching `0x80`) |
 
 Circle geometry: start `(72.612, 36.306)` mm, centroid `(36.306, 36.306)`, r≈36.306 mm
 (= SVG radius). `encode_rel_polyline` **byte-matches** body `0x14B..0x519`.
