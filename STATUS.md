@@ -277,7 +277,7 @@ Start **gated**.
 **Start hazard (keep gated):** if Start were re-enabled on `build_centred_job_out`
 (rectangle scaffold + max layer power), a tube-on Start would cut a **full-power
 extents rectangle**, not the design. Save/upload already use path emit
-(`build_save_out_from_gcode`). Contour densify deferred — path `.out` parity first.
+(`build_save_out_from_gcode`). Contour densify + mid-stream `0x2C` fire (less per-chord pause) in KB `run_frame`.
 
 **KB Save vs Tzoutput gaps still open (path encode):** vendor hatch `80`/`a0` fill
 (~870 segs; SVG `fill:none` → KB outline-only); layer `c5`/`c0` magnitude vs Work
