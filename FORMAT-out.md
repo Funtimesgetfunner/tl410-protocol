@@ -268,8 +268,8 @@ optional zeroed `c0`/`c5`) instead of emitting a minimal hand-built stream.
 `PathOp` / `encode_rel_polyline` plus [`build_two_layer_job_out`] reconstruct
 the circle+triangle vendor **body** (headers + fill + paths). Canvas millimetre
 polyline / circle / hatch go through `build_job_out_from_canvas` (does not clone
-Tzoutput). Default Start still uses extents-only [`build_centred_job_out`].
-**Start remains disabled.**
+Tzoutput). Save/upload use that path; [`build_centred_job_out`] is tests/SMOKE
+only. **Start remains disabled** (no live fire).
 
 ### F. Non-rect sample — circle + triangle (2026-12-13)
 
@@ -313,9 +313,9 @@ outline + 870×`80`/`a0` fill + trailer `e2 02 e0 00 d0`. Body is
 `c5 00 00` at header `0x1d`; our `OutFile::new` NULs that slot (checksum
 follows). Stamp vendor header bytes to match the **whole XOR file**.
 
-`0x20` flag (cut vs traverse) is still **INFERENCE**. Default job path is still
-extents-only — **do not re-enable Start**. Hatch fill is replayed as `PathOp`
-geometry from the vendor slice (not re-rasterized from the SVG).
+`0x20` flag (cut vs traverse) is still **INFERENCE**. Save/upload emit design
+paths; **do not re-enable Start**. Vendor hatch fill can be replayed as `PathOp`;
+KB scan fill uses isolated horizontal G1 → `80`/`a0`.
 
 ### Full two-layer writer
 

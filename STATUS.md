@@ -233,9 +233,9 @@ exports are extents-only**. `reskin_rect_scaffold(rectangle.out → 69×69)` is
 So for axis-aligned rectangles, “path encoding” **is** the ±`e3 01` extents +
 opaque scaffold — our builder already matches vendor files for that class.
 
-**Why Start stays off:** default Start still **writes** bbox-reskin
-(`build_centred_job_out`). A live job from the panel would still cut the box,
-not the art. Two-layer emit is a separate builder, not the Start path.
+**Why Start stays off:** no live fire (no chiller). Save / upload already emit
+design paths (`build_save_out_from_gcode`). Start-tail `E1 04 D1 00` stays
+refused. `build_centred_job_out` is not on Start.
 
 **Sample in (2026-12-13 10:42 America/Tijuana):** AutoLaser **circle+triangle**
 `.out` (21697 B) + SVG in `ground-truth/circle-triangle/`. Path opcodes are

@@ -93,7 +93,7 @@ Call chains: [`ARCHITECTURE.md`](ARCHITECTURE.md) §C / §D / §E.
 
 1. KB **Save `.out`** or **In Steuerung speichern** (upload-only).
 2. On panel: select file → **Range**, Laser On = **No** ([PANEL-GUIDE](../PANEL-GUIDE.md)).
-3. Outline should match drawing extents (scaffold path is extents-based on TL-410C).
+3. Range should follow design paths (Save/upload emit polylines/hatch, not bbox-only).
 
 Powered **Start** only with shop approval — record as a separate “tube-on” section.
 
