@@ -274,13 +274,26 @@ order (2, 4, 9 → file **2, 9, 4**). Save/upload now stable-partitions the same
 (`cd 00` then `cd 02`). `e0 11` rank still uses sorted unique ids, not file order.
 Start **gated**.
 
-Optional extra file-only AutoLaser saves (no Start/cut):
+**Start hazard (keep gated):** if Start were re-enabled on `build_centred_job_out`
+(rectangle scaffold + max layer power), a tube-on Start would cut a **full-power
+extents rectangle**, not the design. Save/upload already use path emit
+(`build_save_out_from_gcode`). Contour densify deferred — path `.out` parity first.
+
+**KB Save vs Tzoutput gaps still open (path encode):** vendor hatch `80`/`a0` fill
+(~870 segs; SVG `fill:none` → KB outline-only); layer `c5`/`c0` magnitude vs Work
+tab; placement/extents (Tz ±72.6×128.8 vs KB combined bbox); triangle vendor
+`81`/`a2` mix vs KB `a1`+Rel14. Rel14 long-edge Abs→compact **done**
+(`cursor/tw-polyline-subdivide-63ca`).
+
+Optional extra **file-only** AutoLaser saves (no Start/cut) — drop on msi
+`kizamubeam-tl410\` or USB; we auto-COM3 upload when useful:
 
 | Ask | Why |
 |---|---|
-| Rectangle **100×50 mm** | Distinct-axis parity vs 425.578×240.622 / 69×69 |
-| Same shape @ **two speeds** | Isolate feed (`c5`) vs geometry (we now have two speeds **across layers**) |
-| Same shape @ **two powers** | Confirm `c0` (we now have 0 / 20 / 30 % across slots) |
+| Rectangle **100×50 mm** | Distinct-axis extents parity (rect = extents-only is OK) |
+| **Same** closed shape @ **two speeds** (two files) | Isolate `c5` feed vs geometry |
+| **Same** closed shape @ **two powers** (two files) | Isolate `c0` power encoding |
+| Solo **circle** or **triangle** (if not already in Tzoutput) | One-layer path packing without hatch noise |
 
 Vendor `SendData.dll` decompile / proxy DLL artifacts are **not published** here
 (scrubbed from the tree and history).
