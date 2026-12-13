@@ -222,13 +222,35 @@ and are not a polyline before `e2 02`.
 
 **Fixture parity (2026-12-13):** reskin of AutoLaser `rectangle.out` to 69×69 mm
 is **byte-identical** to AutoLaser `square69.out` body. Axis-aligned rectangles
-therefore need no path-move injection to match vendor exports.
+therefore need no path-move injection to match vendor exports. After zeroing
+extent 5-byte fields, rect vs square differ in **0** structural bytes.
+
+**Extent copy map (body offsets, rectangle fixture):** each ±axis value appears
+in the leading `e3 01` quartet **and** is duplicated in mid-body / tail slots
+(reskin must rewrite all copies):
+
+| Role | Body offsets (5-byte value) |
+|---|---|
+| +X | `0x04`, `0x93`, `0xa6`, `0xc1`, `0x165`, `0x170` |
+| +Y | `0x0d`, `0x98`, `0xb4`, `0xcb`, `0x15f`, `0x16a` |
+| −X / −Y | leading `0x16` / `0x1f` only (no mid-body negatives in this scaffold) |
+
+Mid-body copies sit under `e0` id fields (`e0 07`/`09`/`16`…) and in the `a0`
+tail cluster before `e2 02`. `generated_100mm_all.out` matches a full
+square→100 mm reskin; `generated_100mm.out` is **incomplete** (still contains
+69000 blobs). Reskin replaces only *old* extent blobs so scaffold `c5 sub=4`
+(= 100000) is not corrupted when the new size is also 100 mm.
 
 KizamuBeam therefore **clones a real AutoLaser body** (`reskin_rect_scaffold` +
 optional zeroed `c0`/`c5`) instead of emitting a minimal hand-built stream.
 Optional experimental `insert_path_moves_before_section_end` exists but is
 **not** on the default job path. **Start remains disabled** until non-rect
 geometry encoding is proven (circle/triangle exports still missing).
+
+### Blocked — need non-rect sample
+
+No further path-opcode discovery is possible from current disk fixtures. Exact
+ask: one AutoLaser **circle or triangle** `.out` (file save only). See STATUS.
 
 **Power / laser-on:** non-zero `c0` power slots and Start with S>0 are encoded to
 match AutoLaser exports and are **assumed correct but untested live** — shop

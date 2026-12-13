@@ -105,12 +105,15 @@ for text_s in ["X+", "X-", "Y+", "Y-", "Z+", "复位", "定位", "出光", "吹�
 # List all SendData zero-arg D1* builders from decompiled-ntfs filenames we care about
 decomp = Path(r"E:\autolaser\rea-work\tl410-protocol\decompiled-ntfs")
 print("\n=== D1 builders (short) ===")
-for p in sorted(decomp.glob("0x18000a*.c")):
-    t = p.read_text(errors="ignore")
-    if "*param_1 = 0x" in t and "0xd1" in t.lower():
-        # extract assignment lines
-        for line in t.splitlines():
-            if "param_1" in line and ("0x" in line or "d1" in line.lower()):
-                if "=" in line and "param_1[" not in line or "param_1 =" in line or "*param_1" in line:
-                    if any(x in line for x in ("0x", "d1", "D1")):
-                        print(p.name, line.strip())
+if not decomp.is_dir():
+    print("skip: vendor decompile not published (decompiled-ntfs/ scrubbed)")
+else:
+    for p in sorted(decomp.glob("0x18000a*.c")):
+        t = p.read_text(errors="ignore")
+        if "*param_1 = 0x" in t and "0xd1" in t.lower():
+            # extract assignment lines
+            for line in t.splitlines():
+                if "param_1" in line and ("0x" in line or "d1" in line.lower()):
+                    if "=" in line and "param_1[" not in line or "param_1 =" in line or "*param_1" in line:
+                        if any(x in line for x in ("0x", "d1", "D1")):
+                            print(p.name, line.strip())

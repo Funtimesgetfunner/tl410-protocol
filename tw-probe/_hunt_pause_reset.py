@@ -164,8 +164,11 @@ print("hits", count)
 # What is OnlineOperate 0x4D?
 print("\n=== SendData case 0x4d from decompile if present ===")
 p = Path(r"E:\autolaser\rea-work\tl410-protocol\decompiled-ntfs\0x180002770.c")
-t = p.read_text(errors="ignore")
-idx = t.find("case 0x4d")
-print(t[idx : idx + 400] if idx >= 0 else "not found")
-idx = t.find("case 0x4D")
-print(t[idx : idx + 400] if idx >= 0 else "no 0x4D")
+if not p.is_file():
+    print("skip: vendor decompile not published (decompiled-ntfs/ scrubbed)")
+else:
+    t = p.read_text(errors="ignore")
+    idx = t.find("case 0x4d")
+    print(t[idx : idx + 400] if idx >= 0 else "not found")
+    idx = t.find("case 0x4D")
+    print(t[idx : idx + 400] if idx >= 0 else "no 0x4D")

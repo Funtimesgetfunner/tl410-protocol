@@ -218,10 +218,18 @@ would still be emitted as a **bbox rect + max layer power** — tube-on would cu
 the box, not the art. Until we have AutoLaser exports of **non-rect** geometry
 (or a proven path-move writer), Start must not ship.
 
-Needed file-only exports (no tube) to close the remaining gap:
-- **100×50 mm** rectangle (parity / scale cross-check)
-- same shape at two speeds; same at two powers
-- **circle or triangle** (first look at non-extents geometry / `0x80`–`0x83`)
+Needed file-only AutoLaser exports (draw → Save `.out` only; **no Start/cut**, no
+chiller). Drop files under `tl410-protocol/ground-truth/` (or hand to DESKTOP):
+
+| Ask | Why |
+|---|---|
+| **Circle** (e.g. ⌀50 mm) **or triangle** | First non-rect geometry — only way to see if/where `0x80`–`0x83` (or other) path records appear. **Blocked without this.** |
+| Rectangle **100×50 mm** | Distinct-axis parity vs current 425.578×240.622 / 69×69 fixtures |
+| Same shape @ **two speeds** | Isolate feed (`c5`) vs geometry |
+| Same shape @ **two powers** | Confirm `c0` 14-bit scale (3276 ≈ 20%) |
+
+Until a circle/triangle `.out` exists, further path RE from disk is exhausted:
+all on-disk AutoLaser jobs are extent-reskins of one scaffold (see FORMAT-out).
 
 Vendor `SendData.dll` decompile / proxy DLL artifacts are **not published** here
 (scrubbed from the tree and history).

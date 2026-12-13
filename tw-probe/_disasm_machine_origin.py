@@ -155,11 +155,15 @@ for name, va, vs, rp, rs in sections:
 # Read SendData builders for 0x2d-0x32
 print("\n=== SendData D1 builders 0x2d-0x32 ===")
 sd = Path(r"E:\autolaser\rea-work\tl410-protocol\autolaser-files\SendData.dll").read_bytes()
-# Just print the tiny decompiled files
-for p in sorted(Path(r"E:\autolaser\rea-work\tl410-protocol\decompiled-ntfs").glob("0x18000ac*.c")):
-    t = p.read_text(encoding="utf-8", errors="ignore")
-    # extract the actual code body after pseudocode header
-    if "undefined8" in t:
-        body = t[t.index("undefined8") :]
-        print(f"\n--- {p.name} ---")
-        print(body[:500])
+decomp = Path(r"E:\autolaser\rea-work\tl410-protocol\decompiled-ntfs")
+if not decomp.is_dir():
+    print("skip: vendor decompile not published (decompiled-ntfs/ scrubbed)")
+else:
+    # Just print the tiny decompiled files
+    for p in sorted(decomp.glob("0x18000ac*.c")):
+        t = p.read_text(encoding="utf-8", errors="ignore")
+        # extract the actual code body after pseudocode header
+        if "undefined8" in t:
+            body = t[t.index("undefined8") :]
+            print(f"\n--- {p.name} ---")
+            print(body[:500])
