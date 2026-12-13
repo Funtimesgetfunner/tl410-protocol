@@ -1,0 +1,28 @@
+# IRL checks (tube OFF)
+
+## Retest: scaffold SMOKE preview
+
+After the next `smoke_shared` job transfer (or hand-push of rebuilt SMOKE.out):
+
+1. Panel file still named **SMOKE** / **SMOKE OUT**?
+2. Preview: expect a **small centred square outline** (10 mm), not blank white.
+3. Blue **+** may still sit at the work-origin corner (upper-right on this machine) — that is OK.
+4. Power/Speed readouts may be **non-zero** (scaffold inherits AutoLaser params) — **do not Start** unless tube is confirmed OFF; hand on E-stop.
+5. Reply: preview yes/no + any Power/Speed numbers shown while Idle.
+
+## Optional Y sanity
+
+1. AutoLaser closed; gantry **not** hard against top-right home (a bit into the bed).
+2. Reply whether panel Y still moves with panel Y± (we soft-limited at home earlier).
+
+## Stop / pause / resume (already TX-OK)
+
+Host Stop=`D1 01`, Pause=`D1 02`, Resume=`D1 03`. Home `$H` = `0x2C` work-origin (≈0,0). `机器原点` still unsafe.
+
+## Absolute Move (done 2026-12-12 America/Tijuana)
+
+Non-zero `0x2C`/`0x85` **PASS** (`probe_abs_2c` +2/+2 mm). No retest needed unless regressions.
+
+## Soft-reset `$X` (TX done)
+
+`probe_soft_reset` msi COM3: **TX OK**, MPos unchanged. If panel ever shows an alarm, try Move → Entsperren / `$X` and note whether it clears (tube off) — that effect still untested.

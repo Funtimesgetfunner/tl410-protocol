@@ -1,0 +1,94 @@
+﻿=== interesting IAT ===
+  0x14059cbc8 SendData.dll:TZ_OnlineOperate
+  0x14059cbd0 SendData.dll:GetMsgAnswer
+  0x14059cbd8 SendData.dll:DeleteTzUsbDevicesInfoList
+  0x14059cbe0 SendData.dll:SetMainFramWnd
+  0x14059cbe8 SendData.dll:DelAnswerList
+  0x14059cbf0 SendData.dll:NetPermitRestart
+  0x14059cbf8 SendData.dll:GetWidthAndHigh
+  0x14059cc00 SendData.dll:TzEtCommThrd
+  0x14059cc08 SendData.dll:TZ_WorkData2File
+  0x14059cc10 SendData.dll:TZ_TransUpgradeFile
+  0x14059cc18 SendData.dll:TzEnumUsbDevices
+  0x14059cc20 SendData.dll:TzStCommThrd_2
+  0x14059cc28 SendData.dll:TZ_TransFileOperate
+TransFile IAT: ['0x14059cc28']
+
+=== TransFile call sites (1) ===
+  call@0x1401dc38f fn=0x1401dc020
+
+======== trans_caller@0x1401dc38f 0x1401dc020..0x1401dc2a0 ========
+  0x1401dc02f: mov      qword ptr [rsp + 0x20], 0xfffffffffffffffe
+  0x1401dc040: mov      rbx, r9
+  0x1401dc043: mov      ebp, r8d
+  0x1401dc050: call     qword ptr [rip + 0x3c31ba] ; ?
+  0x1401dc06b: mov      dword ptr [rdi + 0x38], r14d
+  0x1401dc077: movzx    eax, byte ptr [rsp + 0xc0]
+  0x1401dc07f: mov      byte ptr [rdi + 0x3c], al
+  0x1401dc08e: movzx    eax, byte ptr [rip + 0x407037]
+  0x1401dc095: mov      byte ptr [rdi + 0x48], al
+  0x1401dc098: mov      byte ptr [rdi + 0x49], r14b
+  0x1401dc09c: movzx    eax, byte ptr [rdi + 0xb]
+  0x1401dc0ae: mov      eax, dword ptr [rsp + 0xa0]
+  0x1401dc0bb: call     0x14055b2b6
+  0x1401dc0cb: call     qword ptr [rdx + 0xf8]
+  0x1401dc0e2: call     0x14055b2b6
+  0x1401dc0f2: call     qword ptr [rdx + 0xf8]
+  0x1401dc111: cmp      byte ptr [rip + 0x5e8e60], r14b
+  0x1401dc11a: mov      byte ptr [rsi + 0x218], r14b
+  0x1401dc123: mov      byte ptr [rsi + 0x218], 1
+  0x1401dc142: lea      rcx, [rsp + 0x28]
+  0x1401dc147: call     0x14055b3ac
+  0x1401dc14d: mov      r12, qword ptr [rsp + 0xc8]
+  0x1401dc172: lea      rcx, [rsp + 0x80]
+  0x1401dc17a: call     qword ptr [rip + 0x3c2f10] ; ?
+  0x1401dc180: lea      rcx, [rsp + 0x80]
+  0x1401dc188: call     qword ptr [rip + 0x3c3112] ; ?
+  0x1401dc191: xor      r9d, r9d
+  0x1401dc194: xor      r8d, r8d
+  0x1401dc197: lea      rcx, [rsp + 0x28]
+  0x1401dc19c: call     0x14055b3a6
+  0x1401dc1a5: lea      rcx, [rsp + 0x28]
+  0x1401dc1aa: call     0x14055b394
+  0x1401dc1b0: lea      rcx, [rsp + 0x80]
+  0x1401dc1b8: call     qword ptr [rip + 0x3c271a] ; ?
+  0x1401dc1c4: lea      rcx, [rsp + 0x28]
+  0x1401dc1c9: call     0x14055b3a0
+  0x1401dc1d5: lea      rcx, [rsp + 0x28]
+  0x1401dc1da: call     0x14055b39a
+  0x1401dc1e0: lea      rcx, [rsp + 0x28]
+  0x1401dc1e5: call     0x14055b394
+  0x1401dc1eb: lea      rcx, [rsp + 0x80]
+  0x1401dc1f3: call     qword ptr [rip + 0x3c26df] ; ?
+  0x1401dc20b: call     0x14055b388
+  0x1401dc221: call     0x14055afd8
+  0x1401dc234: mov      r8d, ebx
+  0x1401dc237: lea      rcx, [rsp + 0x28]
+  0x1401dc23c: call     0x14055b38e
+  0x1401dc24f: movzx    ecx, byte ptr [rdi + 8]
+  0x1401dc261: xor      byte ptr [r11], cl
+  0x1401dc27f: mov      r8d, 0x96
+  0x1401dc285: call     0x14055cb78
+
+=== msgmap id 0x404 (start) / 0x408 (frame?) / 0x405 ===
+  id=0x433 pfn=0x1400c45e0 map@0x1405bcc50
+  id=0x433 pfn=0x1400db550 map@0x1405c4160
+  id=0x433 pfn=0x1400df420 map@0x1405c5220
+  id=0x433 pfn=0x140107320 map@0x1405cc2c0
+  id=0x404 pfn=0x140134850 map@0x1405d2db0
+  id=0x409 pfn=0x140131050 map@0x1405d2e10
+  id=0x408 pfn=0x140133ab0 map@0x1405d2e50
+  id=0x433 pfn=0x140150740 map@0x1405d7e70
+  id=0x433 pfn=0x1402ff250 map@0x1405faf50
+
+=== strings ===
+  开始: ['0x99c5b4', '0x9a0ad4', '0x9a31fc', '0x9a7050', '0x9acc9c']
+  启动: ['0x99eb00']
+  下载: ['0x99b9a6', '0x99c678', '0x9a25be', '0x9a2600', '0x9a2624']
+  加工: ['0x99c0b4', '0x99d242', '0x99de48', '0x99ea90', '0x99edb0']
+  输出: ['0x99c808', '0x99f770', '0x99f7b8', '0x9a6210', '0x9b219c']
+  传送: []
+  发送: []
+  运行: ['0x9b1f80']
+  Start: []
+  Download: []

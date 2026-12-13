@@ -1,0 +1,99 @@
+[package]
+name = "tw-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "TopWisdom Session live probes (connect / RE jogs)"
+
+[[bin]]
+name = "tw-probe"
+path = "src/main.rs"
+
+[[bin]]
+name = "find_y_axis"
+path = "src/bin/find_y_axis.rs"
+
+[[bin]]
+name = "motion_batch"
+path = "src/bin/motion_batch.rs"
+
+[[bin]]
+name = "probe_abs_y"
+path = "src/bin/probe_abs_y.rs"
+
+[[bin]]
+name = "restore_x"
+path = "src/bin/restore_x.rs"
+
+[[bin]]
+name = "probe_cmd6_y"
+path = "src/bin/probe_cmd6_y.rs"
+
+[[bin]]
+name = "probe_03"
+path = "src/bin/probe_03.rs"
+
+[[bin]]
+name = "hunt_y"
+path = "src/bin/hunt_y.rs"
+
+[[bin]]
+name = "probe_d5"
+path = "src/bin/probe_d5.rs"
+
+[[bin]]
+name = "probe_d5_y"
+path = "src/bin/probe_d5_y.rs"
+
+[[bin]]
+name = "probe_d5_mode"
+path = "src/bin/probe_d5_mode.rs"
+
+[[bin]]
+name = "hunt_y_hi"
+path = "src/bin/hunt_y_hi.rs"
+
+[[bin]]
+name = "reprobe_off_corner"
+path = "src/bin/reprobe_off_corner.rs"
+
+[[bin]]
+name = "confirm_y"
+path = "src/bin/confirm_y.rs"
+
+[[bin]]
+name = "probe_d5_confirm"
+path = "src/bin/probe_d5_confirm.rs"
+
+[[bin]]
+name = "probe_d5_plus"
+path = "src/bin/probe_d5_plus.rs"
+
+[[bin]]
+name = "probe_park"
+path = "src/bin/probe_park.rs"
+
+[dependencies]
+kizamubeam-core = { path = "../../kizamubeam-src/src-tauri/core" }
+serialport = { version = "4", default-features = false }
+
+[[bin]]
+name = "panel_compare"
+path = "src/bin/panel_compare.rs"
+
+[[bin]]
+name = "smoke_shared"
+path = "src/bin/smoke_shared.rs"
+
+[[bin]]
+name = "watch_pos"
+path = "src/bin/watch_pos.rs"
+
+[[bin]]
+name = "probe_abs_2c"
+path = "src/bin/probe_abs_2c.rs"
+
+[[bin]]
+name = "probe_soft_reset"
+path = "src/bin/probe_soft_reset.rs"
+

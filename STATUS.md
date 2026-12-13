@@ -1,0 +1,261 @@
+# TL-410C driver — status
+
+Target: an open-source TopWisdom TL-410C driver integrated into KizamuBeam.
+Laser host: `192.168.0.127` (user `Funtimesgetfunner`), AutoLaser V3.5.4 at `C:\AutoLaser`.
+Workspace: `E:\autolaser\rea-work`.
+
+**Test suite: 61 passing** (44 lib + 7 parity + 10 container).
+
+---
+
+## Done and verified against ground truth
+
+### 1. `.out` container — **cracked, byte-identical round-trip**
+
+| Element | Value | Evidence |
+|---|---|---|
+| Obfuscation | XOR `0x63` over the whole file | verified |
+| Magic | `0xe2` at offsets 0 and 6 | verified |
+| Length field | 28 bits / four 7-bit digits; `total - 0x14` | 410 + 20 = 430 ✓ |
+| Header | 32 bytes (8 prefix + 24 filename) | verified |
+| Filename | ASCII, NUL padded | `"Tzoutput"` ✓ |
+| Trailer | `e3 02`, excluded from checksum | verified |
+| Checksum | XOR accumulator, seed `0x2a`, over `[0x14 : total-0x18]` | `0x0073` ✓ |
+
+Decoding the real file and re-encoding reproduces **all 430 bytes and the same
+SHA-256**. This is the proof that the container is fully understood.
+
+- Rust: `core/src/topwisdom.rs`
+- Tests: `core/tests/topwisdom_out.rs` (10)
+- Fixture: `core/tests/fixtures/topwisdom/rectangle.out`
+
+### 2. Coordinate scale — **calibrated against a known drawing**
+
+This was the open question. It is now settled empirically.
+
+Machine: TL-410C, work area **500 x 700 mm** (control panel and AutoLaser UI agree).
+
+A square known to be exactly **69 x 69 mm** was drawn and exported. Its `e3 01`
+records carry **±69000 units**:
+
+| Interpretation | Result | Verdict |
+|---|---|---|
+| units = mm x 1000 | **69.000 mm** | **matches the drawn size** |
+| units = mm x 2000 | 34.500 mm | refuted |
+
+So the scale is **millimetres x 1000** — micrometres — rounded away from zero,
+emitted as signed 35-bit values in five 7-bit digits, clamped to ±100000 mm.
+This also agrees with `FUN_180007470`, which computes `(int)(value * 1000.0 + 0.5)`.
+
+Two fixtures now pin this down:
+- `square69.out` — 69 x 69 mm, ±69000 units, both axes identical
+- `rectangle.out` — 425.578 x 240.622 mm
+
+### 2b. Correction: these records are *size*, not position
+
+The 69 mm square was placed at **20, 20** on the bed, yet its `e3 01` records are
+**symmetric about zero** (±69000, no 20000 anywhere). The same holds for the
+rectangle.
+
+Therefore the four `e3 01` records describe **extents around a local origin**,
+not an absolute bed position. A test now asserts this symmetry for both files.
+
+**Absolute placement is still unlocated.** The `e0` parameter block is the most
+likely home; that is the next thing to pin down.
+
+### 2c. Correction: `c5` records are constants, not geometry
+
+The `c5 sub=2 → 7000` and `c5 sub=4 → 100000` records are **byte-identical in
+both fixtures**, despite the drawings differing in size and position. They are
+constant header/feed values (possibly a feed rate and a fixed 100 mm field), not
+geometry. An earlier guess that they encoded feed or coordinates was wrong.
+
+### 2d. The file stores relative geometry, not bed placement
+
+Two fixtures were compared byte-for-byte:
+
+| Fixture | Drawing | Placement |
+|---|---|---|
+| `square69.out` | 69 x 69 mm | 20, 20 |
+| `rectangle.out` | 425.578 x 240.622 mm | (unrecorded) |
+
+Findings:
+
+- **42 of 394 body bytes differ**, and every one of them lies inside an extent
+  record (`e3 01` at 0x00-0x23, repeated copies at 0x95/0xa8/0xb6/0xc3/0xcd,
+  and the two `a0` records at 0x164/0x16f).
+- The **15 `e0` parameter records are byte-identical** across both files.
+- The 20 mm placement offset appears **nowhere** — searched for `20000` units in
+  both 35-bit and 14-bit encodings, and for `20000000`. No match.
+
+**Conclusion: the `.out` file carries the drawing relative to its own centre
+(the extent records are symmetric about zero). Absolute bed placement is not
+stored in the file.**
+
+This is a useful simplification: a driver needs to emit size and shape, not
+machine placement. Where AutoLaser keeps the placement (job origin setting, or
+sent separately over the wire) is a separate question and does not block
+encoding a valid file.
+
+### 3. Record structures — **byte-exact against the reference**
+
+| Form | Size | Layout | Example from the real file |
+|---|---|---|---|
+| parameter | 4 | `op id vhi vlo` (14-bit) | `c0 01 19 4c` → param 1 = 3276 |
+| feed | 7 | `c5 sub v[5]` (35-bit) | `c5 04 00 00 06 0d 20` → 100 mm |
+| offset | 6 | `a0 v[5]` (35-bit) | `a0 00 00 0c 7e 35` → 212789 |
+
+Rust builders reproduce these byte sequences exactly (11 unit tests).
+
+`3276` recurs for params 1, 2, 21, 22, 23, 24 and equals `0x3FFF/5` — i.e. **20 %
+of full scale**, consistent with a power setting.
+
+- Rust: `core/src/topwisdom_body.rs` (11 tests)
+
+### 4. Move opcodes — **from the decompile**
+
+`0x80` both axes 35-bit · `0x81` both 14-bit · `0x82` X only · `0x83` Y only ·
+`0xa0` flagged 35-bit. Low two bits select the packing; `0x40` is a flag bit
+(`0x80|0x40 = 0xc0`, which is why a flagged move collides with the parameter
+opcode).
+
+---
+
+## Live wire — capture progress (2026-12-12)
+
+| Fact | Evidence |
+|---|---|
+| COM3 FTDI @ **19200 8N1**, XOR TX **`0x63`**, RX **plaintext** | proxy `tzproxy.log` |
+| Connect: `D1 09` (`B2 6A`) then `D4` reads — no reply to keepalive alone | `CAPTURE-connect-2026-12-12.md` |
+| Position cmd 5: `D1 12` → µm (e.g. 569.050 / 68.202 mm) | same log |
+| Axis Control = cmd **`0x2A`**: ids `0x221`…`0x261` | decompile + Axis Control poll |
+| Version: `D4 00` id `0x2FF` → ASCII | connect capture |
+
+Rust codec: `kizamubeam-src/src-tauri/core/src/topwisdom_wire.rs` (unit-tested against capture bytes).
+Live probe: `tl410-protocol/tools/probe_live.py` — **ran successfully on COM3** (2026-12-12 ~9:16 PM America/Tijuana):
+
+- version `V.L017.104` / `TZD_L017.TFL`
+- `D1 12` → **210.437 / 187.969 mm**
+- Axis `0x221`/`0x231` match that X/Y → **A=X, B=Y confirmed**
+
+KizamuBeam session API:
+
+- core: `topwisdom_wire.rs` + `topwisdom_session.rs` (scripted unit tests)
+- tauri: `topwisdom_link.rs` commands `topwisdom_connect` / `_position` / `_axes` / `_disconnect`
+- live smoke: `tl410-protocol/tw-probe` on COM3 → connect/position/axes OK
+- **Session X step is live** (`Session::axis_step` / `step_x_um`, D2 axis `0x02`)
+- connect params `0x26`/`0x36` = **700000/500000** µm (bed 700×500 mm)
+
+Preference: drive next safe step; ask only for gantry motion, risky/destructive work, or a real fork; ask once before jog capture.
+
+### Jog / motion (2026-12-12 evening America/Tijuana)
+
+- Axis Control step = cmd **`0x24`** / `D2` (not cmd 7). X relative axis byte **`0x02`**. Capture: `CAPTURE-jog-1mm-2026-12-12.md`.
+- Codec: `encode_axis_step`, `encode_cmd6_xy`, `encode_cmd7_xy`, `Session::axis_step` / `cmd6_xy` / `cmd7_xy`. Cmd 9 `D5` + cmd `0x2B` encoders exist in `topwisdom_wire.rs` (not proven as Y).
+- Panel **origin is configurable** (not fixed top-right) → UI ± vs wire sign is machine-setup dependent.
+- **D2 hunt failed for Y.** `hunt_y` skipped `0x02`/`0x03` over `0x00..=0x40` × param0 `{0,1}`; no ΔY. UI “Y±” capture still sent axis `0x02` and moved X. cmd7 `0x83` got no motion/ack.
+- Avoid D2 axis **`0x03`** (unsafe/unexpected X travel).
+- **Panel coords match wire:** panel X/Y equals `D1 12` / Axis Control poll (µm). Example after panel moves: **x≈209.4 / y≈171.776**.
+- **D5 live (2026-12-12 night):** packing confirmed; **X can move**, **Y silent** across field/mode sweeps. D2 Y byte still unknown through `0x00`–`0x7E` (skip `0x03`). See `CAPTURE-d5-probe.md`.
+- **Blocked on IRL:** panel Y alive check + true AutoLaser Y (`IRL-TEST-LIST.md`).
+
+### Still open on wire
+
+**Usable driver (laser-off):** firmware `topwisdom` — serial @ 19200 on **msi** COM3 (FTDI). MPos poll; Move relative `$J` = D2 (X/`0x02`, Y/`0x01`+`param0=1`). **Absolute Move / Frame** = OnlineOperate **`0x2C`/`0x85`** work µm — `(0,0)` and **non-zero XY live-proven** (`probe_abs_2c` +2/+2 mm HIT). **Start/Job** = `build_centred_job_out` → serial raw `.out` + **`E1 04 D1 00`**. **Stop/Pause/Resume** = `D1 01`/`02`/`03`. **Home `$H`** = same `0x2C`/`0x85`+(0,0). Host e-stop = Stop/`D1 01`. Panel LCD sync deferred.
+
+### Safety constraint (Funtimesgetfunner, 2026-12-12 America/Tijuana)
+
+**Machine has no chiller. Do not pursue live Start/cut or tube-on fire.**
+Non-zero power (`c0` / S→14-bit), panel Pulse, and Start-tail DSP cut behaviour are
+**assumed correct from AutoLaser RE and documented as untested**. Softwaresmoke /
+KB Start with S=0 proves transfer + Range geometry only — not a cut.
+
+**Live (America/Tijuana):** first minimal SMOKE blank; scaffold 10 mm SMOKE (430 B) → **panel preview square OK**; Funtimesgetfunner: **panel Range walks the OG scaffold outline** — extents-only geometry **live-validated** (laser off). Y+1 mm OK later. Driver: `build_centred_job_out` in `run_job` (**no** `0x80`–`0x83` polyline injection).
+
+**Done recently:** Devices/Move/Wizard TW UX; extents S>0; Save/Import `.out`; upload-only; **abs Move/Frame via `0x2C`/`0x85`** (AutoLaser Axis; rel pad still D2); build host DESKTOP-9NLC4RM; fire/laser-on **assumed OK, untested**.
+
+### KizamuBeam TopWisdom workflow checklist (software / laser-off)
+
+| UX (match GRBL/Ruida) | Status |
+|---|---|
+| Devices: preset + serial @ 19200, hide GRBL baud/net/fire/homeOnConnect | **done** |
+| Connect (COM, DTR, no GRBL home) | **done** (Rust forces 19200) |
+| Move: relative `$J`→D2; abs G0/click/selection→`0x2C`/`0x85`; Home `$H`; no hold-jog | **done** (abs non-zero **live HIT** msi COM3) |
+| Laser: Frame/Contour laser-off via abs `0x2C` corners | **done** |
+| Frame prep: skip GRBL `$$`/Marlin `M400` fence on TW (use D1 12 MPos) | **done** |
+| Laser: Start → `.out` + Start-tail (S from job; cut **untested**) | **done** software |
+| Laser: Save `.out` / Import `.out` | **done** |
+| Laser: In Steuerung speichern (upload, no Start) | **done** |
+| Stop mid-transfer / Pause / Resume | **done** |
+| Setup Wizard TW path | **done** |
+| Hide Starten-ab / Job-Ursprung (no effect on `.out`); don’t block Start on wpos | **done** |
+| Soft-reset `$X` / Entsperren → `0x4D`/`D6` (复位); Move busy + F→speed% | **done** (TX live OK; alarm-clear untested) |
+| Stop mid abs Home/Move settle (poll rx); Frame uses G1 `F`→speed% | **done** |
+| GRBL-shaped `ok`/`error` after Line (macros work); TW macro presets; job-graph warn | **done** |
+| Macro long-timeout for abs `G0`/`G1`/`$X` (0x2C settle) | **done** |
+| Bed↔wire origin (`ruidaOrigin`, default top-right) for Move/Frame/jog/MPos | **done** (device bed + reconnect tip; reinstall) |
+| Testfeuer / powered Start live | **deferred** (no chiller) |
+| Eth job path | **unused** (serial only) |
+| Proxy DLL restore on msi | **docs only** until Funtimesgetfunner asks |
+
+**Chaining (software):** laser-off GRBL/Ruida parity closed for clear gaps; stand by. No powered Start unless Funtimesgetfunner scopes it.
+
+**Build host:** DESKTOP-9NLC4RM (`E:\autolaser\rea-work`) — see `BUILD-HOST.md`. msi = COM3 hardware only.
+
+## Not done
+
+### Live wire protocol — decompile + first captures in; driver incomplete
+
+| Doc | Coverage |
+|---|---|
+| `WIRE-serial.md` | **19200 8N1**; connect `D1 09` → wire `B2 6A` under XOR `0x63`; no `ccEccU` |
+| `WIRE-framing.md` | Opcode record stream; eth 50-byte header; RX does **not** un-XOR; no transport checksum |
+| `WIRE-online.md` | Full `TZ_OnlineOperate` table; cmd9 `D5` layout; E1 short cmds; Axis Control=`0x2A`/`0x24` |
+| `WIRE-transfer.md` | Eth job: 1024-byte chunks + 50-byte header, ack-before-next; no proven start-job |
+| `TRANSFER-sketch.md` | Encode stubs for serial/eth file chunks + optional `E1 04 D1 00`; OnlineOperate does **not** send `.out` |
+
+### Body config blocks (~250 B) still not fully delimited
+
+`e3 03` / `e3 05` / `e0` runs remain opaque. **Mitigation:** job path clones a
+real AutoLaser scaffold (`rectangle.out`) via `reskin_rect_scaffold` instead of
+emitting a hand-built minimal body. Full opcode table still open for RE.
+
+---
+
+## Next experiments (cheap, safe, each one closes a gap)
+
+Prefer **file-only** AutoLaser exports (draw → save → hand over). **No powered
+Start/cut** (no chiller). Laser-off jog/Range already proven.
+
+1. **Known geometry** — a rectangle of exactly 100 × 50 mm at a known origin.
+   Diff against the current rectangle to confirm the coordinate mapping and
+   isolate where geometry lives (no `0x80`–`0x83` moves appeared in the
+   reference, so it must be encoded another way).
+2. **Speed sweep** — same shape, two clearly different speeds (file compare only).
+3. **Power sweep** — same shape, two clearly different powers (file compare only;
+   confirms `3276` ≈ 20% — **do not** live-cut to validate).
+4. **Second shape** — circle or triangle, to see how curves are represented.
+
+With 1–3 the encoder can likely be completed and verified by having AutoLaser
+*open* a file we wrote — a closed loop requiring no live protocol / no tube.
+
+## Then
+
+For the transport layer, in preference order:
+
+1. **Hook `SendData.dll`** in a live AutoLaser session — log the actual bytes.
+   Ground truth without needing to reverse the framing.
+2. Finish the static analysis of `TzStCommThrd_2` / `GetMsgAnswer`.
+3. USBPcap plus a reboot.
+
+---
+
+## Reproduce
+
+```powershell
+cd E:\autolaser\rea-work
+.\.venv\Scripts\python.exe tl410-protocol\tools\out_format.py    # container proof
+
+cd E:\autolaser\rea-work\kizamubeam-src\src-tauri\core
+$env:USERPROFILE\.cargo\bin\cargo.exe test                       # 38 tests
+```

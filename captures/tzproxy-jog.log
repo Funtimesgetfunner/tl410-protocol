@@ -1,0 +1,1405 @@
+[540437] START      TopWisdom capture proxy active
+[540437] INFO       waiting for SendData_orig.dll
+[540437] INFO       SendData_orig.dll at 00000000043F0000 - patching import table
+[540437] INFO       hooked ReadFile=00007FFB728375E0 WriteFile=00007FFB728376F0 CreateFileA=00007FFB72837210 BuildCommDCBA=00007FFB728403C0 SetCommState=00007FFB728378A0
+[540437] READY      connect the laser in AutoLaser, then jog and send a job
+[547359] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000004E4
+[547484] PORT       OPEN port="\\.\COM4" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[547484] PORT       OPEN port="\\.\COM5" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[547484] PORT       OPEN port="\\.\COM6" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[552671] PORT       OPEN port="\\.\COM7" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[552671] PORT       OPEN port="\\.\COM8" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[557796] PORT       OPEN port="\\.\COM9" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[557796] PORT       OPEN port="\\.\COM10" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[557796] PORT       OPEN port="\\.\COM11" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[557796] PORT       OPEN port="\\.\COM12" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000004E4
+[557796] PORT       OPEN port="\\.\COM13" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000004E4
+[557796] PORT       OPEN port="\\.\COM14" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000004E4
+[562921] PORT       OPEN port="\\.\COM15" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM16" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM17" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM18" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM19" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM20" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM21" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM22" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM23" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM24" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM25" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM26" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM27" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM28" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM29" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM30" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM31" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM32" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM33" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM34" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM35" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM36" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM37" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM38" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM39" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM40" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM41" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM42" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM43" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM44" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM45" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM46" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM47" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM48" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM49" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM50" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM51" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM52" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM53" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM54" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM55" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM56" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM57" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM58" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM59" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM60" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM61" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM62" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM63" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM64" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM65" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM66" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM67" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM68" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM69" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM70" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM71" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM72" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM73" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM74" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM75" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM76" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM77" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM78" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM79" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM80" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM81" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM82" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM83" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM84" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM85" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM86" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM87" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM88" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM89" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM90" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM91" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM92" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM93" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM94" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM95" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM96" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM97" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM98" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM99" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[562921] PORT       OPEN port="\\.\COM100" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[563046] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000574
+[563046] COMMCFG    DCB_STRING "baud=19200 parity=N data=8 stop=1"
+[563046] COMMSTATE  DCB port=0000000000000574 BaudRate=19200 ByteSize=8 Parity=0 StopBits=0 fBinary=1 fParity=0 fOutxCtsFlow=0 fOutxDsrFlow=0 fDtrControl=1 fRtsControl=1 fOutX=0 fInX=0
+[563046] PC->LASER len=2
+    000000  B2 6A                                                                                            |.j|
+[563578] PC->LASER len=8
+    000000  B7 63 63 45 B7 63 63 55                                                                          |.ccE.ccU|
+[563578] LASER->PC len=18
+    000000  D4 01 00 26 00 00 2A 5C 60 D4 01 00 36 00 00 1E 42 20                                            |...&..*\`...6...B |
+[563828] PC->LASER len=4
+    000000  B7 63 66 1C                                                                                      |.cf.|
+[563828] LASER->PC len=61
+    000000  D4 01 05 7F 56 2E 4C 30 31 37 2E 31 30 34 FF FF FF FF FF FF 54 5A 44 5F 4C 30 31 37 2E 54 46 4C  |....V.L017.104......TZD_L017.TFL|
+    000020  FF FF FF FF 56 2E 4C 30 31 37 2E 31 30 34 FF FF FF FF FF FF 54 5A 44 5F 4C 30 31 37 2E           |....V.L017.104......TZD_L017.|
+[563843] LASER->PC len=8
+    000000  54 46 4C FF FF FF FF 00                                                                          |TFL.....|
+[578609] PC->LASER len=2
+    000000  B2 69                                                                                            |.i|
+[579625] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000650
+[579734] PORT       OPEN port="\\.\COM4" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[579734] PORT       OPEN port="\\.\COM5" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[579734] PORT       OPEN port="\\.\COM6" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[584937] PORT       OPEN port="\\.\COM7" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[584937] PORT       OPEN port="\\.\COM8" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[590062] PORT       OPEN port="\\.\COM9" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[590062] PORT       OPEN port="\\.\COM10" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[590062] PORT       OPEN port="\\.\COM11" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[590062] PORT       OPEN port="\\.\COM12" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000590
+[590062] PORT       OPEN port="\\.\COM13" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000590
+[590062] PORT       OPEN port="\\.\COM14" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000590
+[595187] PORT       OPEN port="\\.\COM15" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM16" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM17" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM18" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM19" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM20" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM21" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM22" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM23" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM24" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM25" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM26" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM27" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM28" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM29" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM30" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM31" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM32" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM33" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM34" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM35" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM36" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM37" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM38" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM39" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM40" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM41" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM42" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM43" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM44" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM45" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM46" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM47" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM48" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM49" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM50" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM51" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM52" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM53" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM54" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM55" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM56" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM57" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM58" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM59" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM60" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM61" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM62" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM63" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM64" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM65" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM66" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM67" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM68" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM69" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM70" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM71" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM72" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM73" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM74" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM75" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM76" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM77" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM78" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM79" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM80" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM81" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM82" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM83" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM84" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM85" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM86" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM87" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM88" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM89" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM90" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM91" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM92" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM93" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM94" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM95" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM96" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM97" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM98" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM99" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595187] PORT       OPEN port="\\.\COM100" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[595296] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000660
+[595296] COMMCFG    DCB_STRING "baud=19200 parity=N data=8 stop=1"
+[595296] COMMSTATE  DCB port=0000000000000660 BaudRate=19200 ByteSize=8 Parity=0 StopBits=0 fBinary=1 fParity=0 fOutxCtsFlow=0 fOutxDsrFlow=0 fDtrControl=1 fRtsControl=1 fOutX=0 fInX=0
+[595296] PC->LASER len=2
+    000000  B2 6A                                                                                            |.j|
+[595781] PC->LASER len=8
+    000000  B7 63 63 45 B7 63 63 55                                                                          |.ccE.ccU|
+[595796] LASER->PC len=18
+    000000  D4 01 00 26 00 00 2A 5C 60 D4 01 00 36 00 00 1E 42 20                                            |...&..*\`...6...B |
+[596140] PC->LASER len=4
+    000000  B7 63 66 1C                                                                                      |.cf.|
+[596140] LASER->PC len=61
+    000000  D4 01 05 7F 56 2E 4C 30 31 37 2E 31 30 34 FF FF FF FF FF FF 54 5A 44 5F 4C 30 31 37 2E 54 46 4C  |....V.L017.104......TZD_L017.TFL|
+    000020  FF FF FF FF 56 2E 4C 30 31 37 2E 31 30 34 FF FF FF FF FF FF 54 5A 44 5F 4C 30 31 37 2E           |....V.L017.104......TZD_L017.|
+[596156] LASER->PC len=8
+    000000  54 46 4C FF FF FF FF 00                                                                          |TFL.....|
+[656421] PC->LASER len=2
+    000000  B2 69                                                                                            |.i|
+[815656] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000488
+[815656] COMMCFG    DCB_STRING "baud=19200 parity=N data=8 stop=1"
+[815656] COMMSTATE  DCB port=0000000000000488 BaudRate=19200 ByteSize=8 Parity=0 StopBits=0 fBinary=1 fParity=0 fOutxCtsFlow=0 fOutxDsrFlow=0 fDtrControl=1 fRtsControl=1 fOutX=0 fInX=0
+[815656] PC->LASER len=2
+    000000  B2 6A                                                                                            |.j|
+[816187] PC->LASER len=2
+    000000  B2 71                                                                                            |.q|
+[816203] LASER->PC len=12
+    000000  D1 12 00 00 0B 6B 64 00 00 0C 5E 71                                                              |.....kd...^q|
+[872218] PC->LASER len=8
+    000000  B7 63 63 45 B7 63 63 55                                                                          |.ccE.ccU|
+[872218] LASER->PC len=18
+    000000  D4 01 00 26 00 00 2A 5C 60 D4 01 00 36 00 00 1E 42 20                                            |...&..*\`...6...B |
+[934453] PC->LASER len=2
+    000000  B2 69                                                                                            |.i|
+[935500] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000006A4
+[935500] COMMCFG    DCB_STRING "baud=19200 parity=N data=8 stop=1"
+[935500] COMMSTATE  DCB port=00000000000006A4 BaudRate=19200 ByteSize=8 Parity=0 StopBits=0 fBinary=1 fParity=0 fOutxCtsFlow=0 fOutxDsrFlow=0 fDtrControl=1 fRtsControl=1 fOutX=0 fInX=0
+[935515] PC->LASER len=2
+    000000  B2 6A                                                                                            |.j|
+[935984] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[935984] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0B 6B 68 D4 01 04 31 00 00 0C 5E 6E D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...kh...1...^n...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[945640] PC->LASER len=3
+    000000  B2 23 63                                                                                         |.#c|
+[946593] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[948718] PC->LASER len=3
+    000000  B2 23 63                                                                                         |.#c|
+[948828] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[948968] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[949078] PC->LASER len=3
+    000000  B2 23 63                                                                                         |.#c|
+[949203] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[956406] PC->LASER len=2
+    000000  B2 71                                                                                            |.q|
+[956421] LASER->PC len=12
+    000000  D1 12 00 00 19 71 1E 00 00 0C 5E 71                                                              |.....q....^q|
+[965890] PC->LASER len=2
+    000000  B2 71                                                                                            |.q|
+[965890] LASER->PC len=12
+    000000  D1 12 00 00 19 71 1E 00 00 0C 5E 71                                                              |.....q....^q|
+[1052109] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1052109] PORT       OPEN port="\\.\COM4" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1052109] PORT       OPEN port="\\.\COM5" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1052109] PORT       OPEN port="\\.\COM6" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1057281] PORT       OPEN port="\\.\COM7" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1057281] PORT       OPEN port="\\.\COM8" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1062406] PORT       OPEN port="\\.\COM9" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1062406] PORT       OPEN port="\\.\COM10" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1062406] PORT       OPEN port="\\.\COM11" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1062406] PORT       OPEN port="\\.\COM12" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000006D8
+[1062421] PORT       OPEN port="\\.\COM13" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000006D8
+[1062421] PORT       OPEN port="\\.\COM14" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000006D8
+[1067531] PORT       OPEN port="\\.\COM15" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM16" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM17" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM18" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM19" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM20" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM21" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM22" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM23" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM24" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM25" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM26" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM27" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM28" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM29" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM30" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM31" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM32" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM33" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM34" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM35" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM36" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM37" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM38" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM39" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM40" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM41" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM42" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM43" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM44" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM45" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM46" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM47" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM48" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM49" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM50" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM51" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM52" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM53" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM54" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM55" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM56" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM57" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM58" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM59" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM60" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM61" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM62" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM63" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM64" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM65" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM66" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM67" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM68" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM69" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM70" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM71" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM72" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM73" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM74" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM75" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM76" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM77" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM78" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM79" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM80" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM81" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM82" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM83" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM84" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM85" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM86" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM87" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM88" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM89" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM90" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM91" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM92" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM93" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM94" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM95" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM96" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM97" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM98" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM99" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1067531] PORT       OPEN port="\\.\COM100" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1099187] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000005F4
+[1099187] COMMCFG    DCB_STRING "baud=19200 parity=N data=8 stop=1"
+[1099187] COMMSTATE  DCB port=00000000000005F4 BaudRate=19200 ByteSize=8 Parity=0 StopBits=0 fBinary=1 fParity=0 fOutxCtsFlow=0 fOutxDsrFlow=0 fDtrControl=1 fRtsControl=1 fOutX=0 fInX=0
+[1099187] PC->LASER len=2
+    000000  B2 6A                                                                                            |.j|
+[1099671] PC->LASER len=3
+    000000  B2 21 63                                                                                         |.!c|
+[1099796] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1100390] PC->LASER len=3
+    000000  B2 23 63                                                                                         |.#c|
+[1101109] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[1103046] PC->LASER len=3
+    000000  B2 21 63                                                                                         |.!c|
+[1103953] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1104906] PC->LASER len=2
+    000000  B2 71                                                                                            |.q|
+[1104921] LASER->PC len=12
+    000000  D1 12 00 00 22 5D 5A 00 00 04 14 6A                                                              |...."]Z....j|
+[1105656] PC->LASER len=2
+    000000  B2 71                                                                                            |.q|
+[1105671] LASER->PC len=12
+    000000  D1 12 00 00 22 5D 5A 00 00 04 14 6A                                                              |...."]Z....j|
+[1107312] PC->LASER len=8
+    000000  B5 63 63 63 63 63 B2 69                                                                          |.ccccc.i|
+[1110640] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000648
+[1110640] COMMCFG    DCB_STRING "baud=19200 parity=N data=8 stop=1"
+[1110640] COMMSTATE  DCB port=0000000000000648 BaudRate=19200 ByteSize=8 Parity=0 StopBits=0 fBinary=1 fParity=0 fOutxCtsFlow=0 fOutxDsrFlow=0 fDtrControl=1 fRtsControl=1 fOutX=0 fInX=0
+[1110640] PC->LASER len=2
+    000000  B2 6A                                                                                            |.j|
+[1111125] PC->LASER len=3
+    000000  B2 22 63                                                                                         |."c|
+[1111265] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[1112781] PC->LASER len=3
+    000000  B2 22 63                                                                                         |."c|
+[1113593] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[1113937] PC->LASER len=3
+    000000  B2 22 63                                                                                         |."c|
+[1114093] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[1114437] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[1114640] PC->LASER len=3
+    000000  B2 22 63                                                                                         |."c|
+[1114781] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[1115171] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[1115437] PC->LASER len=3
+    000000  B2 22 63                                                                                         |."c|
+[1115593] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[1120000] PC->LASER len=8
+    000000  B1 63 61 1C 1C 1C 52 12                                                                          |.ca...R.|
+[1120187] LASER->PC len=8
+    000000  D2 00 00 00 00 00 00 00                                                                          |........|
+[1120562] PC->LASER len=8
+    000000  B1 63 61 1C 1C 1C 52 12                                                                          |.ca...R.|
+[1120765] LASER->PC len=8
+    000000  D2 00 00 00 00 00 00 00                                                                          |........|
+[1132718] PC->LASER len=8
+    000000  B1 62 61 1C 1C 1C 52 12                                                                          |.ba...R.|
+[1132921] LASER->PC len=8
+    000000  D2 01 00 00 00 00 00 00                                                                          |........|
+[1133875] PC->LASER len=8
+    000000  B1 62 61 1C 1C 1C 52 12                                                                          |.ba...R.|
+[1134046] LASER->PC len=8
+    000000  D2 01 00 00 00 00 00 00                                                                          |........|
+[1135968] PC->LASER len=3
+    000000  B2 22 63                                                                                         |."c|
+[1136593] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[1146546] PC->LASER len=3
+    000000  B2 21 63                                                                                         |.!c|
+[1147343] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1147484] PC->LASER len=3
+    000000  B2 21 63                                                                                         |.!c|
+[1147953] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1148109] PC->LASER len=3
+    000000  B2 21 63                                                                                         |.!c|
+[1148375] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1151640] PC->LASER len=3
+    000000  B2 23 63                                                                                         |.#c|
+[1152078] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[1152546] PC->LASER len=3
+    000000  B2 21 63                                                                                         |.!c|
+[1153093] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1153468] PC->LASER len=3
+    000000  B2 21 63                                                                                         |.!c|
+[1153562] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1153812] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1154171] PC->LASER len=3
+    000000  B2 21 63                                                                                         |.!c|
+[1154296] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1154515] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1154640] PC->LASER len=3
+    000000  B2 21 63                                                                                         |.!c|
+[1154765] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1155296] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1155484] PC->LASER len=3
+    000000  B2 21 63                                                                                         |.!c|
+[1155687] PC->LASER len=2
+    000000  B2 02                                                                                            |..|
+[1165765] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1165765] LASER->PC len=45
+    000000  D4 01 04 21 00 00 00 00 47 D4 01 04 31 00 00 00 00 00 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!....G...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1166093] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1166109] LASER->PC len=45
+    000000  D4 01 04 21 00 00 00 00 47 D4 01 04 31 00 00 00 00 00 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!....G...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1170828] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1170843] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 07 72 D4 01 04 31 00 00 03 78 12 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!....r...1...x....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1171890] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1171890] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 07 72 D4 01 04 31 00 00 03 78 12 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!....r...1...x....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1174296] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1174296] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 07 72 D4 01 04 31 00 00 03 78 12 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!....r...1...x....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1174687] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1174703] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 07 72 D4 01 04 31 00 00 03 78 12 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!....r...1...x....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1175093] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1175109] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 07 72 D4 01 04 31 00 00 03 78 12 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!....r...1...x....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1175578] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1175578] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 07 72 D4 01 04 31 00 00 03 78 12 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!....r...1...x....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1176281] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1176281] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 07 72 D4 01 04 31 00 00 03 78 12 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!....r...1...x....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1179968] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1179984] LASER->PC len=45
+    000000  D4 01 04 21 00 00 00 00 00 D4 01 04 31 00 00 03 78 12 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!........1...x....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1180421] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1180421] LASER->PC len=45
+    000000  D4 01 04 21 00 00 00 00 00 D4 01 04 31 00 00 03 78 12 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!........1...x....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1181515] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1181515] LASER->PC len=45
+    000000  D4 01 04 21 00 00 05 4F 06 D4 01 04 31 00 00 03 78 12 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...O....1...x....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1181859] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1181875] LASER->PC len=45
+    000000  D4 01 04 21 00 00 05 4F 06 D4 01 04 31 00 00 03 78 12 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...O....1...x....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1183250] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1183250] LASER->PC len=45
+    000000  D4 01 04 21 00 00 05 4F 06 D4 01 04 31 00 00 06 0E 0E D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...O....1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1183625] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1183640] LASER->PC len=45
+    000000  D4 01 04 21 00 00 05 4F 06 D4 01 04 31 00 00 06 0E 0E D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...O....1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1186140] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1186140] LASER->PC len=45
+    000000  D4 01 04 21 00 00 10 76 1C D4 01 04 31 00 00 0C 13 7E D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...v....1....~...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1186562] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1186578] LASER->PC len=45
+    000000  D4 01 04 21 00 00 10 76 1C D4 01 04 31 00 00 0C 13 7E D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...v....1....~...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1186953] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1186968] LASER->PC len=45
+    000000  D4 01 04 21 00 00 10 76 1C D4 01 04 31 00 00 0C 13 7E D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...v....1....~...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1188203] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1188203] LASER->PC len=45
+    000000  D4 01 04 21 00 00 14 2B 31 D4 01 04 31 00 00 0C 13 7E D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...+1...1....~...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1188640] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1188640] LASER->PC len=45
+    000000  D4 01 04 21 00 00 14 2B 31 D4 01 04 31 00 00 0C 13 7E D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...+1...1....~...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1191953] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1191953] LASER->PC len=45
+    000000  D4 01 04 21 00 00 2A 5C 5A D4 01 04 31 00 00 0C 13 7E D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!..*\Z...1....~...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1192718] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1192734] LASER->PC len=45
+    000000  D4 01 04 21 00 00 2A 5C 5A D4 01 04 31 00 00 0C 13 7E D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!..*\Z...1....~...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1196343] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1196359] LASER->PC len=45
+    000000  D4 01 04 21 00 00 2A 5C 5A D4 01 04 31 00 00 1E 42 1C D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!..*\Z...1...B....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1196906] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1196906] LASER->PC len=45
+    000000  D4 01 04 21 00 00 2A 5C 5A D4 01 04 31 00 00 1E 42 1C D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!..*\Z...1...B....A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1241468] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1241468] PORT       OPEN port="\\.\COM4" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1241468] PORT       OPEN port="\\.\COM5" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1241468] PORT       OPEN port="\\.\COM6" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1246640] PORT       OPEN port="\\.\COM7" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1246640] PORT       OPEN port="\\.\COM8" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1247546] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000005A8
+[1247546] COMMCFG    DCB_STRING "baud=19200 parity=N data=8 stop=1"
+[1247546] COMMSTATE  DCB port=00000000000005A8 BaudRate=19200 ByteSize=8 Parity=0 StopBits=0 fBinary=1 fParity=0 fOutxCtsFlow=0 fOutxDsrFlow=0 fDtrControl=1 fRtsControl=1 fOutX=0 fInX=0
+[1251765] PORT       OPEN port="\\.\COM9" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1251765] PORT       OPEN port="\\.\COM10" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1251765] PORT       OPEN port="\\.\COM11" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1251765] PORT       OPEN port="\\.\COM12" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000598
+[1251765] PORT       OPEN port="\\.\COM13" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000598
+[1251765] PORT       OPEN port="\\.\COM14" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000598
+[1256890] PORT       OPEN port="\\.\COM15" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM16" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM17" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM18" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM19" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM20" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM21" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM22" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM23" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM24" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM25" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM26" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM27" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM28" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM29" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM30" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM31" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM32" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM33" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM34" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM35" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM36" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM37" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM38" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM39" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM40" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM41" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM42" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM43" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM44" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM45" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM46" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM47" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM48" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM49" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM50" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM51" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM52" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM53" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM54" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM55" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM56" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM57" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM58" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM59" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM60" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM61" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM62" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM63" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM64" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM65" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM66" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM67" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM68" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM69" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM70" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM71" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM72" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM73" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM74" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM75" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM76" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM77" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM78" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM79" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM80" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM81" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM82" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM83" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM84" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM85" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM86" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM87" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM88" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM89" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM90" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM91" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM92" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM93" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM94" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM95" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM96" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM97" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM98" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM99" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1256890] PORT       OPEN port="\\.\COM100" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1257500] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000006FC
+[1257500] COMMCFG    DCB_STRING "baud=19200 parity=N data=8 stop=1"
+[1257500] COMMSTATE  DCB port=00000000000006FC BaudRate=19200 ByteSize=8 Parity=0 StopBits=0 fBinary=1 fParity=0 fOutxCtsFlow=0 fOutxDsrFlow=0 fDtrControl=1 fRtsControl=1 fOutX=0 fInX=0
+[1257515] PC->LASER len=2
+    000000  B2 6A                                                                                            |.j|
+[1258781] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1258781] PORT       OPEN port="\\.\COM4" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1258781] PORT       OPEN port="\\.\COM5" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1258781] PORT       OPEN port="\\.\COM6" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1263921] PORT       OPEN port="\\.\COM7" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1263921] PORT       OPEN port="\\.\COM8" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1266781] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000005A8
+[1266781] COMMCFG    DCB_STRING "baud=19200 parity=N data=8 stop=1"
+[1266781] COMMSTATE  DCB port=00000000000005A8 BaudRate=19200 ByteSize=8 Parity=0 StopBits=0 fBinary=1 fParity=0 fOutxCtsFlow=0 fOutxDsrFlow=0 fDtrControl=1 fRtsControl=1 fOutX=0 fInX=0
+[1269046] PORT       OPEN port="\\.\COM9" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1269046] PORT       OPEN port="\\.\COM10" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1269046] PORT       OPEN port="\\.\COM11" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1269046] PORT       OPEN port="\\.\COM12" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=000000000000056C
+[1269046] PORT       OPEN port="\\.\COM13" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=000000000000056C
+[1269046] PORT       OPEN port="\\.\COM14" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000580
+[1274171] PORT       OPEN port="\\.\COM15" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM16" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM17" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM18" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM19" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM20" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM21" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM22" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM23" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM24" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM25" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM26" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM27" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM28" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM29" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM30" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM31" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM32" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM33" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM34" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM35" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM36" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM37" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM38" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM39" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM40" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM41" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM42" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM43" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM44" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM45" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM46" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM47" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM48" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM49" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM50" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM51" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM52" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM53" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM54" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM55" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM56" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM57" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM58" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM59" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM60" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM61" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM62" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM63" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM64" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM65" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM66" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM67" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM68" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM69" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM70" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM71" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM72" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM73" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM74" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM75" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM76" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM77" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM78" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM79" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM80" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM81" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM82" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM83" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM84" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM85" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM86" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM87" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM88" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM89" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM90" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM91" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM92" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM93" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM94" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM95" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM96" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM97" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM98" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM99" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274171] PORT       OPEN port="\\.\COM100" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274328] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274828] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=00000000000005D4
+[1274968] PORT       OPEN port="\\.\COM4" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274968] PORT       OPEN port="\\.\COM5" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1274968] PORT       OPEN port="\\.\COM6" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1280093] PORT       OPEN port="\\.\COM7" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1280093] PORT       OPEN port="\\.\COM8" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1285203] PORT       OPEN port="\\.\COM9" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1285203] PORT       OPEN port="\\.\COM10" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1285203] PORT       OPEN port="\\.\COM11" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1285203] PORT       OPEN port="\\.\COM12" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000720
+[1285203] PORT       OPEN port="\\.\COM13" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000720
+[1285203] PORT       OPEN port="\\.\COM14" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000720
+[1290343] PORT       OPEN port="\\.\COM15" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM16" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM17" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM18" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM19" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM20" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM21" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM22" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM23" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM24" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM25" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM26" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM27" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM28" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM29" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM30" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM31" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM32" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM33" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM34" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM35" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM36" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM37" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM38" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM39" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM40" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM41" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM42" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM43" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM44" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM45" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM46" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM47" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM48" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM49" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM50" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM51" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM52" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM53" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM54" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM55" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM56" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM57" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM58" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM59" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM60" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM61" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM62" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM63" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM64" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM65" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM66" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM67" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM68" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM69" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM70" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM71" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM72" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM73" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM74" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM75" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM76" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM77" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM78" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM79" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM80" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM81" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM82" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM83" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM84" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM85" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM86" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM87" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM88" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM89" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM90" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM91" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM92" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM93" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM94" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM95" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM96" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM97" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM98" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM99" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1290343] PORT       OPEN port="\\.\COM100" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1291484] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000724
+[1291625] PORT       OPEN port="\\.\COM4" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1291625] PORT       OPEN port="\\.\COM5" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1291625] PORT       OPEN port="\\.\COM6" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1296750] PORT       OPEN port="\\.\COM7" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1296750] PORT       OPEN port="\\.\COM8" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1301875] PORT       OPEN port="\\.\COM9" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1301875] PORT       OPEN port="\\.\COM10" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1301875] PORT       OPEN port="\\.\COM11" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1301875] PORT       OPEN port="\\.\COM12" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000598
+[1301875] PORT       OPEN port="\\.\COM13" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000598
+[1301875] PORT       OPEN port="\\.\COM14" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000598
+[1307000] PORT       OPEN port="\\.\COM15" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM16" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM17" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM18" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM19" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM20" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM21" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM22" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM23" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM24" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM25" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM26" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM27" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM28" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM29" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM30" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM31" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM32" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM33" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM34" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM35" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM36" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM37" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM38" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM39" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM40" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM41" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM42" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM43" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM44" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM45" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM46" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM47" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM48" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM49" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM50" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM51" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM52" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM53" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM54" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM55" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM56" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM57" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM58" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM59" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM60" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM61" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM62" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM63" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM64" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM65" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM66" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM67" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM68" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM69" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM70" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM71" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM72" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM73" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM74" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM75" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM76" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM77" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM78" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM79" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM80" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM81" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM82" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM83" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM84" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM85" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM86" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM87" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM88" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM89" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM90" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM91" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM92" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM93" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM94" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM95" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM96" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM97" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM98" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM99" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307000] PORT       OPEN port="\\.\COM100" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307234] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000758
+[1307375] PORT       OPEN port="\\.\COM4" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307375] PORT       OPEN port="\\.\COM5" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1307375] PORT       OPEN port="\\.\COM6" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1312484] PORT       OPEN port="\\.\COM7" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1312484] PORT       OPEN port="\\.\COM8" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1317609] PORT       OPEN port="\\.\COM9" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1317609] PORT       OPEN port="\\.\COM10" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1317609] PORT       OPEN port="\\.\COM11" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1317609] PORT       OPEN port="\\.\COM12" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000758
+[1317609] PORT       OPEN port="\\.\COM13" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000758
+[1317609] PORT       OPEN port="\\.\COM14" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000758
+[1322750] PORT       OPEN port="\\.\COM15" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM16" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM17" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM18" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM19" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM20" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM21" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM22" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM23" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM24" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM25" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM26" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM27" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM28" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM29" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM30" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM31" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM32" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM33" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM34" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM35" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM36" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM37" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM38" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM39" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM40" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM41" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM42" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM43" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM44" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM45" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM46" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM47" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM48" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM49" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM50" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM51" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM52" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM53" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM54" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM55" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM56" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM57" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM58" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM59" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM60" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM61" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM62" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM63" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM64" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM65" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM66" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM67" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM68" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM69" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM70" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM71" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM72" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM73" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM74" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM75" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM76" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM77" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM78" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM79" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM80" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM81" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM82" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM83" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM84" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM85" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM86" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM87" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM88" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM89" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM90" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM91" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM92" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM93" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM94" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM95" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM96" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM97" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM98" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM99" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1322750] PORT       OPEN port="\\.\COM100" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1323421] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000708
+[1323562] PORT       OPEN port="\\.\COM4" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1323562] PORT       OPEN port="\\.\COM5" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1323562] PORT       OPEN port="\\.\COM6" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1328687] PORT       OPEN port="\\.\COM7" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1328687] PORT       OPEN port="\\.\COM8" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1333812] PORT       OPEN port="\\.\COM9" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1333812] PORT       OPEN port="\\.\COM10" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1333812] PORT       OPEN port="\\.\COM11" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1333812] PORT       OPEN port="\\.\COM12" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=000000000000075C
+[1333812] PORT       OPEN port="\\.\COM13" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=000000000000075C
+[1333812] PORT       OPEN port="\\.\COM14" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=000000000000075C
+[1338921] PORT       OPEN port="\\.\COM15" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM16" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM17" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM18" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM19" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM20" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM21" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM22" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM23" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM24" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM25" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM26" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM27" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM28" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM29" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM30" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM31" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM32" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM33" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM34" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM35" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM36" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM37" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM38" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM39" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM40" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM41" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM42" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM43" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338921] PORT       OPEN port="\\.\COM44" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM45" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM46" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM47" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM48" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM49" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM50" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM51" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM52" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM53" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM54" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM55" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM56" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM57" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM58" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM59" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM60" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM61" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM62" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM63" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM64" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM65" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM66" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM67" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM68" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM69" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM70" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM71" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM72" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM73" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM74" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM75" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM76" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM77" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM78" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM79" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM80" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM81" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM82" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM83" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM84" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM85" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM86" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM87" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM88" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM89" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM90" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM91" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM92" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM93" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM94" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM95" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM96" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM97" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM98" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM99" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1338937] PORT       OPEN port="\\.\COM100" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=FFFFFFFFFFFFFFFF
+[1339046] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=000000000000075C
+[1339046] COMMCFG    DCB_STRING "baud=19200 parity=N data=8 stop=1"
+[1339046] COMMSTATE  DCB port=000000000000075C BaudRate=19200 ByteSize=8 Parity=0 StopBits=0 fBinary=1 fParity=0 fOutxCtsFlow=0 fOutxDsrFlow=0 fDtrControl=1 fRtsControl=1 fOutX=0 fInX=0
+[1339046] PC->LASER len=2
+    000000  B2 6A                                                                                            |.j|
+[1339531] PC->LASER len=8
+    000000  B7 63 63 45 B7 63 63 55                                                                          |.ccE.ccU|
+[1339546] LASER->PC len=18
+    000000  D4 01 00 26 00 00 2A 5C 60 D4 01 00 36 00 00 1E 42 20                                            |...&..*\`...6...B |
+[1339812] PC->LASER len=4
+    000000  B7 63 66 1C                                                                                      |.cf.|
+[1339812] LASER->PC len=61
+    000000  D4 01 05 7F 56 2E 4C 30 31 37 2E 31 30 34 FF FF FF FF FF FF 54 5A 44 5F 4C 30 31 37 2E 54 46 4C  |....V.L017.104......TZD_L017.TFL|
+    000020  FF FF FF FF 56 2E 4C 30 31 37 2E 31 30 34 FF FF FF FF FF FF 54 5A 44 5F 4C 30 31 37 2E           |....V.L017.104......TZD_L017.|
+[1339828] LASER->PC len=8
+    000000  54 46 4C FF FF FF FF 00                                                                          |TFL.....|
+[1354046] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1354062] LASER->PC len=45
+    000000  D4 01 04 21 00 00 00 00 00 D4 01 04 31 00 00 00 00 00 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!........1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1358265] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1358281] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0A 2F 65 D4 01 04 31 00 00 06 12 7F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!.../e...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1358812] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1358812] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0A 2F 65 D4 01 04 31 00 00 06 12 7F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!.../e...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1359156] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1359156] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0A 2F 65 D4 01 04 31 00 00 06 12 7F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!.../e...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1359500] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1359500] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0A 2F 65 D4 01 04 31 00 00 06 12 7F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!.../e...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1359843] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1359859] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0A 2F 65 D4 01 04 31 00 00 06 12 7F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!.../e...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1361062] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1361078] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0F 55 4D D4 01 04 31 00 00 06 12 7F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...UM...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1361375] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1361390] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0F 55 4D D4 01 04 31 00 00 06 12 7F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...UM...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1361750] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1361765] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0F 55 4D D4 01 04 31 00 00 06 12 7F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...UM...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1362625] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1362640] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0F 55 4D D4 01 04 31 00 00 06 12 7F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...UM...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1363046] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1363046] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0F 55 4D D4 01 04 31 00 00 06 12 7F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...UM...1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1363921] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1363921] LASER->PC len=45
+    000000  D4 01 04 21 00 00 0F 55 4D D4 01 04 31 00 00 08 58 6F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...UM...1...Xo...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1368031] PC->LASER len=3
+    000000  B2 23 63                                                                                         |.#c|
+[1368843] PC->LASER len=2
+    000000  B2 03                                                                                            |..|
+[1370125] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1370125] LASER->PC len=45
+    000000  D4 01 04 21 00 00 19 3F 08 D4 01 04 31 00 00 08 58 6F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...?....1...Xo...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1370437] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1370453] LASER->PC len=45
+    000000  D4 01 04 21 00 00 19 3F 08 D4 01 04 31 00 00 08 58 6F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...?....1...Xo...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1370781] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1370796] LASER->PC len=45
+    000000  D4 01 04 21 00 00 19 3F 08 D4 01 04 31 00 00 08 58 6F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...?....1...Xo...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1371125] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1371125] LASER->PC len=45
+    000000  D4 01 04 21 00 00 19 3F 08 D4 01 04 31 00 00 08 58 6F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...?....1...Xo...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1371484] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1371484] LASER->PC len=45
+    000000  D4 01 04 21 00 00 19 3F 08 D4 01 04 31 00 00 08 58 6F D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...?....1...Xo...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1379765] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1379781] LASER->PC len=45
+    000000  D4 01 04 21 00 00 15 22 73 D4 01 04 31 00 00 04 65 27 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!..."s...1...e'...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1380109] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1380109] LASER->PC len=45
+    000000  D4 01 04 21 00 00 15 22 73 D4 01 04 31 00 00 04 65 27 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!..."s...1...e'...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1380671] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1380671] LASER->PC len=45
+    000000  D4 01 04 21 00 00 15 22 73 D4 01 04 31 00 00 04 65 27 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!..."s...1...e'...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1381031] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1381046] LASER->PC len=45
+    000000  D4 01 04 21 00 00 15 22 73 D4 01 04 31 00 00 04 65 27 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!..."s...1...e'...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1390921] PC->LASER len=35
+    000000  B6 63 63 63 63 63 63 63 63 71 1B 74 63 63 63 63 63 63 63 64 61 1F 63 63 6F 79 23 7A 2F 45 50 7A  |.ccccccccq.tcccccccda.ccoy#z/EPz|
+    000020  2F 45 50                                                                                         |/EP|
+[1412656] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1412656] LASER->PC len=45
+    000000  D4 01 04 21 00 00 00 00 08 D4 01 04 31 00 00 00 00 08 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!........1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1413390] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1413406] LASER->PC len=45
+    000000  D4 01 04 21 00 00 00 00 08 D4 01 04 31 00 00 00 00 08 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!........1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1415390] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1415406] LASER->PC len=45
+    000000  D4 01 04 21 00 00 00 00 08 D4 01 04 31 00 00 00 00 04 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!........1........A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1421953] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1421953] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 75 01 D4 01 04 31 00 00 02 60 63 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...u....1...`c...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1422562] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1422562] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 75 01 D4 01 04 31 00 00 02 60 63 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...u....1...`c...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1422875] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1422890] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 75 01 D4 01 04 31 00 00 02 60 63 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...u....1...`c...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1423203] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1423203] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 75 01 D4 01 04 31 00 00 02 60 63 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...u....1...`c...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1423500] PC->LASER len=20
+    000000  B7 63 67 42 B7 63 67 52 B7 63 67 22 B7 63 67 32 B7 63 67 02                                      |.cgB.cgR.cg".cg2.cg.|
+[1423515] LASER->PC len=45
+    000000  D4 01 04 21 00 00 06 75 01 D4 01 04 31 00 00 02 60 63 D4 01 04 41 00 00 00 00 00 D4 01 04 51 00  |...!...u....1...`c...A........Q.|
+    000020  00 03 06 50 D4 01 04 61 00 00 00 00 00                                                           |...P...a.....|
+[1479359] PC->LASER len=35
+    000000  B6 63 63 63 63 63 63 63 63 71 1B 74 63 63 63 63 63 63 63 64 61 1F 63 63 6F 79 23 7A 2F 45 50 7A  |.ccccccccq.tcccccccda.ccoy#z/EPz|
+    000020  2F 45 50                                                                                         |/EP|
+[1495281] PC->LASER len=35
+    000000  B6 63 63 63 63 63 63 63 63 71 1B 74 63 63 63 63 63 63 63 64 61 1F 63 63 6F 79 23 7A 2F 45 50 7A  |.ccccccccq.tcccccccda.ccoy#z/EPz|
+    000020  2F 45 50                                                                                         |/EP|
+[1555390] PC->LASER len=2
+    000000  B2 69                                                                                            |.i|
+[2260125] PORT       OPEN port="\\.\COM3" access=0xC0000000 share=0 disp=3 flags=0x40000000 -> handle=0000000000000940
+[2260125] COMMCFG    DCB_STRING "baud=19200 parity=N data=8 stop=1"
+[2260125] COMMSTATE  DCB port=0000000000000940 BaudRate=19200 ByteSize=8 Parity=0 StopBits=0 fBinary=1 fParity=0 fOutxCtsFlow=0 fOutxDsrFlow=0 fDtrControl=0 fRtsControl=1 fOutX=0 fInX=0
+[2260125] PC->LASER len=2
+    000000  B2 6A                                                                                            |.j|
+[2260640] PC->LASER len=8
+    000000  B1 63 61 1C 1C 1C 1B 7A                                                                          |.ca....z|
+[2260703] LASER->PC len=8
+    000000  D2 00 00 00 00 00 00 00                                                                          |........|

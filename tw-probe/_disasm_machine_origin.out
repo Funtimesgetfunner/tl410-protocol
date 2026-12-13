@@ -1,0 +1,842 @@
+﻿
+======== 机器原点 id=0x58b 0x1401096f0..0x1401098a5 (0x1b5 bytes) ========
+  0x1401096f0: mov      rax, rsp
+  0x1401096f3: push     rbx
+  0x1401096f4: sub      rsp, 0xc0
+  0x1401096fb: movaps   xmmword ptr [rax - 0x18], xmm6
+  0x1401096ff: movaps   xmmword ptr [rax - 0x28], xmm7
+  0x140109703: mov      rax, qword ptr [rip + 0x6bb25e]
+  0x14010970a: xor      rax, rsp
+  0x14010970d: mov      qword ptr [rsp + 0x90], rax
+  0x140109715: mov      edx, 1
+  0x14010971a: mov      rbx, rcx
+  0x14010971d: call     0x14055b2a4
+  0x140109722: xor      eax, eax
+  0x140109724: mov      dword ptr [rsp + 0x40], 3
+  0x14010972c: lea      rcx, [rbx + 0x19c8]
+  0x140109733: cmp      dword ptr [rbx + 0x19c0], eax
+  0x140109739: je       0x140109783
+  0x14010973b: cmp      dword ptr [rbx + 0x19c4], eax
+  0x140109741: setne    al
+  0x140109744: mov      dword ptr [rsp + 0x44], eax
+  0x140109748: call     qword ptr [rip + 0x495b52] ; ?
+  0x14010974e: lea      rdx, [rsp + 0x30]
+  0x140109753: mov      rcx, rax
+  0x140109756: call     qword ptr [rip + 0x4931bc] ; MSVCR100.dll:wcstod
+  0x14010975c: movsd    xmm7, qword ptr [rip + 0x49706c]
+  0x140109764: movsd    xmm6, qword ptr [rip + 0x4976c4]
+  0x14010976c: mulsd    xmm0, xmm7
+  0x140109770: addsd    xmm0, xmm6
+  0x140109774: cvttsd2si eax, xmm0
+  0x140109778: cdq      
+  0x140109779: xor      eax, edx
+  0x14010977b: sub      eax, edx
+  0x14010977d: mov      dword ptr [rsp + 0x48], eax
+  0x140109781: jmp      0x1401097d4
+  0x140109783: cmp      dword ptr [rbx + 0x19c4], eax
+  0x140109789: setne    al
+  0x14010978c: add      eax, 2
+  0x14010978f: mov      dword ptr [rsp + 0x44], eax
+  0x140109793: call     qword ptr [rip + 0x495b07] ; ?
+  0x140109799: lea      rdx, [rsp + 0x30]
+  0x14010979e: mov      rcx, rax
+  0x1401097a1: call     qword ptr [rip + 0x493171] ; MSVCR100.dll:wcstod
+  0x1401097a7: movsd    xmm7, qword ptr [rip + 0x497021]
+  0x1401097af: movsd    xmm6, qword ptr [rip + 0x497679]
+  0x1401097b7: mulsd    xmm0, xmm7
+  0x1401097bb: addsd    xmm0, xmm6
+  0x1401097bf: cvttsd2si eax, xmm0
+  0x1401097c3: cdq      
+  0x1401097c4: xor      eax, edx
+  0x1401097c6: sub      eax, edx
+  0x1401097c8: neg      eax
+  0x1401097ca: mov      dword ptr [rsp + 0x48], eax
+  0x1401097ce: je       0x14010987c
+  0x1401097d4: lea      rcx, [rbx + 0x19d0]
+  0x1401097db: call     qword ptr [rip + 0x495abf] ; ?
+  0x1401097e1: lea      rdx, [rsp + 0x30]
+  0x1401097e6: mov      rcx, rax
+  0x1401097e9: call     qword ptr [rip + 0x493129] ; MSVCR100.dll:wcstod
+  0x1401097ef: lea      rcx, [rbx + 0x19d8]
+  0x1401097f6: mulsd    xmm0, xmm7
+  0x1401097fa: addsd    xmm0, xmm6
+  0x1401097fe: cvttsd2si eax, xmm0
+  0x140109802: cdq      
+  0x140109803: xor      eax, edx
+  0x140109805: sub      eax, edx
+  0x140109807: mov      dword ptr [rsp + 0x4c], eax
+  0x14010980b: call     qword ptr [rip + 0x495a8f] ; ?
+  0x140109811: lea      rdx, [rsp + 0x30]
+  0x140109816: mov      rcx, rax
+  0x140109819: call     qword ptr [rip + 0x4930f9] ; MSVCR100.dll:wcstod
+  0x14010981f: addsd    xmm0, xmm6
+  0x140109823: cvttsd2si eax, xmm0
+  0x140109827: cdq      
+  0x140109828: xor      eax, edx
+  0x14010982a: sub      eax, edx
+  0x14010982c: mov      dword ptr [rsp + 0x50], eax
+  0x140109830: call     0x1401dc5a0
+  0x140109835: mov      rcx, qword ptr [rbx + 0x128]
+  0x14010983c: mov      rax, qword ptr [rbx + 0x40]
+  0x140109840: movzx    ecx, byte ptr [rcx + 0x66]
+  0x140109844: xor      r9d, r9d
+  0x140109847: lea      r8, [rsp + 0x40]
+  0x14010984c: lea      edx, [r9 + 0x2b]
+  0x140109850: mov      qword ptr [rsp + 0x20], rax
+  0x140109855: call     qword ptr [rip + 0x49336d] ; SendData.dll:TZ_OnlineOperate
+  0x14010985b: mov      rcx, qword ptr [rbx + 0x40]
+  0x14010985f: xor      r9d, r9d
+  0x140109862: lea      edx, [r9 + 1]
+  0x140109866: mov      r8d, 0x3e8
+  0x14010986c: call     qword ptr [rip + 0x493426] ; USER32.dll:SetTimer
+  0x140109872: mov      dword ptr [rbx + 0x130], 0
+  0x14010987c: mov      rcx, qword ptr [rsp + 0x90]
+  0x140109884: xor      rcx, rsp
+  0x140109887: call     0x14055c9c0
+  0x14010988c: movaps   xmm6, xmmword ptr [rsp + 0xb0]
+  0x140109894: movaps   xmm7, xmmword ptr [rsp + 0xa0]
+  0x14010989c: add      rsp, 0xc0
+  0x1401098a3: pop      rbx
+  0x1401098a4: ret      
+
+======== Z原点? id=0x58a 0x140109a70..0x140109b76 (0x106 bytes) ========
+  0x140109a70: push     rbx
+  0x140109a72: sub      rsp, 0xa0
+  0x140109a79: mov      rax, qword ptr [rip + 0x6baee8]
+  0x140109a80: xor      rax, rsp
+  0x140109a83: mov      qword ptr [rsp + 0x90], rax
+  0x140109a8b: mov      edx, 1
+  0x140109a90: mov      rbx, rcx
+  0x140109a93: call     0x14055b2a4
+  0x140109a98: lea      rcx, [rbx + 0x19d0]
+  0x140109a9f: mov      qword ptr [rsp + 0x40], 3
+  0x140109aa8: mov      dword ptr [rsp + 0x48], 0
+  0x140109ab0: call     qword ptr [rip + 0x4957ea] ; ?
+  0x140109ab6: lea      rdx, [rsp + 0x30]
+  0x140109abb: mov      rcx, rax
+  0x140109abe: call     qword ptr [rip + 0x492e54] ; MSVCR100.dll:wcstod
+  0x140109ac4: lea      rcx, [rbx + 0x19d8]
+  0x140109acb: mulsd    xmm0, qword ptr [rip + 0x496cfd]
+  0x140109ad3: addsd    xmm0, qword ptr [rip + 0x497355]
+  0x140109adb: cvttsd2si eax, xmm0
+  0x140109adf: cdq      
+  0x140109ae0: xor      eax, edx
+  0x140109ae2: sub      eax, edx
+  0x140109ae4: mov      dword ptr [rsp + 0x4c], eax
+  0x140109ae8: call     qword ptr [rip + 0x4957b2] ; ?
+  0x140109aee: lea      rdx, [rsp + 0x30]
+  0x140109af3: mov      rcx, rax
+  0x140109af6: call     qword ptr [rip + 0x492e1c] ; MSVCR100.dll:wcstod
+  0x140109afc: addsd    xmm0, qword ptr [rip + 0x49732c]
+  0x140109b04: cvttsd2si eax, xmm0
+  0x140109b08: cdq      
+  0x140109b09: xor      eax, edx
+  0x140109b0b: sub      eax, edx
+  0x140109b0d: mov      dword ptr [rsp + 0x50], eax
+  0x140109b11: call     0x1401dc5a0
+  0x140109b16: mov      rcx, qword ptr [rbx + 0x128]
+  0x140109b1d: mov      rax, qword ptr [rbx + 0x40]
+  0x140109b21: movzx    ecx, byte ptr [rcx + 0x66]
+  0x140109b25: xor      r9d, r9d
+  0x140109b28: lea      r8, [rsp + 0x40]
+  0x140109b2d: lea      edx, [r9 + 0x2b]
+  0x140109b31: mov      qword ptr [rsp + 0x20], rax
+  0x140109b36: call     qword ptr [rip + 0x49308c] ; SendData.dll:TZ_OnlineOperate
+  0x140109b3c: mov      rcx, qword ptr [rbx + 0x40]
+  0x140109b40: xor      r9d, r9d
+  0x140109b43: lea      edx, [r9 + 1]
+  0x140109b47: mov      r8d, 0x3e8
+  0x140109b4d: call     qword ptr [rip + 0x493145] ; USER32.dll:SetTimer
+  0x140109b53: mov      dword ptr [rbx + 0x130], 0
+  0x140109b5d: mov      rcx, qword ptr [rsp + 0x90]
+  0x140109b65: xor      rcx, rsp
+  0x140109b68: call     0x14055c9c0
+  0x140109b6d: add      rsp, 0xa0
+  0x140109b74: pop      rbx
+  0x140109b75: ret      
+
+======== arg_filler 0x1dc5a0 0x1401dc5a0..0x1401dc860 (0x120 bytes) ========
+  0x1401dc5a0: mov      rax, rsp
+  0x1401dc5a3: push     r12
+  0x1401dc5a5: sub      rsp, 0xe0
+  0x1401dc5ac: mov      qword ptr [rsp + 0x48], 0xfffffffffffffffe
+  0x1401dc5b5: mov      qword ptr [rax + 8], rbx
+  0x1401dc5b9: mov      qword ptr [rax + 0x10], rbp
+  0x1401dc5bd: mov      qword ptr [rax + 0x18], rsi
+  0x1401dc5c1: mov      qword ptr [rax + 0x20], rdi
+  0x1401dc5c5: mov      rax, qword ptr [rip + 0x5e839c]
+  0x1401dc5cc: xor      rax, rsp
+  0x1401dc5cf: mov      qword ptr [rsp + 0xd0], rax
+  0x1401dc5d7: call     0x14055b2b6
+  0x1401dc5dc: xor      edi, edi
+  0x1401dc5de: test     rax, rax
+  0x1401dc5e1: je       0x1401dc5f4
+  0x1401dc5e3: mov      rdx, qword ptr [rax]
+  0x1401dc5e6: mov      rcx, rax
+  0x1401dc5e9: call     qword ptr [rdx + 0xf8]
+  0x1401dc5ef: mov      r12, rax
+  0x1401dc5f2: jmp      0x1401dc5f7
+  0x1401dc5f4: mov      r12, rdi
+  0x1401dc5f7: mov      rcx, r12
+  0x1401dc5fa: call     0x14003e870
+  0x1401dc5ff: mov      rbx, qword ptr [rip + 0x5e88b2]
+  0x1401dc606: mov      eax, edi
+  0x1401dc608: mov      ecx, dword ptr [rip + 0x5e88a2]
+  0x1401dc60e: test     ecx, ecx
+  0x1401dc610: jle      0x1401dc626
+  0x1401dc612: test     rbx, rbx
+  0x1401dc615: je       0x1401dc624
+  0x1401dc617: mov      rbx, qword ptr [rbx + 0x4c8]
+  0x1401dc61e: inc      eax
+  0x1401dc620: cmp      eax, ecx
+  0x1401dc622: jl       0x1401dc612
+  0x1401dc624: test     ecx, ecx
+  0x1401dc626: js       0x1401dc830
+  0x1401dc62c: test     rbx, rbx
+  0x1401dc62f: je       0x1401dc830
+  0x1401dc635: cmp      byte ptr [rbx + 0x65], dil
+  0x1401dc639: jne      0x1401dc830
+  0x1401dc63f: cmp      dword ptr [rip + 0x5e886e], 3
+  0x1401dc646: jge      0x1401dc652
+  0x1401dc648: cmp      byte ptr [rbx + 0x66], dil
+  0x1401dc64c: je       0x1401dc830
+  0x1401dc652: mov      byte ptr [rbx + 0x65], 1
+  0x1401dc656: lea      rbp, [r12 + 0x4610]
+  0x1401dc65e: mov      esi, edi
+  0x1401dc660: movsxd   rax, esi
+  0x1401dc663: lea      rcx, [rbp + rax*8]
+  0x1401dc668: lea      rdx, [rip + 0x3f6489]
+  0x1401dc66f: call     qword ptr [rip + 0x3c2ba3] ; ?
+  0x1401dc675: test     eax, eax
+  0x1401dc677: je       0x1401dc685
+  0x1401dc679: inc      esi
+  0x1401dc67b: cmp      esi, 0xbb8
+  0x1401dc681: jl       0x1401dc660
+  0x1401dc683: jmp      0x1401dc68d
+  0x1401dc685: movsxd   rax, esi
+  0x1401dc688: lea      rbp, [rbp + rax*8]
+  0x1401dc68d: mov      rcx, qword ptr [rip + 0x5e9eec]
+  0x1401dc694: test     rcx, rcx
+  0x1401dc697: je       0x1401dc6ab
+  0x1401dc699: mov      rax, qword ptr [rcx]
+  0x1401dc69c: mov      edx, 1
+  0x1401dc6a1: call     qword ptr [rax + 8]
+  0x1401dc6a4: mov      qword ptr [rip + 0x5e9ed5], rdi
+  0x1401dc6ab: mov      byte ptr [rip + 0x5e9ec6], dil
+  0x1401dc6b2: cmp      qword ptr [rip + 0x5e9ecf], rdi
+  0x1401dc6b9: jne      0x1401dc6e6
+
+======== alt_0x2C_site fn 0x14027a9c0..0x14027af36 (0x576 bytes) ========
+  0x14027a9c0: mov      rax, rsp
+  0x14027a9c3: push     rbp
+  0x14027a9c4: push     rdi
+  0x14027a9c5: push     r12
+  0x14027a9c7: lea      rbp, [rax - 0x5f]
+  0x14027a9cb: sub      rsp, 0x100
+  0x14027a9d2: mov      qword ptr [rsp + 0x38], 0xfffffffffffffffe
+  0x14027a9db: mov      qword ptr [rax + 0x10], rbx
+  0x14027a9df: mov      qword ptr [rax + 0x18], rsi
+  0x14027a9e3: movaps   xmmword ptr [rax - 0x28], xmm6
+  0x14027a9e7: movaps   xmmword ptr [rax - 0x38], xmm7
+  0x14027a9eb: mov      rax, qword ptr [rip + 0x549f76]
+  0x14027a9f2: xor      rax, rsp
+  0x14027a9f5: mov      qword ptr [rbp + 0x17], rax
+  0x14027a9f9: mov      rbx, rcx
+  0x14027a9fc: cmp      dword ptr [rip + 0x59f695], 0
+  0x14027aa03: je       0x14027ac96
+  0x14027aa09: mov      rax, qword ptr [rcx + 0x3b0]
+  0x14027aa10: cmp      dword ptr [rip + 0x59f5cd], 1
+  0x14027aa17: ja       0x14027aa1f
+  0x14027aa19: mov      rcx, qword ptr [rax + 8]
+  0x14027aa1d: jmp      0x14027aa23
+  0x14027aa1f: mov      rcx, qword ptr [rax + 0x10]
+  0x14027aa23: mov      qword ptr [rbx + 0x3b0], rcx
+  0x14027aa2a: test     rcx, rcx
+  0x14027aa2d: je       0x14027aac2
+  0x14027aa33: movsd    xmm0, qword ptr [rbx + 0x2a60]
+  0x14027aa3b: movsd    qword ptr [rbx + 0x2bd8], xmm0
+  0x14027aa43: movsd    xmm2, qword ptr [rbx + 0x2a68]
+  0x14027aa4b: movsd    qword ptr [rbx + 0x2be0], xmm2
+  0x14027aa53: xor      esi, esi
+  0x14027aa55: mov      dword ptr [rbp - 0x39], esi
+  0x14027aa58: movsd    xmm1, qword ptr [rip + 0x325d70]
+  0x14027aa60: mulsd    xmm0, xmm1
+  0x14027aa64: cvttsd2si eax, xmm0
+  0x14027aa68: mov      dword ptr [rbp - 0x35], eax
+  0x14027aa6b: mulsd    xmm2, xmm1
+  0x14027aa6f: cvttsd2si eax, xmm2
+  0x14027aa73: mov      dword ptr [rbp - 0x31], eax
+  0x14027aa76: movsd    xmm0, qword ptr [rip + 0x59f572]
+  0x14027aa7e: mulsd    xmm0, xmm1
+  0x14027aa82: cvttsd2si eax, xmm0
+  0x14027aa86: mov      dword ptr [rbp - 0x2d], eax
+  0x14027aa89: mov      qword ptr [rbp - 0x29], rsi
+  0x14027aa8d: call     0x1401db850
+  0x14027aa92: mov      r11, qword ptr [rbx + 0x40]
+  0x14027aa96: mov      qword ptr [rsp + 0x20], r11
+  0x14027aa9b: lea      r9d, [rsi + 1]
+  0x14027aa9f: lea      r8, [rbp - 0x39]
+  0x14027aaa3: lea      edx, [rsi + 0x2c]
+  0x14027aaa6: mov      rax, qword ptr [rip + 0x54bbab]
+  0x14027aaad: movzx    ecx, byte ptr [rax + 0x66]
+  0x14027aab1: call     qword ptr [rip + 0x322111] ; SendData.dll:TZ_OnlineOperate
+  0x14027aab7: mov      dword ptr [rbx + 0x2bc8], esi
+  0x14027aabd: jmp      0x14027af08
+  0x14027aac2: mov      edx, dword ptr [rbx + 0x2a5c]
+  0x14027aac8: mov      r8d, dword ptr [rbx + 0x2a24]
+  0x14027aacf: cmp      edx, r8d
+  0x14027aad2: jge      0x14027af00
+  0x14027aad8: mov      eax, dword ptr [rbx + 0x2a58]
+  0x14027aade: mov      ecx, dword ptr [rbx + 0x2a20]
+  0x14027aae4: cmp      eax, ecx
+  0x14027aae6: jge      0x14027af00
+  0x14027aaec: inc      eax
+  0x14027aaee: mov      dword ptr [rbx + 0x2a58], eax
+  0x14027aaf4: xor      esi, esi
+  0x14027aaf6: cmp      eax, ecx
+  0x14027aaf8: jne      0x14027ab12
+  0x14027aafa: lea      eax, [rdx + 1]
+  0x14027aafd: mov      dword ptr [rbx + 0x2a5c], eax
+  0x14027ab03: cmp      eax, r8d
+  0x14027ab06: jge      0x14027af00
+  0x14027ab0c: mov      dword ptr [rbx + 0x2a58], esi
+  0x14027ab12: mov      edx, dword ptr [rbx + 0x2a5c]
+  0x14027ab18: mov      eax, edx
+  0x14027ab1a: and      eax, 0x80000001
+  0x14027ab1f: jge      0x14027ab28
+  0x14027ab21: dec      eax
+  0x14027ab23: or       eax, 0xfffffffe
+  0x14027ab26: inc      eax
+  0x14027ab28: test     eax, eax
+  0x14027ab2a: mov      eax, dword ptr [rbx + 0x2a58]
+  0x14027ab30: je       0x14027ab58
+  0x14027ab32: sub      ecx, eax
+  0x14027ab34: dec      ecx
+  0x14027ab36: movd     xmm7, ecx
+  0x14027ab3a: cvtdq2pd xmm7, xmm7
+  0x14027ab3e: mulsd    xmm7, qword ptr [rbx + 0x2a10]
+  0x14027ab46: addsd    xmm7, qword ptr [rbx + 0x2a38]
+  0x14027ab4e: addsd    xmm7, qword ptr [rbx + 0x2a28]
+  0x14027ab56: jmp      0x14027ab70
+  0x14027ab58: movd     xmm7, eax
+  0x14027ab5c: cvtdq2pd xmm7, xmm7
+  0x14027ab60: mulsd    xmm7, qword ptr [rbx + 0x2a10]
+  0x14027ab68: addsd    xmm7, qword ptr [rbx + 0x2a38]
+  0x14027ab70: and      eax, 0x80000001
+  0x14027ab75: jge      0x14027ab7e
+  0x14027ab77: dec      eax
+  0x14027ab79: or       eax, 0xfffffffe
+  0x14027ab7c: inc      eax
+  0x14027ab7e: movd     xmm6, edx
+  0x14027ab82: cvtdq2pd xmm6, xmm6
+  0x14027ab86: mulsd    xmm6, qword ptr [rbx + 0x2a18]
+  0x14027ab8e: addsd    xmm6, qword ptr [rbx + 0x2a40]
+  0x14027ab96: test     eax, eax
+  0x14027ab98: je       0x14027aba2
+  0x14027ab9a: addsd    xmm6, qword ptr [rbx + 0x2a30]
+  0x14027aba2: lea      rcx, [rsp + 0x30]
+  0x14027aba7: call     0x140167550
+  0x14027abac: nop      
+  0x14027abad: cmp      qword ptr [rbx + 0x2830], 0
+  0x14027abb5: je       0x14027abcf
+  0x14027abb7: lea      rdx, [rbx + 0x2830]
+  0x14027abbe: lea      rcx, [rsp + 0x30]
+  0x14027abc3: call     0x140194820
+  0x14027abc8: mov      qword ptr [rbx + 0x2830], rsi
+  0x14027abcf: mov      dword ptr [rbx + 0x2bc8], esi
+  0x14027abd5: mov      rdx, qword ptr [rbx + 0x3a8]
+  0x14027abdc: mov      rax, rdx
+  0x14027abdf: test     rdx, rdx
+  0x14027abe2: je       0x14027abf2
+  0x14027abe4: mov      rcx, qword ptr [rax + 8]
+  0x14027abe8: test     rcx, rcx
+  0x14027abeb: je       0x14027abf2
+  0x14027abed: mov      rax, rcx
+  0x14027abf0: jmp      0x14027abe4
+  0x14027abf2: mov      ecx, dword ptr [rip + 0x59f3ec]
+  0x14027abf8: test     ecx, ecx
+  0x14027abfa: js       0x14027ac16
+  0x14027abfc: cmp      ecx, 1
+  0x14027abff: jle      0x14027ac0f
+  0x14027ac01: cmp      ecx, 3
+  0x14027ac04: jg       0x14027ac16
+  0x14027ac06: mov      qword ptr [rbx + 0x3b0], rax
+  0x14027ac0d: jmp      0x14027ac16
+  0x14027ac0f: mov      qword ptr [rbx + 0x3b0], rdx
+  0x14027ac16: movsd    qword ptr [rbx + 0x2bd8], xmm7
+  0x14027ac1e: movsd    qword ptr [rbx + 0x2be0], xmm6
+  0x14027ac26: mov      dword ptr [rbp - 0x39], esi
+  0x14027ac29: movsd    xmm1, qword ptr [rip + 0x325b9f]
+  0x14027ac31: mulsd    xmm7, xmm1
+  0x14027ac35: cvttsd2si eax, xmm7
+  0x14027ac39: mov      dword ptr [rbp - 0x35], eax
+  0x14027ac3c: mulsd    xmm6, xmm1
+  0x14027ac40: cvttsd2si eax, xmm6
+  0x14027ac44: mov      dword ptr [rbp - 0x31], eax
+  0x14027ac47: movsd    xmm0, qword ptr [rip + 0x59f3a1]
+  0x14027ac4f: mulsd    xmm0, xmm1
+  0x14027ac53: cvttsd2si eax, xmm0
+  0x14027ac57: mov      dword ptr [rbp - 0x2d], eax
+  0x14027ac5a: mov      qword ptr [rbp - 0x29], rsi
+  0x14027ac5e: call     0x1401db850
+  0x14027ac63: mov      r11, qword ptr [rbx + 0x40]
+  0x14027ac67: mov      qword ptr [rsp + 0x20], r11
+  0x14027ac6c: mov      r9d, 1
+  0x14027ac72: lea      r8, [rbp - 0x39]
+  0x14027ac76: lea      edx, [r9 + 0x2b]
+  0x14027ac7a: mov      rax, qword ptr [rip + 0x54b9d7]
+  0x14027ac81: movzx    ecx, byte ptr [rax + 0x66]
+  0x14027ac85: call     qword ptr [rip + 0x321f3d] ; SendData.dll:TZ_OnlineOperate
+  0x14027ac8b: nop      
+  0x14027ac8c: lea      rcx, [rsp + 0x30]
+  0x14027ac91: jmp      0x14027aef9
+  0x14027ac96: mov      edx, dword ptr [rcx + 0x2a5c]
+  0x14027ac9c: mov      r8d, dword ptr [rcx + 0x2a24]
+  0x14027aca3: cmp      edx, r8d
+  0x14027aca6: jge      0x14027af00
+  0x14027acac: mov      eax, dword ptr [rcx + 0x2a58]
+  0x14027acb2: mov      ecx, dword ptr [rcx + 0x2a20]
+  0x14027acb8: cmp      eax, ecx
+  0x14027acba: jge      0x14027af00
+  0x14027acc0: inc      eax
+  0x14027acc2: mov      dword ptr [rbx + 0x2a58], eax
+  0x14027acc8: xor      esi, esi
+  0x14027acca: cmp      eax, ecx
+  0x14027accc: jne      0x14027ace6
+  0x14027acce: lea      eax, [rdx + 1]
+  0x14027acd1: mov      dword ptr [rbx + 0x2a5c], eax
+  0x14027acd7: cmp      eax, r8d
+  0x14027acda: jge      0x14027af00
+  0x14027ace0: mov      dword ptr [rbx + 0x2a58], esi
+  0x14027ace6: mov      edx, dword ptr [rbx + 0x2a5c]
+  0x14027acec: mov      eax, edx
+  0x14027acee: and      eax, 0x80000001
+  0x14027acf3: jge      0x14027acfc
+  0x14027acf5: dec      eax
+  0x14027acf7: or       eax, 0xfffffffe
+  0x14027acfa: inc      eax
+  0x14027acfc: test     eax, eax
+  0x14027acfe: mov      eax, dword ptr [rbx + 0x2a58]
+  0x14027ad04: je       0x14027ad2c
+  0x14027ad06: sub      ecx, eax
+  0x14027ad08: dec      ecx
+  0x14027ad0a: movd     xmm7, ecx
+  0x14027ad0e: cvtdq2pd xmm7, xmm7
+  0x14027ad12: mulsd    xmm7, qword ptr [rbx + 0x2a10]
+  0x14027ad1a: addsd    xmm7, qword ptr [rbx + 0x2a38]
+  0x14027ad22: addsd    xmm7, qword ptr [rbx + 0x2a28]
+  0x14027ad2a: jmp      0x14027ad44
+  0x14027ad2c: movd     xmm7, eax
+  0x14027ad30: cvtdq2pd xmm7, xmm7
+  0x14027ad34: mulsd    xmm7, qword ptr [rbx + 0x2a10]
+  0x14027ad3c: addsd    xmm7, qword ptr [rbx + 0x2a38]
+  0x14027ad44: and      eax, 0x80000001
+  0x14027ad49: jge      0x14027ad52
+  0x14027ad4b: dec      eax
+  0x14027ad4d: or       eax, 0xfffffffe
+  0x14027ad50: inc      eax
+  0x14027ad52: movd     xmm6, edx
+  0x14027ad56: cvtdq2pd xmm6, xmm6
+  0x14027ad5a: mulsd    xmm6, qword ptr [rbx + 0x2a18]
+  0x14027ad62: addsd    xmm6, qword ptr [rbx + 0x2a40]
+  0x14027ad6a: test     eax, eax
+  0x14027ad6c: je       0x14027ad76
+  0x14027ad6e: addsd    xmm6, qword ptr [rbx + 0x2a30]
+  0x14027ad76: lea      rcx, [rsp + 0x31]
+  0x14027ad7b: call     0x140167550
+  0x14027ad80: nop      
+  0x14027ad81: cmp      qword ptr [rbx + 0x2830], 0
+  0x14027ad89: je       0x14027ada3
+  0x14027ad8b: lea      rdx, [rbx + 0x2830]
+  0x14027ad92: lea      rcx, [rsp + 0x31]
+  0x14027ad97: call     0x140194820
+  0x14027ad9c: mov      qword ptr [rbx + 0x2830], rsi
+  0x14027ada3: mov      dword ptr [rbx + 0x2bc8], esi
+  0x14027ada9: cmp      dword ptr [rip + 0x59f1f8], 0
+  0x14027adb0: je       0x14027ae7e
+  0x14027adb6: mov      dword ptr [rbx + 0x2bcc], esi
+  0x14027adbc: mov      rax, qword ptr [rbx + 0x2598]
+  0x14027adc3: mov      rdi, qword ptr [rax + 0xb8]
+  0x14027adca: lea      rcx, [rsp + 0x30]
+  0x14027adcf: call     0x140167550
+  0x14027add4: nop      
+  0x14027add5: cmp      qword ptr [rbx + 0x2828], 0
+  0x14027addd: je       0x14027adf7
+  0x14027addf: lea      rdx, [rbx + 0x2828]
+  0x14027ade6: lea      rcx, [rsp + 0x30]
+  0x14027adeb: call     0x140194820
+  0x14027adf0: mov      qword ptr [rbx + 0x2828], rsi
+  0x14027adf7: mov      r8b, 1
+  0x14027adfa: mov      rdx, qword ptr [rdi + 0x28]
+  0x14027adfe: lea      rcx, [rsp + 0x30]
+  0x14027ae03: call     0x140195540
+  0x14027ae08: mov      rdi, rax
+  0x14027ae0b: mov      qword ptr [rbx + 0x2828], rax
+  0x14027ae12: test     rax, rax
+  0x14027ae15: je       0x14027ae74
+  0x14027ae17: cmp      byte ptr [rdi + 0x55], 0
+  0x14027ae1b: je       0x14027ae68
+  0x14027ae1d: mov      rdx, qword ptr [rdi]
+  0x14027ae20: mov      rcx, rdi
+  0x14027ae23: call     qword ptr [rdx + 0xa0]
+  0x14027ae29: lea      rcx, [rdi + 0x78]
+  0x14027ae2d: lea      rdx, [rbp - 0x59]
+  0x14027ae31: call     0x1401e8c60
+  0x14027ae36: nop      
+  0x14027ae37: movups   xmm0, xmmword ptr [rax]
+  0x14027ae3a: movaps   xmmword ptr [rbp - 0x79], xmm0
+  0x14027ae3e: movups   xmm1, xmmword ptr [rax + 0x10]
+  0x14027ae42: movaps   xmmword ptr [rbp - 0x69], xmm1
+  0x14027ae46: movsxd   rcx, dword ptr [rdi + 0x58]
+  0x14027ae4a: shl      rcx, 5
+  0x14027ae4e: add      rcx, qword ptr [rbx + 0x2bc0]
+  0x14027ae55: lea      rdx, [rbp - 0x79]
+  0x14027ae59: call     0x1401e8750
+  0x14027ae5e: nop      
+  0x14027ae5f: lea      rcx, [rbp - 0x59]
+  0x14027ae63: call     0x14017c120
+  0x14027ae68: mov      rdi, qword ptr [rdi + 0xb0]
+  0x14027ae6f: test     rdi, rdi
+  0x14027ae72: jne      0x14027ae17
+  0x14027ae74: lea      rcx, [rsp + 0x30]
+  0x14027ae79: call     0x14017c120
+  0x14027ae7e: movsd    qword ptr [rbx + 0x2bd8], xmm7
+  0x14027ae86: movsd    qword ptr [rbx + 0x2be0], xmm6
+  0x14027ae8e: mov      dword ptr [rbp - 0x39], esi
+  0x14027ae91: movsd    xmm1, qword ptr [rip + 0x325937]
+  0x14027ae99: mulsd    xmm7, xmm1
+  0x14027ae9d: cvttsd2si eax, xmm7
+  0x14027aea1: mov      dword ptr [rbp - 0x35], eax
+  0x14027aea4: mulsd    xmm6, xmm1
+  0x14027aea8: cvttsd2si eax, xmm6
+  0x14027aeac: mov      dword ptr [rbp - 0x31], eax
+  0x14027aeaf: movsd    xmm0, qword ptr [rip + 0x59f139]
+  0x14027aeb7: mulsd    xmm0, xmm1
+  0x14027aebb: cvttsd2si eax, xmm0
+  0x14027aebf: mov      dword ptr [rbp - 0x2d], eax
+  0x14027aec2: mov      qword ptr [rbp - 0x29], rsi
+  0x14027aec6: call     0x1401db850
+  0x14027aecb: mov      r11, qword ptr [rbx + 0x40]
+  0x14027aecf: mov      qword ptr [rsp + 0x20], r11
+  0x14027aed4: mov      r9d, 1
+  0x14027aeda: lea      r8, [rbp - 0x39]
+  0x14027aede: lea      edx, [r9 + 0x2b]
+  0x14027aee2: mov      rax, qword ptr [rip + 0x54b76f]
+  0x14027aee9: movzx    ecx, byte ptr [rax + 0x66]
+  0x14027aeed: call     qword ptr [rip + 0x321cd5] ; SendData.dll:TZ_OnlineOperate
+  0x14027aef3: nop      
+  0x14027aef4: lea      rcx, [rsp + 0x31]
+  0x14027aef9: call     0x14017c120
+  0x14027aefe: jmp      0x14027af08
+  0x14027af00: mov      rcx, rbx
+  0x14027af03: call     0x14027a4d0
+  0x14027af08: mov      rcx, qword ptr [rbp + 0x17]
+  0x14027af0c: xor      rcx, rsp
+  0x14027af0f: call     0x14055c9c0
+  0x14027af14: lea      r11, [rsp + 0x100]
+  0x14027af1c: mov      rbx, qword ptr [r11 + 0x28]
+  0x14027af20: mov      rsi, qword ptr [r11 + 0x30]
+  0x14027af24: movaps   xmm6, xmmword ptr [r11 - 0x10]
+  0x14027af29: movaps   xmm7, xmmword ptr [r11 - 0x20]
+  0x14027af2e: mov      rsp, r11
+  0x14027af31: pop      r12
+  0x14027af33: pop      rdi
+  0x14027af34: pop      rbp
+  0x14027af35: ret      
+
+======== cmd_0x2e 0x140110d2b..0x140110da3 (0x78 bytes) ========
+  0x140110d2b: mov      qword ptr [rsp + 0x40], rbx
+  0x140110d30: mov      edx, dword ptr [r8 + 0x4c0]
+  0x140110d37: mov      rbx, qword ptr [r8 + 0x4c8]
+  0x140110d3e: test     edx, edx
+  0x140110d40: jle      0x140110d54
+  0x140110d42: test     rbx, rbx
+  0x140110d45: je       0x140110d75
+  0x140110d47: mov      rbx, qword ptr [rbx + 0x4c8]
+  0x140110d4e: inc      eax
+  0x140110d50: cmp      eax, edx
+  0x140110d52: jl       0x140110d42
+  0x140110d54: test     rbx, rbx
+  0x140110d57: je       0x140110d75
+  0x140110d59: movzx    eax, byte ptr [rbx + 0x66]
+  0x140110d5d: test     al, al
+  0x140110d5f: je       0x140110d6b
+  0x140110d61: cmp      dword ptr [rbx + 0x7c], 0
+  0x140110d65: je       0x140110d9e
+  0x140110d67: test     al, al
+  0x140110d69: jne      0x140110d75
+  0x140110d6b: cmp      dword ptr [r8 + 0x4c4], 3
+  0x140110d73: jl       0x140110d9e
+  0x140110d75: call     0x1401dc5a0
+  0x140110d7a: mov      r11, qword ptr [rdi + 0x40]
+  0x140110d7e: movzx    ecx, byte ptr [rbx + 0x66]
+  0x140110d82: xor      r9d, r9d
+  0x140110d85: xor      r8d, r8d
+  0x140110d88: mov      qword ptr [rsp + 0x20], r11
+  0x140110d8d: lea      edx, [r9 + 0x2e]
+  0x140110d91: call     qword ptr [rip + 0x48be31] ; SendData.dll:TZ_OnlineOperate
+  0x140110d97: mov      cl, 1
+  0x140110d99: call     0x1401dbe40
+  0x140110d9e: mov      rbx, qword ptr [rsp + 0x40]
+
+======== cmd_0x2f 0x140110dcb..0x140110e43 (0x78 bytes) ========
+  0x140110dcb: mov      qword ptr [rsp + 0x40], rbx
+  0x140110dd0: mov      edx, dword ptr [r8 + 0x4c0]
+  0x140110dd7: mov      rbx, qword ptr [r8 + 0x4c8]
+  0x140110dde: test     edx, edx
+  0x140110de0: jle      0x140110df4
+  0x140110de2: test     rbx, rbx
+  0x140110de5: je       0x140110e15
+  0x140110de7: mov      rbx, qword ptr [rbx + 0x4c8]
+  0x140110dee: inc      eax
+  0x140110df0: cmp      eax, edx
+  0x140110df2: jl       0x140110de2
+  0x140110df4: test     rbx, rbx
+  0x140110df7: je       0x140110e15
+  0x140110df9: movzx    eax, byte ptr [rbx + 0x66]
+  0x140110dfd: test     al, al
+  0x140110dff: je       0x140110e0b
+  0x140110e01: cmp      dword ptr [rbx + 0x7c], 0
+  0x140110e05: je       0x140110e3e
+  0x140110e07: test     al, al
+  0x140110e09: jne      0x140110e15
+  0x140110e0b: cmp      dword ptr [r8 + 0x4c4], 3
+  0x140110e13: jl       0x140110e3e
+  0x140110e15: call     0x1401dc5a0
+  0x140110e1a: mov      r11, qword ptr [rdi + 0x40]
+  0x140110e1e: movzx    ecx, byte ptr [rbx + 0x66]
+  0x140110e22: xor      r9d, r9d
+  0x140110e25: xor      r8d, r8d
+  0x140110e28: mov      qword ptr [rsp + 0x20], r11
+  0x140110e2d: lea      edx, [r9 + 0x2f]
+  0x140110e31: call     qword ptr [rip + 0x48bd91] ; SendData.dll:TZ_OnlineOperate
+  0x140110e37: mov      cl, 1
+  0x140110e39: call     0x1401dbe40
+  0x140110e3e: mov      rbx, qword ptr [rsp + 0x40]
+
+======== cmd_0x30 0x140110e6b..0x140110ee3 (0x78 bytes) ========
+  0x140110e6b: mov      qword ptr [rsp + 0x40], rbx
+  0x140110e70: mov      edx, dword ptr [r8 + 0x4c0]
+  0x140110e77: mov      rbx, qword ptr [r8 + 0x4c8]
+  0x140110e7e: test     edx, edx
+  0x140110e80: jle      0x140110e94
+  0x140110e82: test     rbx, rbx
+  0x140110e85: je       0x140110eb5
+  0x140110e87: mov      rbx, qword ptr [rbx + 0x4c8]
+  0x140110e8e: inc      eax
+  0x140110e90: cmp      eax, edx
+  0x140110e92: jl       0x140110e82
+  0x140110e94: test     rbx, rbx
+  0x140110e97: je       0x140110eb5
+  0x140110e99: movzx    eax, byte ptr [rbx + 0x66]
+  0x140110e9d: test     al, al
+  0x140110e9f: je       0x140110eab
+  0x140110ea1: cmp      dword ptr [rbx + 0x7c], 0
+  0x140110ea5: je       0x140110ede
+  0x140110ea7: test     al, al
+  0x140110ea9: jne      0x140110eb5
+  0x140110eab: cmp      dword ptr [r8 + 0x4c4], 3
+  0x140110eb3: jl       0x140110ede
+  0x140110eb5: call     0x1401dc5a0
+  0x140110eba: mov      r11, qword ptr [rdi + 0x40]
+  0x140110ebe: movzx    ecx, byte ptr [rbx + 0x66]
+  0x140110ec2: xor      r9d, r9d
+  0x140110ec5: xor      r8d, r8d
+  0x140110ec8: mov      qword ptr [rsp + 0x20], r11
+  0x140110ecd: lea      edx, [r9 + 0x30]
+  0x140110ed1: call     qword ptr [rip + 0x48bcf1] ; SendData.dll:TZ_OnlineOperate
+  0x140110ed7: mov      cl, 1
+  0x140110ed9: call     0x1401dbe40
+  0x140110ede: mov      rbx, qword ptr [rsp + 0x40]
+
+======== cmd_0x31 0x140110f0b..0x140110f83 (0x78 bytes) ========
+  0x140110f0b: mov      qword ptr [rsp + 0x40], rbx
+  0x140110f10: mov      edx, dword ptr [r8 + 0x4c0]
+  0x140110f17: mov      rbx, qword ptr [r8 + 0x4c8]
+  0x140110f1e: test     edx, edx
+  0x140110f20: jle      0x140110f34
+  0x140110f22: test     rbx, rbx
+  0x140110f25: je       0x140110f55
+  0x140110f27: mov      rbx, qword ptr [rbx + 0x4c8]
+  0x140110f2e: inc      eax
+  0x140110f30: cmp      eax, edx
+  0x140110f32: jl       0x140110f22
+  0x140110f34: test     rbx, rbx
+  0x140110f37: je       0x140110f55
+  0x140110f39: movzx    eax, byte ptr [rbx + 0x66]
+  0x140110f3d: test     al, al
+  0x140110f3f: je       0x140110f4b
+  0x140110f41: cmp      dword ptr [rbx + 0x7c], 0
+  0x140110f45: je       0x140110f7e
+  0x140110f47: test     al, al
+  0x140110f49: jne      0x140110f55
+  0x140110f4b: cmp      dword ptr [r8 + 0x4c4], 3
+  0x140110f53: jl       0x140110f7e
+  0x140110f55: call     0x1401dc5a0
+  0x140110f5a: mov      r11, qword ptr [rdi + 0x40]
+  0x140110f5e: movzx    ecx, byte ptr [rbx + 0x66]
+  0x140110f62: xor      r9d, r9d
+  0x140110f65: xor      r8d, r8d
+  0x140110f68: mov      qword ptr [rsp + 0x20], r11
+  0x140110f6d: lea      edx, [r9 + 0x31]
+  0x140110f71: call     qword ptr [rip + 0x48bc51] ; SendData.dll:TZ_OnlineOperate
+  0x140110f77: mov      cl, 1
+  0x140110f79: call     0x1401dbe40
+  0x140110f7e: mov      rbx, qword ptr [rsp + 0x40]
+
+======== cmd_0x31_alt 0x14011122f..0x1401112ba (0x80 bytes) ========
+  0x14011122f: mov      qword ptr [rsp + 0x40], rbx
+  0x140111234: mov      edx, dword ptr [r8 + 0x4c0]
+  0x14011123b: mov      rbx, qword ptr [r8 + 0x4c8]
+  0x140111242: test     edx, edx
+  0x140111244: jle      0x140111258
+  0x140111246: test     rbx, rbx
+  0x140111249: je       0x140111279
+  0x14011124b: mov      rbx, qword ptr [rbx + 0x4c8]
+  0x140111252: inc      eax
+  0x140111254: cmp      eax, edx
+  0x140111256: jl       0x140111246
+  0x140111258: test     rbx, rbx
+  0x14011125b: je       0x140111279
+  0x14011125d: movzx    eax, byte ptr [rbx + 0x66]
+  0x140111261: test     al, al
+  0x140111263: je       0x14011126f
+  0x140111265: cmp      dword ptr [rbx + 0x7c], 0
+  0x140111269: je       0x1401112b5
+  0x14011126b: test     al, al
+  0x14011126d: jne      0x140111279
+  0x14011126f: cmp      dword ptr [r8 + 0x4c4], 3
+  0x140111277: jl       0x1401112b5
+  0x140111279: call     0x1401dc5a0
+  0x14011127e: mov      rax, qword ptr [rdi + 0x40]
+  0x140111282: movzx    ecx, byte ptr [rbx + 0x66]
+  0x140111286: mov      r9d, 1
+  0x14011128c: xor      r8d, r8d
+  0x14011128f: mov      qword ptr [rsp + 0x20], rax
+  0x140111294: lea      edx, [r9 + 0x31]
+  0x140111298: call     qword ptr [rip + 0x48b92a] ; SendData.dll:TZ_OnlineOperate
+  0x14011129e: mov      rcx, qword ptr [rdi + 0x40]
+  0x1401112a2: xor      r9d, r9d
+  0x1401112a5: lea      edx, [r9 + 1]
+  0x1401112a9: mov      r8d, 0xbb8
+
+======== cmd_0x32 0x1400ce240..0x1400ce2d6 (0x80 bytes) ========
+  0x1400ce240: mov      qword ptr [rsp + 8], rbx
+  0x1400ce245: push     rdi
+  0x1400ce246: sub      rsp, 0x30
+  0x1400ce24a: mov      dl, 1
+  0x1400ce24c: mov      rdi, rcx
+  0x1400ce24f: call     0x1400cd5d0
+  0x1400ce254: mov      rbx, qword ptr [rdi + 0x120]
+  0x1400ce25b: xor      eax, eax
+  0x1400ce25d: cmp      dword ptr [rdi + 0x128], eax
+  0x1400ce263: jle      0x1400ce27b
+  0x1400ce265: test     rbx, rbx
+  0x1400ce268: je       0x1400ce27b
+  0x1400ce26a: mov      rbx, qword ptr [rbx + 0x4c8]
+  0x1400ce271: inc      eax
+  0x1400ce273: cmp      eax, dword ptr [rdi + 0x128]
+  0x1400ce279: jl       0x1400ce265
+  0x1400ce27b: xor      ecx, ecx
+  0x1400ce27d: mov      byte ptr [rdi + 0x13c], 2
+  0x1400ce284: mov      dword ptr [rdi + 0x138], 2
+  0x1400ce28e: call     qword ptr [rip + 0x4ce95c] ; SendData.dll:NetPermitRestart
+  0x1400ce294: mov      rax, qword ptr [rdi + 0x40]
+  0x1400ce298: movzx    ecx, byte ptr [rbx + 0x66]
+  0x1400ce29c: mov      r9d, 1
+  0x1400ce2a2: xor      r8d, r8d
+  0x1400ce2a5: mov      qword ptr [rsp + 0x20], rax
+  0x1400ce2aa: lea      edx, [r9 + 0x32]
+  0x1400ce2ae: call     qword ptr [rip + 0x4ce914] ; SendData.dll:TZ_OnlineOperate
+  0x1400ce2b4: mov      rcx, qword ptr [rdi + 0x40]
+  0x1400ce2b8: xor      r9d, r9d
+  0x1400ce2bb: lea      edx, [r9 + 1]
+
+=== hunt pause btn 0x407 in msgmaps ===
+  map@0x1405d2eb0 id=0x407 pfn=0x140134c00
+
+=== hunt stop btn 0x406 ===
+  map@0x1405d2dd0 id=0x406 pfn=0x140134d90
+
+=== SendData D1 builders 0x2d-0x32 ===
+
+--- 0x18000ac80.c ---
+undefined8 FUN_18000ac80(undefined2 *param_1)
+
+{
+  *param_1 = 0x1fd1;
+  *(undefined1 *)(param_1 + 1) = 1;
+  return 3;
+}
+
+
+
+--- 0x18000ac90.c ---
+undefined8 FUN_18000ac90(undefined2 *param_1)
+
+{
+  *param_1 = 0x71d1;
+  return 2;
+}
+
+
+
+--- 0x18000aca0.c ---
+undefined8 FUN_18000aca0(undefined2 *param_1)
+
+{
+  *param_1 = 0x72d1;
+  return 2;
+}
+
+
+
+--- 0x18000acb0.c ---
+undefined8 FUN_18000acb0(undefined2 *param_1)
+
+{
+  *param_1 = 0x73d1;
+  return 2;
+}
+
+
+
+--- 0x18000acc0.c ---
+undefined8 FUN_18000acc0(undefined2 *param_1)
+
+{
+  *param_1 = 0x74d1;
+  return 2;
+}
+
+
+
+--- 0x18000acd0.c ---
+undefined8 FUN_18000acd0(undefined2 *param_1)
+
+{
+  *param_1 = 0x75d1;
+  return 2;
+}
+
+
+
+--- 0x18000ace0.c ---
+undefined8 FUN_18000ace0(undefined2 *param_1)
+
+{
+  *param_1 = 0x76d1;
+  return 2;
+}
+
+
+
+--- 0x18000acf0.c ---
+undefined8 FUN_18000acf0(undefined2 *param_1)
+
+{
+  *param_1 = 0x77d1;
+  return 2;
+}
+
+

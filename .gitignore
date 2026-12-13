@@ -1,0 +1,19 @@
+# Build / probe artifacts
+tw-probe/target/
+**/target/
+last-tauri-build.log
+*.exe
+*.pdb
+*.dll
+
+# Local / secrets
+.env
+*.pem
+hosts.yml
+
+# Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

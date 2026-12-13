@@ -1,0 +1,240 @@
+# TL-410C control panel — operator cheat sheet
+
+Shop: laser PC **msi** (COM3 FTDI), work origin **upper-right**, **tube OFF** unless Funtimesgetfunner says otherwise.  
+**No chiller** → do **not** live-prove Start/cut, Pulse, or Range with Laser On = Yes. Fire/laser-on opcodes are assumed OK and documented untested.  
+Photo of *this* panel: [`media/panel-face.jpg`](media/panel-face.jpg). Manual: `E:\autolaser\rea-work\tl410-full.txt` §3.1–3.2.  
+**Full stock menu tree (levels):** [`PANEL-MENU.md`](PANEL-MENU.md).
+
+**There is no “Frame” key.** Outline preview = hard key **Range** (走边框), top-right of the 3×3 block (next to Origin).
+
+Chinese in parentheses = common TopWisdom wording; faceplate on this machine is English.
+
+---
+
+## Range / outline now (laser off)
+
+Walk the job box **without cutting**.
+
+1. Leave Memory File if you are in it: press **ESC** (middle-right of the 3×3) → standby (`Idle...`).
+2. Confirm a file is selected (standby title + preview). **SMOKE.OUT** (e.g. file 207) shows a small square — enough for framing.
+3. **Menu** (D-pad bottom-right) → **Range**.
+4. Set **Laser On** (激光开) = **No** (walk border only).  
+   - **Yes** = cut/engrave the border if the tube is armed.  
+   - Toggle with the **hand / Select** key (D-pad center).
+5. Optional: **Run Speed** (mm/s). Power only matters if Laser On = Yes.
+6. Either stay on that screen and press **Range**, or **ESC** to standby then press **Range**.
+7. Head traces the frame. **Pause/Run** stops early. **EMERGENCY** if anything is wrong.
+
+If Menu→Range is already Laser On = No: standby → **Range** only.
+
+**Proven on this machine (2026-12-12 America/Tijuana):** Funtimesgetfunner confirmed the **SMOKE** square walks correctly with panel **Range** (outline OK).
+
+---
+
+## This panel — physical map
+
+```
+[RESET]                                              LCD
+                                                          ┌─ D-pad ─────────────┐
+                                                          │ Speed    ▲    Power │
+                                                          │    ◄  [hand]  ►     │  hand = Select
+                                                          │ File     ▼    Menu  │
+                                                          └─────────────────────┘
+                                                          ┌─ 3×3 ───────────────┐
+                                                          │ Pulse  Origin Range │  ← Range = frame
+                                                          │ Axis   U-Disk  ESC  │
+                                                          │ Start  Pause  Enter │  Enter = curved arrow
+                                                          └─────────────────────┘
+ green numpad 0–9 . CL   (1/2 also z+ / z−)
+
+                    [ EMERGENCY ]  mushroom, below faceplate
+```
+
+| Faceplate | Role |
+|---|---|
+| **RESET** (small red, top-left) | Soft reset from any state; returns toward **Return point** (User setting) |
+| **EMERGENCY** (mushroom) | Hardware E-stop |
+| **Speed** / **Power** | Edit work speed / min·max power (also after Pause during a job) |
+| **File** | Memory file list |
+| **Menu** | Main menu |
+| **hand** (D-pad center) | **Select** — standby: jog High/Slow; menus: toggle Yes/No & non-numeric options |
+| **Arrows** | Jog X/Y (standby) or move cursor; during a job: ◄/► bump power ±1% |
+| **Pulse** | One-shot test fire (duration = User → Pulse Time) — live if tube on |
+| **Origin** | Set work start (定位) for the selected job |
+| **Range** | Frame / 走边框 preview |
+| **Axis** | Single-axis / Z·U move UI (also has its own Laser On — keep **No**) |
+| **U-Disk** | USB file shortcut |
+| **ESC** | Back / cancel |
+| **Start** | Run current file — **not** outline |
+| **Pause/Run** | Pause / resume; stop a Range walk; from Stop → return to anchor |
+| **Enter** (↷) | Confirm; standby → Layer / Focus / Clear menus |
+| **CL** | Clear numeric entry |
+
+Status: `Idle...` / `Working...` / `Pause`.
+
+---
+
+## Select a file
+
+1. **File** → Memory File list.
+2. ▲▼ highlight (preview upper-right). **hand/Select** jumps to the currently selected file.
+3. **Enter** → choose:
+   - **Reading File** — make this the current job (required before Start/Range matter)
+   - **File Edit** — layer speed/power, delays, feed
+   - **Write to U Disk** / **Delete** / **Delete all**
+4. **ESC** → standby; title bar shows the name.
+
+Also: **U-Disk** hard key, or **Menu → File → Memory File / U Disk File / File Settings**.
+
+U Disk copy-in: open U Disk File → **Enter** → **Write to Memory**, then select it under Memory File.
+
+**File Settings** traps (Menu → File → File Settings):
+
+| Setting | Safe for RE | Risk |
+|---|---|---|
+| **Current Select** = No | Prefer | Yes → download becomes current; Start runs it |
+| **Save and Execute** = No | Prefer | Yes → may auto-run after download |
+| **Save Type** Temporary | OK for smoke | Next download overwrites temp slot |
+| **File Work Mode** General | Prefer | Cycle runs files in a loop |
+
+---
+
+## Start vs Range
+
+| | **Range** (走边框) | **Start** (开始) |
+|---|---|---|
+| Purpose | Walk / cut the **bounding box** | Process the full file path |
+| Laser | Menu→Range **Laser On** | Layer power — real cut/engrave |
+| Use for | Align material, check size vs bed | Only when intentional |
+| Stop early | **Pause/Run** | Pause, or **RESET** / **EMERGENCY** |
+
+Do **not** press **Start** to frame. Frame = **Range** + Laser On = **No**.
+
+---
+
+## Pause / stop / abort
+
+| Action | When | Effect |
+|---|---|---|
+| **Pause/Run** | `Working...` or during Range | → `Pause`; press again → resume |
+| Jog then **Pause/Run** | While paused | Returns to breakpoint, continues |
+| **Pause/Run** | Stopped / idle-ish “Stop” state | Head returns to **anchor** (return/position point) |
+| **RESET** | Any state | Reset, then move toward **Return point** (User: mechanical origin / none / positioning point) |
+| **EMERGENCY** | Panic | Hardware stop — use if motion or beam is wrong |
+
+Host software Stop/Pause/Resume (`D1 01`/`02`/`03`) is PC-side; still know these keys.
+
+**Live power tweaks (job running):** ◄/► = power −/+ 1% immediately. Or **Pause** → **Speed** / **Power** hard keys → edit layer; after finish it may ask to save.
+
+---
+
+## Origin & jog
+
+- **Origin** = job start (定位), not machine home (机器原点).
+- This machine: work origin **upper-right**; blue **+** / PX≈0 PY≈0 there is expected after work-origin home.
+- Jog to start → **Origin** → **Start** only if cutting.
+- Standby **hand/Select** toggles jog **High** / **Slow** (Slow ≈ half of User → Jog Speed).
+- User → **Jog Continue** Open = hold-to-move; Close = step by **Jog Step** mm each press.
+- Do not seek **机器原点** during RE unless approved.
+
+---
+
+## Menu → Range parameters
+
+| Item | Meaning |
+|---|---|
+| **Laser On** Yes | Cut/engrave border (“cut the border”) |
+| **Laser On** No | Walk only (“take / walk the border”) — **framing default** |
+| **Run Speed** | Border travel (mm/s) |
+| **Power** Min/Max | Only if Laser On = Yes (corners vs full speed) |
+
+Same Laser On trap exists under **Menu → Axis Move** / **Axis** key — keep **No** unless testing fire intentionally.
+
+---
+
+## Operator Q&A
+
+**Where is Frame?**  
+Hard key **Range** (3×3 top-right). CN: 走边框. No key labeled Frame.
+
+**I pressed Range and nothing useful happened.**  
+ESC to standby first; make sure **Reading File** selected the job (preview not blank). Then Range again.
+
+**Will Range fire the laser?**  
+Only if Menu→Range **Laser On = Yes** and the tube/PSU is armed. For outline: Laser On = **No**.
+
+**Start vs Range — which for “just check the box”?**  
+**Range**. Start runs the job.
+
+**How do I stop a Range walk?**  
+**Pause/Run**. Panic → **EMERGENCY**.
+
+**How do I stop a real job?**  
+**Pause/Run** to hold; **RESET** for soft abort toward return point; **EMERGENCY** for hard stop.
+
+**What does Origin do?**  
+Sets where the job starts from (work origin / 定位). Does not home the machine.
+
+**Why is the blue + at upper-right?**  
+Configured work origin on this machine — expected, not a failed home.
+
+**Blank white preview but filename shows?**  
+File name is on the card but body/preview scaffold is empty or incomplete. Re-send a real AutoLaser-shaped `.out` (see STATUS / smoke notes). Range of an empty body is useless. A good smoke file shows a square preview **and** Range walks that square — confirmed for **SMOKE** on this panel.
+
+**Power/Speed non-zero while Idle on a smoke file?**  
+Scaffold may inherit AutoLaser layer params. Still **do not Start** unless tube intent is clear.
+
+**LCD says “Outrange, whether to continue?”**  
+Job extents vs origin exceed table/max range. Re-check Origin, drawing size, and bed limits before Yes.
+
+**U Disk empty/error?**  
+FAT32 stick; try another USB; check cable. Format/replace if needed (manual §5.4).
+
+**Pulse — safe?**  
+One flash for optical-path test. Treat as live laser if tube is on. User → Pulse Time sets duration (ms).
+
+**Can I change speed mid-job?**  
+Pause → **Speed** (or Power). Or ◄/► while running for ±1% power. May prompt to save after finish.
+
+**Clear completion count?**  
+Standby → **Enter** → **Clear** (when a file is selected).
+
+---
+
+## Common mistakes
+
+1. Looking for **Frame** — it is **Range**.
+2. **Start** instead of **Range** → full job.
+3. Laser On = **Yes** while “just framing.”
+4. **Pulse** / Axis **Laser On** with tube on by accident.
+5. No **Reading File** / blank preview.
+6. **Save and Execute** or Cycle mode after download.
+7. Mixing **Origin** with **RESET** / machine home.
+8. Treating upper-right **+** as a bad home.
+9. Answering **Yes** to Outrange without checking placement.
+
+---
+
+## Safe RE / smoke habit
+
+1. Tube **OFF**.
+2. File selected + preview OK.
+3. Menu → Range → **Laser On = No** → **Range**.
+4. Hand near **EMERGENCY**; **Pause/Run** to stop the walk.
+5. Never **Start** for outline checks.
+
+---
+
+## Quick card
+
+```
+Select:  File → ▲▼ → Enter → Reading File → ESC
+Frame:   Menu → Range → Laser On=No (hand) → Range
+Stop:    Pause/Run     Abort: RESET / EMERGENCY
+Cut:     Start   (never for framing)
+Jog:     arrows; hand = High/Slow
+```
+
+---
+
+*Evidence: Funtimesgetfunner panel photo 2026-12-12 America/Tijuana (`media/panel-face.jpg`); SMOKE square Range walk confirmed same day; `tl410-full.txt` §3.1.2, §3.2.2, §3.2.6–3.2.12, §5.4–5.5. Faceplate English; CN names are typical LCD/manual synonyms. Menu→Range LCD photo not required — EN manual text is enough for Laser On Yes/No.*

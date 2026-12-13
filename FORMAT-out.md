@@ -1,0 +1,311 @@
+# TopWisdom `.out` job file format
+
+Status: **verified against real output.** Derived from static analysis of
+`SendData.dll` (`TZ_WorkData2File` @ `0x1800039a0`) and confirmed byte-for-byte
+against `ground-truth/Tzoutput.out` (430 bytes, a single rectangle drawn in
+AutoLaser V3.5.4).
+
+SHA-256 of the reference file:
+`BE869317BA7141EB0FBD9E7D93782E471913F7472F8976BF7694EE9B3B42FB4B`
+
+Everything below was **predicted from the decompile and then confirmed** — it is
+observed, not inferred.
+
+---
+
+## 1. Whole-file obfuscation
+
+The entire buffer is XORed with a single constant byte **`0x63`**
+(`DAT_1800171e8` in `.data`).
+
+```c
+for (i = 0; i < total_len; i++) buf[i] ^= 0x63;
+```
+
+First bytes as stored are `81 63 63 63 60 79 81 62`; XOR `0x63` gives
+`e2 00 00 00 03 1a e2 01`.
+
+## 2. Header (after de-XOR)
+
+| Offset | Bytes | Meaning |
+|---|---|---|
+| 0 | 1 | `0xe2` — record magic |
+| 1 | 1 | `0x00` — subtype |
+| 2–5 | 4 | payload length, 28-bit as four 7-bit digits |
+| 6 | 1 | `0xe2` — magic again |
+| 7 | 1 | `0x01` — subtype |
+| 8–31 | 24 | filename, null-padded |
+| 32+ | … | body |
+
+Length field encoding:
+
+```python
+length = ((b[2] & 0x7f) << 21) | ((b[3] & 0x7f) << 14) | ((b[4] & 0x7f) << 7) | (b[5] & 0x7f)
+assert length == total_len - 0x14
+```
+
+Confirmed: reference file has bytes `00 00 03 1a` → `0x19a` = **410**, and
+`430 - 20` = **410**. ✓
+
+Header is **42 bytes** when `param_1[0x86] == 0`, **44** otherwise (an extra
+`e0 19` pair is inserted).
+
+### Filename encoding
+
+Up to 24 bytes. Each character is written as 7 bits; if a byte has the high bit
+set, the encoder first emits `0x0f` and the low 7 bits, and on returning to
+7-bit land emits `0x0e`. Reference file contains plain ASCII `Tzoutput`.
+
+## 3. Checksum
+
+Stored as two 7-bit bytes at `total_len - 2` and `total_len - 1`:
+
+```python
+stored = (dec[total-2] << 7) | dec[total-1]
+```
+
+Computed as an **XOR accumulator seeded with `0x2a`**:
+
+```python
+chk = 0x2a
+for b in dec[0x14 : 0x14 + (total - 0x18)]:
+    chk ^= b
+assert chk == stored
+```
+
+Range is `0x14 .. total-11` inclusive — `total - 0x18` bytes starting at
+`0x14`. Note the range starts *inside* the filename slot and **excludes the
+`e3 02` trailer**.
+
+Confirmed on the reference file: computed `0x73`, stored `00 73`. ✓
+
+> The decompile reads the seed from `DAT_1800171eb`/`DAT_1800171ec`; `0x2a`
+> satisfies the reference file exactly. Treat it as a per-build constant and
+> enumerate seeds if a future firmware disagrees.
+
+### Verified tail layout
+
+```
+0x1a5  e2 02        section end
+0x1a7  e0 00 d0     body
+0x1aa  e3 02        trailer  <- NOT covered by the checksum
+0x1ac  00 73        checksum (7-bit high, 7-bit low)
+```
+
+## 4. Body records (corrected)
+
+The body is a sequence of typed records. Three forms are confirmed.
+
+### A. Parameter record - 4 bytes: `op id vhi vlo`
+
+| Byte | Meaning |
+|---|---|
+| 0 | opcode (`c0`/`c1`/`c2`/`c3`) |
+| 1 | parameter id (small integer) |
+| 2-3 | value, 14 bits as two 7-bit digits |
+
+Twelve consecutive records parse cleanly from the reference file:
+
+```
+0x011b  c0 01 19 4c   param 1  = 3276
+0x011f  c0 02 19 4c   param 2  = 3276
+0x0123  c0 08 00 00   param 8  = 0
+0x0127  c0 03 00 00   param 3  = 0
+0x012b  c0 15 19 4c   param 21 = 3276
+0x012f  c0 16 19 4c   param 22 = 3276
+0x0133  c0 17 19 4c   param 23 = 3276
+0x0137  c0 18 19 4c   param 24 = 3276
+0x013b  c0 04 80 ...  param 4  = 128
+0x013f  c0 05 00 00   param 5  = 0
+0x0143  c0 06 00 00   param 6  = 0
+0x0147  c0 09 00 00   param 9  = 0
+```
+
+`3276` recurs for params 1, 2, 21, 22, 23, 24 - and `3276 ~= 0x3FFF / 5`,
+i.e. **20 % of full scale**. That suggests a power setting. Params 3, 5, 6, 8
+and 9 are zero.
+
+> **Correction to an earlier reading.** `c0` is *not* a move opcode. The
+> sequence `c0 01 19 4c / c0 02 19 4c / ...` is a parameter table; reading it
+> as absolute moves yields nonsense coordinates.
+
+### B. Feed record - 7 bytes: `c5 sub v[5]`
+
+```
+0x010d  c5 02 00 00 00 36 58   sub=2, value=7000
+0x0114  c5 04 00 00 06 0d 20   sub=4, value=100000  (exactly 100 mm)
+```
+
+`sub` selects the quantity; the value is a 35-bit field.
+
+### C. `a0` records - 6 bytes: `a0 v[5]`
+
+```
+0x0159  a0 00 00 00 00 00   0
+0x0164  a0 00 00 0c 7e 35   212789
+0x016f  a0 00 00 0c 7e 35   212789
+0x017a  a0 00 00 00 00 00   0
+```
+
+Two identical non-zero values bracketing a pair of zeros - consistent with a
+per-axis extent or symmetric offset, but **not confirmed**.
+
+### Move opcodes (from the decompile, not yet seen in this file)
+
+`FUN_1800072e0` and `FUN_180007950` show a move family where the low two bits
+select how coordinates are packed:
+
+| Opcode | Form |
+|---|---|
+| `0x80` | both axes, 35-bit fields |
+| `0x81` | both axes, 14-bit fields |
+| `0x82` | X only, 14-bit |
+| `0x83` | Y only, 14-bit |
+| `0xa0` | flagged variant, 35-bit |
+
+`0x40` sets a flag bit (`0x80 | 0x40 = 0xc0`), which is why the parameter
+opcode and a flagged move share a value. Disambiguating them needs a file
+where geometry actually differs.
+
+### Still unresolved
+
+About 250 of the 394 body bytes remain unaccounted for, concentrated in the
+first `0x110` bytes - the `e3`/`e0` configuration blocks. The `e3` sub-records
+(`e3 01 ...`, `e3 03 ...`, `e3 05 ...`) carry varied lengths and are not yet
+delimited.
+
+### D. Axis extent record - 9 bytes: `e3 01 axis id2 value[5]`
+
+This is where the drawing geometry lives. Confirmed on the reference file:
+
+```
+0x0000  e3 01 00 02 00 00 0c 7e 35   id1=00  +212789  = +212.789 mm
+0x0009  e3 01 01 02 00 00 07 2b 77   id1=01  +120311  = +120.311 mm
+0x0012  e3 01 00 02 7f 7f 73 01 4b   id1=00  -212789  = -212.789 mm
+0x001b  e3 01 01 02 7f 7f 78 54 09   id1=01  -120311  = -120.311 mm
+```
+
+| Field | Meaning |
+|---|---|
+| byte 0 | `0xe3` |
+| byte 1 | `0x01` — sub-record type |
+| byte 2 | axis: `0x00` = X, `0x01` = Y |
+| byte 3 | `0x02` — observed constant |
+| bytes 4-8 | signed 35-bit value, mm x 1000 |
+
+Negative values are two's complement in the 35-bit field: `7f 7f 73 01 4b`
+reads unsigned as `34359525579`, which is `-212789` signed.
+
+So the reference rectangle spans **425.578 mm in X and 240.622 mm in Y**,
+symmetric about the origin. The `a0` record carrying `212789` independently
+corroborates the X extent.
+
+### E. Other `e3` sub-records
+
+```
+0x002d  e3 03 00 00 ...     config block, length not yet delimited
+0x00ed  e3 05 00 ...        config block
+0x00f5  e3 05 01 ...        config block
+```
+
+These are followed by large runs of zeros and `e0` parameters. They are the
+remaining unknown.
+
+### Job generation (KizamuBeam / live 2026-12-12 America/Tijuana)
+
+**Panel Range (走边框) is live-validated** on an extents-only scaffold `.out`
+(OG SMOKE: reskin of AutoLaser `rectangle.out` / square69-class body). The
+controller walks the outline from the four ±`e3 01` records plus the opaque
+`e3`/`e0`/`c5`/`c0`/`a0` config scaffold — **not** from `0x80`–`0x83` path
+moves. Bytes that look like move opcodes in fixtures sit inside `c0`/padding
+and are not a polyline before `e2 02`.
+
+KizamuBeam therefore **clones a real AutoLaser body** (`reskin_rect_scaffold` +
+optional zeroed `c0`/`c5`) instead of emitting a minimal hand-built stream.
+Optional experimental `insert_path_moves_before_section_end` exists but is
+**not** on the default Start/Job path.
+
+**Power / laser-on:** non-zero `c0` power slots and Start with S>0 are encoded to
+match AutoLaser exports and are **assumed correct but untested live** — shop
+machine has no chiller; do not pursue powered Start/cut (Funtimesgetfunner 2026-12-12
+America/Tijuana).
+
+**KizamuBeam extents:** `gcode_scaffold_extents_mm` prefers modal S>0 moves so a
+GRBL-style return-to-origin does not inflate the centred scaffold; S=0 dry jobs
+use all G0/G1 points.
+
+## 5. Decoded reference file (annotated)
+
+```
+0000  e2 00 00 00 03 1a e2 01   magic, len=410, magic
+0008  54 7a 6f 75 74 70 75 74   "Tzoutput"
+0010  00 x 13                    null padding to 24 bytes
+0020  e3 01 00 02 00 00 0c 7e 35   parameter block
+0028  e3 01 01 02 00 00 07 2b 77   parameter block
+0030  e3 01 00 02 7f 7f 73 01 4b   parameter block (7f 7f = 16383, full scale)
+0038  e3 01 01 02 7f 7f 78 54 09   parameter block
+0040  00 x 9                    padding
+0049  e3 03 00 00 e0 12 00 3b 0e
+0054  00 x ...
+0090  dd 00 00 d1 11 d1 00 e0 05
+0098  e0 0c ... e0 0e ... e0 04
+00b0  01 00 01 00 00 0c 7e 35     repeated 0c 7e 35 / 07 2b 77 pairs
+...
+0136  c5 04 00 00 06 0d 20         vector move
+013c  c0 01 19 4c                  corner 1
+0142  c0 02 19 4c                  corner 2
+0148  c0 08 00 00
+014b  c0 03 00 00
+014e  c0 15 19 4c                  corner 3
+0154  c0 16 19 4c
+015a  c0 17 19 4c
+0160  c0 18 19 4c
+0166  c0 04 01 00
+0169  c0 05 00 00  c0 06 00 00  c0 09 00 00
+0176  82 00 00  a0 00 ...
+0188  a0 00 00 0c 7e 35  a0 00 00 07 2b 77
+0198  a0 00 00 0c 7e 35
+01a0  a0 00 00 ...
+01a6  e2 02                        section end
+01a8  e0 00 d0 e3 02 00            trailer
+01ac  00 73                        checksum
+```
+
+## 6. Motion constants
+
+From `tl_sim_param.json` (shipped with AutoLaser, used by `TLSim.dll`):
+
+```json
+axis_x:  max_speed 2000000, stop_speed 20000, max_acc 12000000,
+         max_acc_acc 480000000, max_coor 100000000, um_per_pix 1000000000
+axis_y:  max_speed 2000000, stop_speed 10000, max_acc 1200000,
+         max_acc_acc 40000000,  max_coor 100000000, um_per_pix 1100000000
+axis_z / axis_u / x2 / y2: as above with um_per_pix 1.2e9..1.6e9
+work_param: idle_speed 400000, idle_acc 1200000, idle_acc_acc 60000000,
+            min_acc 220000, speed_mode 1, speed_factor 200
+```
+
+These are the simulator's defaults, not necessarily the machine's configured
+values — the controller holds its own. Treat as a starting point only.
+
+---
+
+## What is NOT yet known
+
+- **Live wire protocol.** The `.out` container is understood; the serial/USB
+  streaming path (`TzStCommThrd_2`, `TZ_OnlineOperate`) is not. Sending a job
+  live needs that separate layer.
+- Several body opcodes (`c3`, `d0`, `d1`, `dd`) are unclassified.
+- Power/speed mapping between layer parameters and the `e3` blocks.
+- Whether the `0x2a` checksum seed is constant across firmware versions.
+
+## Next verification steps
+
+1. Draw a **known** shape (e.g. exactly 100 mm × 50 mm at a known origin) and
+   diff its `.out` against the rectangle to solve the coordinate scale.
+2. Draw the same shape with **two different speeds** to isolate the speed field
+   in the `e3` blocks.
+3. Draw the same shape with **two different powers**.
+4. Diff the results to build an exact opcode table.
+
+Each of these is a cheap, safe experiment: draw, save, hand over the file.

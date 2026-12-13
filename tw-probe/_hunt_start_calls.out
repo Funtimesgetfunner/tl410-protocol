@@ -1,0 +1,197 @@
+﻿
+======== Start 0x140134850 size=0x3b0 ========
+  local 0x14013485b -> 0x14055cb90
+  IAT 0x1401348a2: USER32.dll:KillTimer
+  local 0x1401348f2 -> 0x14055b2b6
+  IAT 0x14013492a: ?
+  IAT 0x14013493f: ?
+  IAT 0x14013494b: ?
+  IAT 0x140134957: ?
+  IAT 0x140134967: ?
+  local 0x140134ad0 -> 0x1401028c0 **KNOWN**
+  local 0x140134adb -> 0x14055b28c
+  IAT 0x140134af6: ?
+  local 0x140134b0f -> 0x14000dbe0 **KNOWN**
+  local 0x140134b37 -> 0x140102f50 **KNOWN**
+  IAT 0x140134b42: ?
+  local 0x140134b5f -> 0x14055b28c
+  local 0x140134b77 -> 0x140102e10 **KNOWN**
+  local 0x140134b85 -> 0x1401ea760 **KNOWN**
+  IAT 0x140134b93: ?
+  local 0x140134ba2 -> 0x1401ea760 **KNOWN**
+  local 0x140134bad -> 0x14055b08e
+  IAT 0x140134bc0: ?
+  local 0x140134bce -> 0x14055b358
+  local 0x140134bde -> 0x14055c9c0
+  summary: 10 iat, 13 local calls
+
+======== helper_102f50 0x140102f50 size=0xf6 ========
+  edx 0x140102f87: mov edx, 0xb9
+  local 0x140102f8c -> 0x14055b2fe
+  local 0x140102fa4 -> 0x1401ea4d0
+  local 0x140102fb1 -> 0x14055b2c2
+  local 0x140102fcb -> 0x1400dd5a0
+  IAT 0x140102fd8: ?
+  IAT 0x140102ff7: ?
+  IAT 0x14010302a: ?
+  summary: 3 iat, 4 local calls
+
+======== helper_102e10 0x140102e10 size=0x91 ========
+  local 0x140102e37 -> 0x140102db0
+  local 0x140102e3e -> 0x1401dbe40
+  IAT 0x140102e4b: ?
+  IAT 0x140102e59: ?
+  IAT 0x140102e66: ?
+  IAT 0x140102e73: ?
+  local 0x140102e81 -> 0x14055b664
+  local 0x140102e8e -> 0x1401ea760 **KNOWN**
+  summary: 4 iat, 4 local calls
+
+======== helper_1028c0 0x1401028c0 size=0xe0 ========
+  edx 0x1401028f1: mov edx, 0xba
+  local 0x1401028f6 -> 0x14055b2fe
+  local 0x14010290d -> 0x1401ea4d0
+  IAT 0x14010291a: ?
+  local 0x140102928 -> 0x1401ea4d0
+  IAT 0x14010293c: ?
+  IAT 0x140102947: KERNEL32.dll:GetSystemTime
+  IAT 0x14010297b: ?
+  local 0x14010298d -> 0x14055c9c0
+  summary: 4 iat, 4 local calls
+
+======== helper_1ea760 0x1401ea760 size=0x1ca ========
+  local 0x1401ea79e -> 0x14055b3c4
+  local 0x1401ea7aa -> 0x14055b3c4
+  local 0x1401ea7b6 -> 0x14055b3c4
+  local 0x1401ea7c2 -> 0x14055b3c4
+  local 0x1401ea7ce -> 0x14055b3c4
+  local 0x1401ea7da -> 0x14055b3c4
+  local 0x1401ea7e6 -> 0x14055b3c4
+  local 0x1401ea7f2 -> 0x14055b3c4
+  local 0x1401ea7fe -> 0x14055b3c4
+  local 0x1401ea80a -> 0x14055b3c4
+  local 0x1401ea816 -> 0x14055b3c4
+  local 0x1401ea831 -> 0x140007c80
+  local 0x1401ea84c -> 0x140007c80
+  local 0x1401ea867 -> 0x140007c80
+  local 0x1401ea87b -> 0x140007c80
+  local 0x1401ea88f -> 0x140007c80
+  local 0x1401ea8a3 -> 0x140007c80
+  local 0x1401ea8b7 -> 0x140007c80
+  local 0x1401ea8cb -> 0x140007c80
+  local 0x1401ea8e0 -> 0x140007c80
+  local 0x1401ea8f0 -> 0x140007c80
+  local 0x1401ea900 -> 0x140007c80
+  summary: 0 iat, 22 local calls
+
+======== TransFile_wrap 0x1401dc020 size=0x3b2 ========
+  IAT 0x1401dc050: ?
+  local 0x1401dc0bb -> 0x14055b2b6
+  local 0x1401dc0e2 -> 0x14055b2b6
+  local 0x1401dc147 -> 0x14055b3ac
+  IAT 0x1401dc17a: ?
+  IAT 0x1401dc188: ?
+  local 0x1401dc19c -> 0x14055b3a6
+  local 0x1401dc1aa -> 0x14055b394
+  IAT 0x1401dc1b8: ?
+  local 0x1401dc1c9 -> 0x14055b3a0
+  local 0x1401dc1da -> 0x14055b39a
+  local 0x1401dc1e5 -> 0x14055b394
+  IAT 0x1401dc1f3: ?
+  local 0x1401dc20b -> 0x14055b388
+  local 0x1401dc221 -> 0x14055afd8
+  local 0x1401dc23c -> 0x14055b38e
+  local 0x1401dc285 -> 0x14055cb78
+  IAT 0x1401dc38f: SendData.dll:TZ_TransFileOperate
+  local 0x1401dc39b -> 0x14055b394
+  IAT 0x1401dc3a9: ?
+  IAT 0x1401dc3b3: ?
+  summary: 8 iat, 13 local calls
+
+=== BFS from Start local calls for TransFile ===
+NOT found TransFile/WorkData/Online in Start BFS depth<=2
+
+=== TransFile wrap: dump args around call site 0x1401dc38f ===
+  0x1401dc300: adc      edi, edi
+  0x1401dc302: ret      0xff48
+  0x1401dc305: ror      dword ptr [rcx - 0x73], 4
+  0x1401dc309: or       byte ptr [rax - 0x7d], cl
+  0x1401dc30c: clc      
+  0x1401dc30d: sbb      byte ptr [rax + riz*8 - 0x15], bh
+  0x1401dc311: or       ecx, dword ptr [rax + 0x63]
+  0x1401dc314: ret      0x84c6
+  0x1401dc317: sub      byte ptr [rax + 1], bh
+  0x1401dc31d: lea      edx, [rbx + 0x98278]
+  0x1401dc323: mov      dword ptr [rdi + 0x80], edx
+  0x1401dc329: mov      dword ptr [rdi + 0x7c], 1
+  0x1401dc330: mov      dword ptr [rdi + 0x140], r14d
+  0x1401dc337: mov      rax, qword ptr [rdi + 0x150]
+  0x1401dc33e: mov      qword ptr [rdi + 0x30], rax
+  0x1401dc342: mov      dword ptr [rdi + 0x38], edx
+  0x1401dc345: jmp      0x1401dc38b
+  0x1401dc347: test     rbx, rbx
+  0x1401dc34a: je       0x1401dc396
+  0x1401dc34c: mov      dword ptr [rbx + 4], ebp
+  0x1401dc34f: movsxd   r9, dword ptr [rsp + 0xb0]
+  0x1401dc357: mov      rdx, r9
+  0x1401dc35a: test     r9d, r9d
+  0x1401dc35d: jle      0x1401dc384
+  0x1401dc35f: lea      rcx, [rdi + 0xc6]
+  0x1401dc366: mov      r8, qword ptr [rsp + 0xb8]
+  0x1401dc36e: sub      r8, rdi
+  0x1401dc371: movzx    eax, byte ptr [r8 + rcx - 0xc6]
+  0x1401dc37a: mov      byte ptr [rcx], al
+  0x1401dc37c: inc      rcx
+  0x1401dc37f: dec      rdx
+  0x1401dc382: jne      0x1401dc371
+  0x1401dc384: mov      dword ptr [rdi + 0x140], r9d
+  0x1401dc38b: lea      rcx, [rdi + 0x18]
+  0x1401dc38f: call     qword ptr [rip + 0x3c0893] ; SendData.dll:TZ_TransFileOperate
+  0x1401dc395: nop      
+  0x1401dc396: lea      rcx, [rsp + 0x28]
+  0x1401dc39b: call     0x14055b394
+  0x1401dc3a0: nop      
+  0x1401dc3a1: lea      rcx, [rsp + 0x80]
+  0x1401dc3a9: call     qword ptr [rip + 0x3c2529] ; ?
+  0x1401dc3af: nop      
+  0x1401dc3b0: mov      rcx, r12
+  0x1401dc3b3: call     qword ptr [rip + 0x3c251f] ; ?
+  0x1401dc3b9: lea      r11, [rsp + 0x50]
+  0x1401dc3be: mov      rbx, qword ptr [r11 + 0x38]
+  0x1401dc3c2: mov      rbp, qword ptr [r11 + 0x40]
+  0x1401dc3c6: mov      rsp, r11
+  0x1401dc3c9: pop      r14
+  0x1401dc3cb: pop      r13
+  0x1401dc3cd: pop      r12
+  0x1401dc3cf: pop      rdi
+  0x1401dc3d0: pop      rsi
+  0x1401dc3d1: ret      
+  0x1401dc3d2: int3     
+  0x1401dc3d3: int3     
+  0x1401dc3d4: int3     
+  0x1401dc3d5: int3     
+  0x1401dc3d6: int3     
+  0x1401dc3d7: int3     
+  0x1401dc3d8: int3     
+  0x1401dc3d9: int3     
+  0x1401dc3da: int3     
+  0x1401dc3db: int3     
+  0x1401dc3dc: int3     
+  0x1401dc3dd: int3     
+  0x1401dc3de: int3     
+  0x1401dc3df: int3     
+  0x1401dc3e0: mov      qword ptr [rsp + 8], rbx
+  0x1401dc3e5: push     rdi
+  0x1401dc3e6: sub      rsp, 0x30
+  0x1401dc3ea: call     0x14055b2b6
+  0x1401dc3ef: test     rax, rax
+  0x1401dc3f2: je       0x1401dc400
+  0x1401dc3f4: mov      rdx, qword ptr [rax]
+  0x1401dc3f7: mov      rcx, rax
+  0x1401dc3fa: call     qword ptr [rdx + 0xf8]
+  0x1401dc400: lea      rdi, [rax + 0x4610]
+  0x1401dc407: xor      ebx, ebx
+  0x1401dc409: nop      dword ptr [rax]
+  0x1401dc410: movsxd   rax, ebx
+  0x1401dc413: lea      rdx, [rip + 0x3f66de]
+  0x1401dc41a: lea      rcx, [rdi + rax*8]

@@ -1,0 +1,66 @@
+{
+    "axis_x": {
+        "um_per_pix": 1000000000,
+        "max_speed": 2000000,
+        "stop_speed": 20000,
+        "max_acc": 12000000,
+        "max_acc_acc": 480000000,
+        "max_coor": 100000000
+    },
+    "axis_y": {
+        "um_per_pix": 1100000000,
+        "max_speed": 2000000,
+        "stop_speed": 10000,
+        "max_acc": 1200000,
+        "max_acc_acc": 40000000,
+        "max_coor": 100000000
+    },
+    "axis_z": {
+        "um_per_pix": 1200000000,
+        "max_speed": 2000000,
+        "stop_speed": 20000,
+        "max_acc": 12000000,
+        "max_acc_acc": 480000000,
+        "max_coor": 100000000
+    },
+    "axis_u": {
+        "um_per_pix": 1300000000,
+        "max_speed": 2000000,
+        "stop_speed": 20000,
+        "max_acc": 12000000,
+        "max_acc_acc": 480000000,
+        "max_coor": 100000000
+    },
+    "axis_x2": {
+        "um_per_pix": 1400000000,
+        "max_speed": 2000000,
+        "stop_speed": 20000,
+        "max_acc": 12000000,
+        "max_acc_acc": 480000000,
+        "max_coor": 100000000
+    },
+    "axis_y2": {
+        "um_per_pix": 1500000000,
+        "max_speed": 2000000,
+        "stop_speed": 20000,
+        "max_acc": 12000000,
+        "max_acc_acc": 480000000,
+        "max_coor": 100000000
+    },
+    "axis_z2": {
+        "um_per_pix": 1600000000,
+        "max_speed": 2000000,
+        "stop_speed": 20000,
+        "max_acc": 12000000,
+        "max_acc_acc": 480000000,
+        "max_coor": 100000000
+    },
+    "work_param": {
+        "idle_speed": 400000,
+        "idle_acc": 1200000,
+        "idle_acc_acc": 60000000,
+        "min_acc": 220000,
+        "speed_mode": 1,
+        "speed_factor": 200
+    }
+}

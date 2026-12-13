@@ -1,0 +1,84 @@
+# TopWisdom / TL-410 protocol notes
+
+Open protocol notes and driver map for **TopWisdom / TZ** laser controllers used with KizamuBeam.
+
+Firmware id in the app: **`topwisdom`**. Each MCU model gets its own profile under [`models/`](models/) so boards can be added and smoke-tested without treating TL-410C defaults as universal.
+
+| | |
+|---|---|
+| **Reference model** | [TL-410C](models/tl-410c.md) — serial **19200 8N1**, XOR TX **`0x63`**, bed **700×500**, origin **top-right** |
+| **Add a model** | [`docs/ADDING-A-MODEL.md`](docs/ADDING-A-MODEL.md) · template [`models/_template.md`](models/_template.md) |
+| **Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — UI → machine → session → wire |
+| **Panel (shop TL-410C)** | [`PANEL-GUIDE.md`](PANEL-GUIDE.md) · [`PANEL-MENU.md`](PANEL-MENU.md) |
+| **Live status** | [`STATUS.md`](STATUS.md) |
+| **Safety** | Shop TL-410C has **no chiller** → no powered Start/cut in reference tests |
+
+---
+
+## Start here
+
+| If you want to… | Open |
+|---|---|
+| **Add / test another MCU** | [`docs/ADDING-A-MODEL.md`](docs/ADDING-A-MODEL.md) → fill `models/<slug>.md` |
+| **See how the driver is layered** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (expandable call chains) |
+| **Operate the TL-410C panel** | [`PANEL-GUIDE.md`](PANEL-GUIDE.md) · [`PANEL-MENU.md`](PANEL-MENU.md) |
+| **Read opcodes / `.out` format** | [`WIRE-online.md`](WIRE-online.md) · [`FORMAT-out.md`](FORMAT-out.md) |
+| **Build / COM host split** | [`BUILD-HOST.md`](BUILD-HOST.md) |
+
+---
+
+## Model registry (short)
+
+Full table: [`models/README.md`](models/README.md).
+
+| Slug | Model | Status |
+|---|---|---|
+| `tl-410c` | TL-410C USB serial | Reference — live-proven laser-off |
+
+```mermaid
+flowchart LR
+  subgraph shared["Shared — fw topwisdom"]
+    UI[KB Devices / Move / Laser]
+    M[topwisdom_machine]
+    S[topwisdom_session]
+    W[topwisdom_wire]
+    O[.out body]
+  end
+  subgraph profiles["Per model"]
+    R[models/slug.md]
+    P[preset JSON]
+  end
+  UI --> M --> S --> W
+  M --> O
+  R -.->|bed · origin · baud · axis| P
+  P -.-> UI
+```
+
+---
+
+## Code map (KizamuBeam)
+
+Driver sources live in the KizamuBeam tree (separate ownership from these protocol docs).
+
+| Layer | Path |
+|---|---|
+| Presets | `kizamubeam-src/presets/devices/generic/topwisdom-*.json` |
+| UX / G-code bridge | `src/laser.ts`, `machine.ts`, `gcode.ts`, `macros.ts` |
+| Connect + baud force | `src-tauri/src/machine.rs` |
+| Machine backend | `src-tauri/src/topwisdom_machine.rs` |
+| Session + wire + `.out` | `src-tauri/core/src/topwisdom_{session,wire,body,}.rs` |
+| Probes | `tl410-protocol/tw-probe/` |
+
+Layer diagrams and per-action function chains: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+---
+
+## Contributing
+
+1. Copy [`models/_template.md`](models/_template.md) → `models/<slug>.md`.
+2. Laser-off smokes only until tube policy is clear.
+3. Record **CONFIRMED** vs guess; attach captures.
+4. Add registry row + preset JSON; call out baud/axis/XOR diffs (may need a small Rust patch in the driver tree).
+5. Do **not** invent hardware opcodes.
+
+Protocol docs are shop RE for the open driver. Prefer evidence-backed, small PRs.
