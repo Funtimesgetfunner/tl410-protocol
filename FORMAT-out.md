@@ -265,9 +265,9 @@ square→100 mm reskin; `generated_100mm.out` is **incomplete** (still contains
 
 KizamuBeam therefore **clones a real AutoLaser body** (`reskin_rect_scaffold` +
 optional zeroed `c0`/`c5`) instead of emitting a minimal hand-built stream.
-Optional experimental path helpers (`PathOp` / `encode_rel_polyline`) exist but
-are **not** on the default job path. **Start remains disabled** until a full
-job file (not only a path slice) is emitted from art.
+`PathOp` / `encode_rel_polyline` plus [`build_two_layer_job_out`] reconstruct
+the circle+triangle vendor **body** (headers + fill + paths). Default Start
+still uses extents-only [`build_centred_job_out`]. **Start remains disabled.**
 
 ### F. Non-rect sample — circle + triangle (2026-12-13)
 
@@ -302,13 +302,23 @@ Circle geometry: start `(72.612, 36.306)` mm, centroid `(36.306, 36.306)`, r≈3
 (= SVG radius). `encode_rel_polyline` **byte-matches** body `0x14B..0x519`.
 Layer B path `0x569..0x5498` round-trips `encode(decode(slice))`.
 
+**Two-layer file emit (2026-12-13):** `build_two_layer_job_out` reskins the
+rect scaffold to 72.612×128.791 mm, writes layer-A `c5`/`c0`/`e0 11`, splices
+the circle path, then layer-B header (`e2 02 cd 01 02 e0 11 …` 80 B) + triangle
+outline + 870×`80`/`a0` fill + trailer `e2 02 e0 00 d0`. Body is
+**byte-identical** to `Tzoutput.out`. One mid-body `+Y` copy before `e0 16` is
+**128763** µm (not the leading 128791). AutoLaser filename padding may keep
+`c5 00 00` at header `0x1d`; our `OutFile::new` NULs that slot (checksum
+follows). Stamp vendor header bytes to match the **whole XOR file**.
+
 `0x20` flag (cut vs traverse) is still **INFERENCE**. Default job path is still
-extents-only — **do not re-enable Start**.
+extents-only — **do not re-enable Start**. Hatch fill is replayed as `PathOp`
+geometry from the vendor slice (not re-rasterized from the SVG).
 
-### Blocked — full job writer
+### Full two-layer writer
 
-Path **slices** encode. A whole `.out` (two layer headers + fill from SVG) is
-not on `build_centred_job_out`. See STATUS.
+On `build_two_layer_job_out` (tests vs `Tzoutput.out`). Not wired to
+`build_centred_job_out` / Start. See STATUS.
 
 **Power / laser-on:** non-zero `c0` power slots and Start with S>0 are encoded to
 match AutoLaser exports and are **assumed correct but untested live** — shop

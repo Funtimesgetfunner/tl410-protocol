@@ -266,7 +266,8 @@ flowchart TB
 | TS | `buildJob` → `machine.runJob` | optional `;KB_TW_UPLOAD=1`, `;KB_OUT=` |
 | TS | `uploadTopWisdomToController` / Save | upload-only or file download |
 | Streamer | `run_job` → body builder | |
-| Body | `build_out_from_gcode_lines` → `build_centred_job_out*` / `reskin_rect_scaffold` | extents + power overlay |
+| Body | `build_out_from_gcode_lines` → `build_centred_job_out*` / `reskin_rect_scaffold` | extents + power overlay (Start path) |
+| Body (RE) | `build_two_layer_job_out` | two-layer Tzoutput-class emit; not Start |
 | Container | `topwisdom::` encode | XOR file |
 | Session | `send_out_file_ex` / `append_start_tail` | raw serial; Start-tail unless upload-only |
 

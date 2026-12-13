@@ -4,7 +4,7 @@ Target: an open-source TopWisdom TL-410C driver integrated into KizamuBeam.
 Laser host: `192.168.0.127` (user `Funtimesgetfunner`), AutoLaser V3.5.4 at `C:\AutoLaser`.
 Workspace: `E:\autolaser\rea-work`.
 
-**Test suite: 74 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 64 lib + 10 `topwisdom_out` container).
+**Test suite: 89 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 71 lib + 7 parity + 1 filename + 10 `topwisdom_out` container).
 
 ---
 
@@ -233,8 +233,9 @@ exports are extents-only**. `reskin_rect_scaffold(rectangle.out → 69×69)` is
 So for axis-aligned rectangles, “path encoding” **is** the ±`e3 01` extents +
 opaque scaffold — our builder already matches vendor files for that class.
 
-**Why Start stays off:** KizamuBeam still **writes** bbox-reskin only. A
-circle/triangle job would still cut the box at max layer power, not the art.
+**Why Start stays off:** default Start still **writes** bbox-reskin
+(`build_centred_job_out`). A live job from the panel would still cut the box,
+not the art. Two-layer emit is a separate builder, not the Start path.
 
 **Sample in (2026-12-13 10:42 America/Tijuana):** AutoLaser **circle+triangle**
 `.out` (21697 B) + SVG in `ground-truth/circle-triangle/`. Path opcodes are
@@ -242,9 +243,10 @@ real (`0xa1` relative circle ≈192 pts; layer B `0x81`/`0xa2` + `0x80`/`0xa0`).
 Per-layer `c5`/`c0` differ from rect (100000 @ 20/30 % vs 300000 @ 0/20 %).
 See `FORMAT-out.md` §4F.
 
-**Writer sketch:** `PathOp` / `encode_rel_polyline` — **dry circle slice
-byte-identical** to vendor `0x14B..0x519`; layer B slice round-trips. **Not**
-wired into `build_centred_job_out`. **Start still off.**
+**Two-layer writer:** `build_two_layer_job_out` — vendor **body byte-identical**
+(headers + circle path + layer-B table + triangle/fill). XOR file matches after
+stamping AutoLaser filename padding `c5 00 00`. **Not** wired into
+`build_centred_job_out`. **Start still off.**
 
 Optional extra file-only AutoLaser saves (no Start/cut):
 
