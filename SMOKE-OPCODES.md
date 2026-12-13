@@ -4,11 +4,11 @@
 
 **Never smoked here:** `机器原点` (`0x2B` / D2 channel `0x03`). **`E1 01` banned** after a live COM3 wedge (2026-12-13). After that stall the panel LCD showed **`Laser 1 err`** (~11:18 America/Tijuana). Note only — do **not** send extra opcodes to clear it. Recovery unknown (Cooling Check / WP / power cycle).
 
-**Live run 2026-12-13 ~10:07 America/Tijuana:** msi `192.168.0.127` ping/SSH timeout (host off). Suite compiled; no COM3 on the build box. Re-run on msi when awake.
+**Host (2026-12-13 ~11:19 America/Tijuana):** live COM3 is **DESKTOP-9NLC4RM**, not msi. AutoLaser: `E:\autolaser\rea-work\Autolaser\`. Do not launch AutoLaser or a second probe on COM3 while this suite (or the smoke worker) holds the port.
 
-## Run (msi COM3)
+## Run (DESKTOP-9NLC4RM COM3)
 
-On the hardware host (or SSH `msilaser` if the FTDI is there):
+On this PC (`E:\autolaser\rea-work`):
 
 ```powershell
 cd E:\autolaser\rea-work\tl410-protocol\tw-probe

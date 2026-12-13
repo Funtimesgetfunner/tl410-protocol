@@ -1,11 +1,13 @@
 # KizamuBeam build host
 
-**America/Tijuana note:** roles set 2026-12-12.
+**America/Tijuana:** roles updated 2026-12-13 ~11:19 — laser/COM is **local**, not msi.
 
 | Machine | Role |
 |---|---|
-| **DESKTOP-9NLC4RM** (`E:\autolaser\rea-work`) | **Builds** — better hardware. Develop / `npm run build` / `cargo` / `npm run tauri build` here. |
-| **msi** | **Hardware only** — COM3 FTDI @ 19200 for TopWisdom live tests. Do not treat as primary build box. |
+| **DESKTOP-9NLC4RM** (`E:\autolaser\rea-work`) | **Build + live COM3.** Develop / `npm run build` / `cargo` / `npm run tauri build` here. FTDI COM3 @ 19200 is on this PC. |
+| **msi** | **Not** the current laser host. Older captures used msi COM3; do not SSH there for new smoke. |
+
+**AutoLaser (local):** `E:\autolaser\rea-work\Autolaser\AutoLaser\AutoLaser.exe` (also `Autolaser\AutoLaser V3.5.4\`). **Do not launch AutoLaser against COM3 while `smoke_opcodes` / the smoke worker holds the port.** One owner at a time.
 
 ## Toolchain on DESKTOP-9NLC4RM (verified)
 
@@ -32,4 +34,4 @@ cargo build -p kizamubeam     # debug Rust binary
 npm run tauri -- build        # Windows NSIS installer
 ```
 
-TopWisdom is **built into** the app (`FIRMWARES` + Rust); packs cannot add the driver. Rebuild on this host after TW changes; copy the installer to msi only when doing COM3 smoke.
+TopWisdom is **built into** the app (`FIRMWARES` + Rust); packs cannot add the driver. Rebuild on this host after TW changes; live COM3 smoke is also this host — **do not steal COM3** from an in-progress smoke worker.
