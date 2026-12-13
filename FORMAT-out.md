@@ -331,7 +331,9 @@ Engrave `c5` sets **both** slots to speed µm/s (unlike Cut’s fixed sub4=10000
 **Map (CONFIRMED):** Cut `c5` sub2 = cut speed **µm/s** (= mm/s × 1000); sub4 stays
 **100000** on every Cut file in this sweep. `c0` id1 = Work-tab **min** %, id2 =
 **max** % on 14-bit scale (`per_mille_to_14bit`). Ids 0x15/0x17 copy id1; 0x16/0x18
-copy id2. KB Save: `cut_params_from_layer_smin_smax` + `;KB_TW_LAYER=… sMin= sMax=`.
+copy id2. KB Save Cut: `cut_params_from_layer_smin_smax` + `;KB_TW_LAYER=… sMin= sMax=`.
+KB Save Engrave/hatch: `engrave_params_from_layer_smin_smax` (dual `c5`) + `cd 02` +
+vendor hatch packing; 100×50@0.05 mm path ops byte-match this Engrave file.
 
 **AABB rect path (CONFIRMED on all five):** `0x80` Abs(0,0) + pad `0x82 00 00`
 then four `0xa0` absolute corners `(0,50k)→(100k,50k)→(100k,0)→(0,0)` — **no**
