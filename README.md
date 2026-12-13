@@ -1,6 +1,6 @@
 > [!CAUTION]
 > **THIS WAS MADE WITH GROK** I AM NOT RESPONSIBLE FOR ANY DAMAGES OR FIRES
->![Whiplash](https://raw.githubusercontent.com/Funtimesgetfunner/tl410-protocol/main/media/whiplash.gif)
+>![Whiplash](media/whiplash.gif)
 >
 > I was unable to test fire the tube on my KH7050 laser cutter as I do not have a chiller yet lol
 
