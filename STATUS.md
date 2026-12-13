@@ -4,7 +4,7 @@ Target: an open-source TopWisdom TL-410C driver integrated into KizamuBeam.
 Laser host: `192.168.0.127` (user `Funtimesgetfunner`), AutoLaser V3.5.4 at `C:\AutoLaser`.
 Workspace: `E:\autolaser\rea-work`.
 
-**Test suite: 98 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 80 lib + 7 parity + 1 filename + 10 `topwisdom_out` container).
+**Test suite: 100 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 82 lib + 7 parity + 1 filename + 10 `topwisdom_out` container).
 
 ---
 
@@ -252,15 +252,15 @@ stamping AutoLaser filename padding `c5 00 00`.
 **N KizamuBeam layers** 1:1 (`;KB_TW_LAYER=`, per-layer S/F). Start **gated**;
 `build_centred_job_out` is not on the Start path.
 
-**`cd` / `e0 11`:** layers 0–1 match Tzoutput; index ≥ 2 is inferred (`2*i` /
-`2*i+1`). No vendor 3-layer file. Isolated horizontal G1 scan fill → `80`/`a0`
-hatch; SVG closed-path raster still a gap. See FORMAT-out §4F.
+**`cd` / `e0 11`:** Tzoutput-v2 (3 layers) **refutes** emit-index `2*i`. Byte 1 is
+AutoLaser 0-based id (UI 2/4/9 → 1/3/8); `cd` is Cut=`00` / En=`02`; `7f` rank
+in sorted ids. Isolated horizontal G1 scan fill → `80`/`a0` hatch; SVG closed-path
+raster still a gap. See FORMAT-out §4F.
 
 Optional extra file-only AutoLaser saves (no Start/cut):
 
 | Ask | Why |
 |---|---|
-| **Three AutoLaser layers** in one `.out` | Confirm or refute `cd`/`e0 11` inference for index ≥ 2 |
 | Rectangle **100×50 mm** | Distinct-axis parity vs 425.578×240.622 / 69×69 |
 | Same shape @ **two speeds** | Isolate feed (`c5`) vs geometry (we now have two speeds **across layers**) |
 | Same shape @ **two powers** | Confirm `c0` (we now have 0 / 20 / 30 % across slots) |

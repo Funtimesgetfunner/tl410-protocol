@@ -24,8 +24,21 @@ Extents (±`e3 01`): **72.612 × 128.791 mm** = SVG circle diameter + stacked tr
 
 Path packing (CONFIRMED vs this file): `0xa1` = 5-byte 14-bit XY (`0x81 | 0x20`). Circle ≈ 192 `0xa1` after one absolute `0x80`. Triangle layer uses `0x81`/`0xa2` then a long `0x80`/`0xa0` run (likely fill). Flag `0x20` meaning still INFERENCE.
 
-KizamuBeam `build_two_layer_job_out` **byte-matches this file’s body**
+## Tzoutput-v2 (third orange layer)
+
+**America/Tijuana 2026-12-13 ~11:10.** File-save only. Source `E:\autolaser\rea-work\Tzoutput-v2.out`.
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `Tzoutput-v2.out` | 21835 | `b99a59155d6cf9cd0e9b38874d60015e161a0d197edc98a0038968d8bb1c60c4` |
+
+Work tab: Layer 2 blue Cut 30/100; Layer 4 green En 20/300; Layer 9 orange Cut 69/50.
+Body 21799 B = two-layer Tzoutput + **138 B** orange follow-on (`80` B header + `58` B rect) inserted at the first `e2 02`. Suffix after orange matches Tzoutput from that point. +X 141.277 mm.
+
+`cd`/`e0 11` use AutoLaser 0-based ids `1`/`8`/`3`, not emit index. See FORMAT-out §4F. Start stays gated.
+
+KizamuBeam `build_two_layer_job_out` **byte-matches the two-layer Tzoutput body**
 (replayed path/fill `PathOp`s + reskinned headers). Canvas polyline/circle/hatch
-emit is `build_job_out_from_canvas` (does **not** clone this file). Hatch-from-SVG
+emit is `build_job_out_from_canvas` (does **not** clone that file). Hatch-from-SVG
 is still a gap (this SVG is `fill:none`; AutoLaser filled in the layer). Default
 Start is still bbox-reskin — **do not Start**.

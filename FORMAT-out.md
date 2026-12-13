@@ -325,22 +325,36 @@ KizamuBeam UI layers map **1:1** via `;KB_TW_LAYER=` (G-code from TopWisdom
 `gcodeLines`) into N `PathLayer`s — same idea as GRBL/Ruida, as many as the
 document has. Per-layer S/F → that layer’s `c0`/`c5` (not job-max bbox power).
 
-`cd` / `e0 11` (8 bytes after `e0 11`):
+`cd` / `e0 11` (8 bytes after `e0 11`), **Tzoutput-v2** (3 AutoLaser layers, 2026-12-13 America/Tijuana):
 
-| Layer index | `cd 01` | `e0 11` payload | Status |
-|---|---|---|---|
-| 0 | `00` | `00 01 00 7f 00 00 00 00` | CONFIRMED Tzoutput A |
-| 1 | `02` | `00 03 00 00 00 7f 00 00` | CONFIRMED Tzoutput B |
-| ≥2 | `2*i` | `00 (2i+1) 00 00 00 7f 00 00` | **INFERENCE** — need a 3-layer AutoLaser `.out` |
+Work tab: Layer **2** blue Cut 30 % / 100; Layer **4** green En 20 % / 300; Layer **9** orange Cut 69 % / 50.
 
-Save / upload use this path. **Start stays gated**; `build_centred_job_out` is not on Start.
+File order is **2, then 9, then 4** (both Cuts before Engrave). Orange 138 B inserted at the first `e2 02`; suffix after that is byte-identical to two-layer Tzoutput from its first follow-on. +X extent 72.612 → **141.277** mm; +Y still 128.791 mm.
+
+| Work tab | 0-based id | `cd 01` | `e0 11` payload | Mode | `c5` 02/04 | `c0` 01/02 (unsigned 14-bit) |
+|---|---|---|---|---|---|---|
+| Layer 2 blue | `1` | `00` | `00 01 00 7f 00 00 00 00` | Cut | 100000 / 100000 | 3276 / 4915 (20 % / **30 %**) |
+| Layer 9 orange | `8` | `00` | `00 08 00 00 00 66 00 7f` | Cut | **50000** / 100000 | 6881 / **11304** (42 % / **69 %**) |
+| Layer 4 green | `3` | `02` | `00 03 00 00 00 7f 00 00` | En | 300000 / 300000 | 0 / 3276 (0 % / **20 %**) |
+
+Rules **CONFIRMED** on this file (the old `2*i` / `2*i+1` emit-index guess is **wrong**):
+
+- `e0 11` byte 1 = AutoLaser **0-based layer id** (UI Layer N → N−1).
+- `7f` sits at bytes 3, 5, or 7 = rank of that id among **sorted unique** ids `{1,3,8}`.
+- `cd 01` = `00` Cut / `02` Engrave (not the layer number). First-layer `cd` in the prefix stays `00` on these two files.
+- Displayed Power is **`c0` id 02** as unsigned 14-bit (`69 %` = 11304 = `58 28`; bit 13 set — do not sign-extend).
+- Layer 9 `e0 11` byte 5 `0x66` is **unexplained** (generic KB emit writes `00` there).
+- Orange rectangle path is `80` + dummy `82` + four `a0` corner pairs (58 B), not a G1 polyline.
+
+Save / upload use id + rank + Cut/En. **Start stays gated**; `build_centred_job_out` is not on Start.
 
 **Gaps (do not pretend these are done):**
 
 | Gap | Why |
 |---|---|
 | Hatch-from-SVG / closed fill | Inkscape SVG was `fill:none`; AutoLaser fill is a 50 µm scan + `80`/`a0`. **KB scan fill** (isolated horizontal G1) now emits that form. Arbitrary SVG closed-path raster still not AutoLaser-identical. |
-| `cd` / `e0 11` for N>2 | Only two layers CONFIRMED on disk. Extra layers are a linear guess from A/B. |
+| Axis-aligned rectangle as `80`/`a0` corners | Tzoutput-v2 orange uses that packing; KB still emits a polyline. |
+| `e0 11` byte `0x66` on layer 9 | Present in vendor file; meaning unknown. |
 | `0x20` flag | Cut vs traverse still INFERENCE. Canvas cut geom uses `flag20=true`. |
 | Start | **Gated.** Do not fire. |
 
