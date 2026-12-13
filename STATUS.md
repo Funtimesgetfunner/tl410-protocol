@@ -165,6 +165,8 @@ Preference: drive next safe step; ask only for gantry motion, risky/destructive 
 
 **`E1 01` banned (live, 2026-12-13 ~11:16 America/Tijuana):** COM3 `smoke_opcodes` after OnlineOperate `E1 01` → `D1 12` **0-byte**; `D1 03` resume **writes failed**; probe hung (killed). **Do not send `E1 01` from KizamuBeam** (codec exists for RE tests only). Recover: close COM, reopen, Connect (`D1 09`). Resume/`$X` did not unwedge a failed-write port. See `WIRE-online.md`.
 
+**Panel after that smoke (IRL, ~11:18 America/Tijuana):** LCD **`Laser 1 err`**. Treat as Laser 1 protection/alarm left by the stall. **Do not try extra opcodes to clear it.** Recovery unknown — possible panel Cooling Check / WP / power cycle only (Cyrus). Start **gated**.
+
 ### Safety constraint (Funtimesgetfunner, 2026-12-12 America/Tijuana)
 
 **Machine has no chiller. Do not pursue live Start/cut or tube-on fire.**
