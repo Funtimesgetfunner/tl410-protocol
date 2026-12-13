@@ -368,7 +368,7 @@ Stock menu levels: [`PANEL-MENU.md`](../PANEL-MENU.md). Operator shortcuts: [`PA
 |---|---|
 | Standby jog / Axis | Rel D2 jog |
 | Origin (定位) | Sets panel work origin — KB Home seeks that wire (0,0) |
-| Range | Validates `.out` extents (laser-off) |
+| Range | Always ±`e3` extents frame (laser-off); not path outline (Tzoutput IRL 2026-12-13) |
 | Start | DSP cut — deferred without chiller |
 | File / Memory | Sees uploaded `.out` name |
 | Sys Info | Version strings → model profile |

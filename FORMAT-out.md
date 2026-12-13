@@ -235,12 +235,14 @@ unnamed (no speed/power sweep files).
 
 ### Job generation (KizamuBeam / live 2026-12-12 America/Tijuana)
 
-**Panel Range (走边框) is live-validated** on an extents-only scaffold `.out`
-(OG SMOKE: reskin of AutoLaser `rectangle.out` / square69-class body). The
-controller walks the outline from the four ±`e3 01` records plus the opaque
-`e3`/`e0`/`c5`/`c0`/`a0` config scaffold — **not** from `0x80`–`0x83` path
-moves. Tail `0x80`/`0x82` in the vendor scaffold are **all-zero** records, not
-a design polyline.
+**Panel Range (走边框) always walks the ±`e3 01` job extents frame** — live-
+validated on extents-only SMOKE (2026-12-12) **and** on AutoLaser path-bearing
+`Tzoutput.OUT` (2026-12-13 America/Tijuana: LCD showed circle+triangle; Range
+still only a work-area rectangle). Same for KB Saves that already contain
+`0xa1` paths. Range is **not** a path-outline check and **not** evidence that
+Save dropped paths. Path proof = panel LCD preview / KB **Kontur** (Start still
+gated). Tail `0x80`/`0x82` in the rect/square scaffold are **all-zero** records,
+not a design polyline.
 
 **Fixture parity (2026-12-13):** reskin of AutoLaser `rectangle.out` to 69×69 mm
 is **byte-identical** to AutoLaser `square69.out` body. Axis-aligned rectangles
@@ -277,9 +279,10 @@ Files: [`ground-truth/circle-triangle/`](ground-truth/circle-triangle/)
 (`Tzoutput.out` 21697 B, SHA-256 `45CCA399…`). Inkscape SVG alongside (red
 circle + green triangle; AutoLaser layer colour may be blue).
 
-This **breaks** the extents-only rule. Two layer sections (`e2 02` at body
+This file **adds real path moves** (cut/preview content) on top of the same
+±`e3 01` extent frame Range always uses. Two layer sections (`e2 02` at body
 `0x0519` and `0x5498`). Combined ±`e3 01` = **72.612 × 128.791 mm** (SVG circle
-⌀72.612 mm + triangle below).
+⌀72.612 mm + triangle below) — that rectangle is what panel **Range** walks.
 
 **Layer cut params vs rect/square** (rect had one table, `c5` 7000/100000, all
 power `c0` 3276 ≈ 20 %):

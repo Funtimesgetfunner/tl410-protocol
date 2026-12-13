@@ -101,3 +101,7 @@ path = "src/bin/probe_soft_reset.rs"
 name = "smoke_opcodes"
 path = "src/bin/smoke_opcodes.rs"
 
+[[bin]]
+name = "upload_out"
+path = "src/bin/upload_out.rs"
+

@@ -178,6 +178,13 @@ KB Start with S=0 proves transfer + Range geometry only — not a cut.
 
 **Live (America/Tijuana):** first minimal SMOKE blank; scaffold 10 mm SMOKE (430 B) → **panel preview square OK**; Funtimesgetfunner: **panel Range walks the OG scaffold outline** — extents-only geometry **live-validated** (laser off). Y+1 mm OK later. Driver: `build_centred_job_out` in `run_job` (**no** `0x80`–`0x83` polyline injection).
 
+**Panel Range = extents always (2026-12-13 America/Tijuana):** Cyrus Ranged vendor
+**`Tzoutput.OUT`** (preview: circle + square + red triangle). Head drew only the
+**work-area rectangle** — same as KB circle/triangle Saves that already had
+`0xa1` paths. Conclusion: TL-410 **Range = ±`e3 01` frame**, not path outline.
+Not a Save-path failure for Range. Path proof = LCD preview / KB **Kontur**
+(Start still gated). Keep Rel14 polyline subdivision for triangle Abs encoding.
+
 **Done recently:** Devices/Move/Wizard TW UX; extents S>0; Save/Import `.out`; upload-only; **abs Move/Frame via `0x2C`/`0x85`** (AutoLaser Axis; rel pad still D2); build host DESKTOP-9NLC4RM; fire/laser-on **assumed OK, untested**.
 
 ### KizamuBeam TopWisdom workflow checklist (software / laser-off)
