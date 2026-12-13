@@ -1,7 +1,7 @@
 # TL-410C driver — status
 
 Target: an open-source TopWisdom TL-410C driver integrated into KizamuBeam.
-Laser/COM: **DESKTOP-9NLC4RM** COM3 (user `Funtimesgetfunner`) — not msi. AutoLaser V3.5.4 at `E:\autolaser\rea-work\Autolaser\`. Workspace: `E:\autolaser\rea-work`. Do **not** open AutoLaser or a second probe on COM3 while smoke holds the port.
+Laser/COM: **msi** COM3 (user `Funtimesgetfunner`) — msi is connected to the laser. AutoLaser CAD copy: `E:\autolaser\rea-work\Autolaser\` on DESKTOP-9NLC4RM. Workspace: `E:\autolaser\rea-work`. Do **not** steal msi COM3 from the smoke worker.
 
 **Test suite: 101 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 83 lib + 7 parity + 1 filename + 10 `topwisdom_out` container).
 
@@ -160,7 +160,7 @@ Preference: drive next safe step; ask only for gantry motion, risky/destructive 
 
 ### Still open on wire
 
-**Usable driver (laser-off):** firmware `topwisdom` — serial @ 19200 on **DESKTOP-9NLC4RM** COM3 (FTDI; was msi). MPos poll; Move relative `$J` = D2 (X/`0x02`, Y/`0x01`+`param0=1`). **Absolute Move / Frame** = OnlineOperate **`0x2C`/`0x85`** work µm — `(0,0)` and **non-zero XY live-proven** (`probe_abs_2c` +2/+2 mm HIT). **Start/Job** stays **gated** (no live fire). **Stop/Pause/Resume** = `D1 01`/`02`/`03`. **Home `$H`** = same `0x2C`/`0x85`+(0,0). Host e-stop = Stop/`D1 01`. **Panel LCD:** host OnlineOperate moves update wire/`D1 12` (KB MPos) but the physical LCD paints only on panel key UI — no RE refresh opcode; post-move host re-poll + no-op `0x84` tick do not claim LCD sync.
+**Usable driver (laser-off):** firmware `topwisdom` — serial @ 19200 on **msi** COM3 (FTDI). MPos poll; Move relative `$J` = D2 (X/`0x02`, Y/`0x01`+`param0=1`). **Absolute Move / Frame** = OnlineOperate **`0x2C`/`0x85`** work µm — `(0,0)` and **non-zero XY live-proven** (`probe_abs_2c` +2/+2 mm HIT). **Start/Job** stays **gated** (no live fire). **Stop/Pause/Resume** = `D1 01`/`02`/`03`. **Home `$H`** = same `0x2C`/`0x85`+(0,0). Host e-stop = Stop/`D1 01`. **Panel LCD:** host OnlineOperate moves update wire/`D1 12` (KB MPos) but the physical LCD paints only on panel key UI — no RE refresh opcode; post-move host re-poll + no-op `0x84` tick do not claim LCD sync.
 
 **`E1 01` banned (live, 2026-12-13 ~11:16 America/Tijuana):** COM3 `smoke_opcodes` after OnlineOperate `E1 01` → `D1 12` **0-byte**; `D1 03` resume **writes failed**; probe hung (killed). **Do not send `E1 01` from KizamuBeam** (codec exists for RE tests only). Recover: close COM, reopen, Connect (`D1 09`). Resume/`$X` did not unwedge a failed-write port. See `WIRE-online.md`.
 
@@ -203,7 +203,7 @@ KB Start with S=0 proves transfer + Range geometry only — not a cut.
 
 **Chaining (software):** laser-off GRBL/Ruida parity closed for clear gaps; stand by. No powered Start unless Funtimesgetfunner scopes it.
 
-**Build + COM host:** DESKTOP-9NLC4RM (`E:\autolaser\rea-work`) — see `BUILD-HOST.md`. AutoLaser lives under `Autolaser\`. **Smoke worker owns COM3** while TPR-10 is in progress — do not steal the port.
+**Build host:** DESKTOP-9NLC4RM (`E:\autolaser\rea-work`) — see `BUILD-HOST.md`. **msi = COM3 hardware.** AutoLaser CAD on DESKTOP under `Autolaser\`. **Smoke worker owns msi COM3** while TPR-10 is in progress — do not steal the port.
 
 ### Laser-off opcode smoke (TPR-10)
 
