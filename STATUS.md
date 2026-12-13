@@ -4,7 +4,7 @@ Target: an open-source TopWisdom TL-410C driver integrated into KizamuBeam.
 Laser host: `192.168.0.127` (user `Funtimesgetfunner`), AutoLaser V3.5.4 at `C:\AutoLaser`.
 Workspace: `E:\autolaser\rea-work`.
 
-**Test suite: 72 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 62 lib + 10 `topwisdom_out` container).
+**Test suite: 74 passing** in `kizamubeam-core` (`cargo test -p kizamubeam-core`: 64 lib + 10 `topwisdom_out` container).
 
 ---
 
