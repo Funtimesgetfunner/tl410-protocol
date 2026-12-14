@@ -1,0 +1,102 @@
+# TFL firmware container (`V.L017.110`)
+
+Status: **container and panel strings observed** on vendor image `TZD_L017.TFL` (501506 bytes, SHA-256 `80a59e66fa05660eeed22b036339673aeb4e86f371438c042b68f241d88bfc24`). The image is **not** in this repo. Shop connect capture is the older build `V.L017.104` with the same file name. This pass did not open COM3.
+
+Path / power **bytes** stay in [`FORMAT-out.md`](FORMAT-out.md). Online `0x2C` contour is out of scope here.
+
+## Copyright / what this repo publishes
+
+**Safe here (original analysis):** sync/record layout, XOR `0xAB` + 16-bit swap rule, token-prefix stats, fair-use panel label excerpts for interoperability, SHA-256 of the shop image.
+
+**Do not commit (vendor product):**
+
+| Withhold | Why |
+|---|---|
+| `TZD_L017.TFL` / `.tld` / full ROM dumps | Proprietary firmware binary |
+| `TZD_L017_110.rar` and similar archives | Redistributes the same image |
+| Full decoded UI string table | Verbatim product localization |
+| Decoded record dumps / token streams | Reconstructs substantial program content |
+| Disassembly or Ghidra/IDA project of the image | Same — substantial literal copy |
+
+Keep the image outside git (shop path only). `.gitignore` blocks `*.TFL` / `*.tld`.
+
+## Header
+
+| Offset | Bytes | Reading |
+|---|---|---|
+| `0x00` | `V.L017\0` | family |
+| `0x07` | `0x01` | format byte, unnamed |
+| `0x0B` | `07 A6 CA` | big-endian length `501450` = file size − `0x38` |
+| `0x15` | `L017` | model |
+| `0x19`–`0x37` | `00` | pad |
+
+Bytes at `0x08`, `0x0E`, `0x10`, and `0x14` did not match a sum, XOR, or CRC-32 of the payload.
+
+## Records
+
+Each record starts with sync `42 B2 F0 05 78 ED CE 01 12 3B`, then four bytes `K, K XOR param, K, K XOR tail`. `K` changes per record. `tail` is `0x30` on the first record and `0x33` on the rest. `K` is **not** the payload key.
+
+| # | Offset | Param | Payload | Contents after decode |
+|---|---|---|---|---|
+| 0 | `0x38` | `0x78` | 373384 | token stream |
+| 1 | `0x5B2CE` | `0x00` | 83074 | panel strings |
+| 2 | `0x6F75E` | `0x72` | 12026 | neither strings nor the token prefix |
+| 3 | `0x72666` | `0x07` | 31780 | same token stream |
+| 4 | `0x7A298` | `0x72` | 848 | one token |
+| 5 | `0x7A5F6` | `0x70` | 66 | short |
+| 6, 8 | `0x7A646`, `0x7A692` | `0x7D` | 22 | UTF-16 `V.L017.110` |
+| 7, 9 | `0x7A66A`, `0x7A6B6` | `0x7D` | 26 | UTF-16 `TZD_L017.TFL` |
+| 10 | `0x7A6DE` | `0x43` | 22 | trailer through EOF |
+
+Identity records are a `u16` whose low byte is `0xAE`, then the UTF-16 string. The four prefixes are `30 AE`, `20 AE`, `D0 AE`, `C0 AE` (version, filename, version, filename).
+
+PC tools that name `TZD_L017.TFL` (AutoLaser, TLSim) do not contain this sync. Decode is on the controller.
+
+## Payload decode
+
+For each record payload:
+
+1. XOR every byte with **`0xAB`**.
+2. Swap the two bytes of each 16-bit word.
+
+Checked on the four identity records, then on the whole string record. zlib does not expand records 0–3.
+
+The string record is UTF-16: `\` between phrases, `|` between languages. `#` is an LCD line break inside a phrase. Languages read cleanly: simplified Chinese, English, traditional Chinese, Italian, Spanish, Portuguese, Vietnamese.
+
+## Program records are not the `.out` opcode table
+
+After the same decode, records 0 and 3 are a 16-bit token stream, not a Cortex-M image (no vector table, no compiler `push {…,lr}`). A Thumb hit on the **still-encoded** file does not survive this decode.
+
+Observed token shape:
+
+- Prefix halfword `0x761F` (on disk `DD B4`): 18798 + 2054 + 1 = 20853, the entire raw `0xB4DD` population.
+- Next halfword is usually `0x03xx` (109 distinct values in record 0; top is `0x0315`).
+- Gap to the next prefix is most often 6, 8, 10, or 12 bytes.
+
+Searching that stream for `.out` opcode-then-length pairs (`0x80`+11, `0x81`+5, `0x82`+3, `0xA1`+5, `0xC0`+4, `0xC5`+7, `0xE2`+2) finds only scattered hits. Longest packed run is **1**. The most common decoded bytes are `0x76`, `0x03`, `0x00`, `0x1F` — the token itself. CPU of the stream is unknown, so Start / path dispatch was **not** lifted to instructions.
+
+## File Work names (strings only)
+
+These are panel labels in this image. They do **not** assign new `.out` opcodes. Cut speed, power, and path packing remain the `c5` / `c0` / `cd` / `0x80`–`0xa2` map in [`FORMAT-out.md`](FORMAT-out.md).
+
+| Chinese | English | Notes |
+|---|---|---|
+| 文件工作模式 | File Work Mode | job run, not keypad jog |
+| 运行 | Run | panel verb for a job |
+| 运行中... | Working... | already on the status line in [`PANEL-GUIDE.md`](PANEL-GUIDE.md) |
+| 存储并执行 | Save and Execute | already documented; keep **No** so download does not auto-run |
+| 工作起始位置: | Work Start Pos: | name only; which `.out` field is open |
+| 是否发光 | If laser on | name only |
+| 开光延时 / 关光延时 | Open Delay / Close Delay | also grouped as Laser on/off delay; `.out` id open |
+| 光强1: / 光强2: | Power1: / Power2: | status labels |
+| 最大/最小光强 | Power Max/Min | matches the `c0` min/max percent map; bytes not re-derived here |
+| 打孔光强(%) | Drill Power(%) | name only |
+| 加工速度 | Work Speed | cut speed (`c5` sub2 on Cut files) |
+| 空程速度 / 空程加速度 / 加加速度 | Idle Speed / Idle Acc / Jerk | rapid between cuts; continuous profile, not per-chord `0x2C` |
+| 速度模式 | Speed Mode | next entries are 普通/Normal and 快速/Fast |
+| 按键点动距离 | Key Move Dist. | one keypad step |
+| 按键连续模式 | Key Move Continue | keypad hold-to-run, not host streaming |
+| 边框速度 | Run Speed | border / Range, already in the panel guide |
+| 不支持雕刻工作! | Do not support scan in this mode! | raster can be refused |
+
+Host **Start** stays gated. This image does not show a separate start opcode, and it does not show whether File Work feeds the same interpolator as a streamed path or only the saved `.out` body.
