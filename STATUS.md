@@ -137,6 +137,8 @@ Live probe: `tl410-protocol/tools/probe_live.py` — **ran successfully on COM3*
 - `D1 12` → **210.437 / 187.969 mm**
 - Axis `0x221`/`0x231` match that X/Y → **A=X, B=Y confirmed**
 
+**TFL analysis (docs only):** [`FIRMWARE-tfl.md`](FIRMWARE-tfl.md) — `V.L017.110` container / XOR `0xAB` notes. **No** `.TFL` binary, full string table, or decoded dumps in git (copyright).
+
 KizamuBeam session API:
 
 - core: `topwisdom_wire.rs` + `topwisdom_session.rs` (scripted unit tests)

@@ -4,6 +4,22 @@ Status: **container and panel strings observed** on vendor image `TZD_L017.TFL` 
 
 Path / power **bytes** stay in [`FORMAT-out.md`](FORMAT-out.md). Online `0x2C` contour is out of scope here.
 
+## Copyright / what this repo publishes
+
+**Safe here (original analysis):** sync/record layout, XOR `0xAB` + 16-bit swap rule, token-prefix stats, fair-use panel label excerpts for interoperability, SHA-256 of the shop image.
+
+**Do not commit (vendor product):**
+
+| Withhold | Why |
+|---|---|
+| `TZD_L017.TFL` / `.tld` / full ROM dumps | Proprietary firmware binary |
+| `TZD_L017_110.rar` and similar archives | Redistributes the same image |
+| Full decoded UI string table | Verbatim product localization |
+| Decoded record dumps / token streams | Reconstructs substantial program content |
+| Disassembly or Ghidra/IDA project of the image | Same — substantial literal copy |
+
+Keep the image outside git (shop path only). `.gitignore` blocks `*.TFL` / `*.tld`.
+
 ## Header
 
 | Offset | Bytes | Reading |

@@ -21,4 +21,9 @@ Thumbs.db
 # Vendor RE artifacts — not published
 decompiled-ntfs/
 proxy/
+*.TFL
+*.tld
+*.TLD
+TZD_L017*/
+**/TZD_*.rar
 
