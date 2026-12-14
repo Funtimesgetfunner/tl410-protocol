@@ -169,7 +169,7 @@ Preference: drive next safe step; ask only for gantry motion, risky/destructive 
 - Second smoke (no `E1 01`): **`E1 00`** also → `D1 12` **0-byte**; **later Connects FAIL**.
 **Do not send `E1 00`/`E1 01` from KizamuBeam** (codec/tests only). **Do not send recovery opcodes.** See `WIRE-online.md`.
 
-**Panel after that smoke (IRL, ~11:18 America/Tijuana):** LCD **`Laser 1 err`**. Treat as Laser 1 protection/alarm left by the stall. **Do not try extra opcodes to clear it.** Recovery unknown — possible panel Cooling Check / WP / power cycle only (Cyrus). Start **gated**.
+**Panel after that smoke (IRL, ~11:18 America/Tijuana):** LCD **`Laser 1 err`**. Treat as Laser 1 protection/alarm left by the stall. **Do not try extra opcodes to clear it.** Recovery unknown — possible panel Cooling Check / WP / power cycle only (Funtimesgetfunner). Start **gated**.
 
 ### Safety constraint (Funtimesgetfunner, 2026-12-12 America/Tijuana)
 
@@ -178,9 +178,9 @@ Non-zero power (`c0` / S→14-bit), panel Pulse, and Start-tail DSP cut behaviou
 **assumed correct from AutoLaser RE and documented as untested**. Softwaresmoke /
 KB Start with S=0 proves transfer + Range geometry only — not a cut.
 
-**Live (America/Tijuana):** first minimal SMOKE blank; scaffold 10 mm SMOKE (430 B) → **panel preview square OK**; Funtimesgetfunner: **panel Range walks the OG scaffold outline** — extents-only geometry **live-validated** (laser off). Y+1 mm OK later. Driver: `build_centred_job_out` in `run_job` (**no** `0x80`–`0x83` polyline injection).
+**Live (America/Tijuana):** first minimal SMOKE blank; scaffold 10 mm SMOKE (430 B) → **panel preview square OK**; Funtimesgetfunner: **panel Range walks the SMOKE square** (on that scaffold the extents box and the outline are the same rectangle) — extents geometry **live-validated** (laser off). The 2016 manual calls Range **run scale**, not the contour. Y+1 mm OK later. Driver: `build_centred_job_out` in `run_job` (**no** `0x80`–`0x83` polyline injection).
 
-**Panel Range = extents always (2026-12-13 America/Tijuana):** Cyrus Ranged vendor
+**Panel Range = extents always (2026-12-13 America/Tijuana):** Funtimesgetfunner Ranged vendor
 **`Tzoutput.OUT`** (preview: circle + square + red triangle). Head drew only the
 **work-area rectangle** — same as KB circle/triangle Saves that already had
 `0xa1` paths. Conclusion: TL-410 **Range = ±`e3 01` frame**, not path outline.

@@ -240,9 +240,14 @@ validated on extents-only SMOKE (2026-12-12) **and** on AutoLaser path-bearing
 `Tzoutput.OUT` (2026-12-13 America/Tijuana: LCD showed circle+triangle; Range
 still only a work-area rectangle). Same for KB Saves that already contain
 `0xa1` paths. Range is **not** a path-outline check and **not** evidence that
-Save dropped paths. Path proof = panel LCD preview / KB **Kontur** (Start still
-gated). Tail `0x80`/`0x82` in the rect/square scaffold are **all-zero** records,
-not a design polyline.
+Save dropped paths. The 2016 TL-410 manual (controller drawing labeled
+**TL-410C**) calls this **run scale** / **cutting the scale** (§5.2.5), with
+If Laser On and **system-default** power — not the drawing. Software **Outline**
+(§4.1.1) is the vector layer **Start** runs. The book’s only **contour**
+(§4.4.4) is CAD scan-fill inside the vector, not a panel key. `tl410-full.txt`
+is the TL-A1 book; its “walk the border” line is the same scale. Path proof =
+panel LCD preview / KB **Kontur** (Start still gated). Tail `0x80`/`0x82` in
+the rect/square scaffold are **all-zero** records, not a design polyline.
 
 **Fixture parity (2026-12-13):** reskin of AutoLaser `rectangle.out` to 69×69 mm
 is **byte-identical** to AutoLaser `square69.out` body. Axis-aligned rectangles
@@ -309,7 +314,7 @@ body; **only** `c5` sub2 and `c0` power ids change. Path + ±`e3 01` identical.
 
 † Filename says `5cutspeed`; bytes are **15 mm/s** (15000 µm/s). Trust bytes.
 
-#### Engrave fill of same 100×50 (secondary; Cyrus settings 2026-12-13)
+#### Engrave fill of same 100×50 (secondary; shop settings 2026-12-13)
 
 `base-rectnagle-engrave.out` (22397 B). Work tab: **Layer 9 Engraving**, speed
 **300 mm/s**, **X unidirectional**, accuracy **0.050 mm**, Laser1 **min 20 % /

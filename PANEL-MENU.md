@@ -1,6 +1,6 @@
 # TL-410 / TL-410C stock panel — menu levels
 
-Easy-read map of the **stock controller UI**. Primary layout from the official TopWisdom **TL-410 User Manual** Main Menu figure (ManualsLib Fig. 5-12). Leaf items filled from that manual + our shop extract `E:\autolaser\rea-work\tl410-full.txt` (TL-410C Part III).
+Easy-read map of the **stock controller UI**. Primary layout from the official TopWisdom **TL-410 User's Manual** (2016, Main Menu Fig. 5-12). That book’s controller drawing is labeled **TL-410C**. Later leaf names (Cooling Check, Display Track, Menu→Range) come from the **TL-A1** manual `E:\autolaser\rea-work\tl410-full.txt` — not a TL-410C firmware dump.
 
 **Nav:** ▲▼◄► move · **hand/Select** toggle options · **Enter** open/confirm · **ESC** back · **Menu** opens Level 1 from standby.
 
@@ -61,9 +61,9 @@ Main Menu                          [Network: Connect / Disconnect]
 └── Sys Info           ← version, upgrade, admin, factory reset
 ```
 
-On some **TL-410C** firmware builds (`tl410-full.txt`), names appear flatter or renamed:
+The **TL-A1** manual (`tl410-full.txt`) uses flatter or renamed leaves. Same jobs, later English:
 
-| Official (Fig. 5-12) | Also seen as (TL-410C text) |
+| Official 2016 (Fig. 5-12) | TL-A1 manual name |
 |---|---|
 | File Set | File Settings (under File) |
 | Integrate → … | Axis Move, User, Axis, Zero Point Return, Equipment, Laser as nearer top-level |
@@ -197,15 +197,15 @@ User Set
 ├── Pulse Time (ms)
 ├── Feeding Delay
 ├── Min Acc / Idle Speed / Idle Acc / Idle Jerk / Idle Delay
-├── Cooling Check
+├── Cooling Check        TL-A1 name; 2016 says Water Protect. Open = WP water-protect (tube cooler), not MCU temp
 ├── Pulse Blowing
-├── Display Track
+├── Display Track        TL-A1: LCD working-track simulation. Not the Range walk
 ├── Speed Limit Mode
 ├── Times Alarm
 └── Times Homing
 ```
 
-Also on TL-410C text path: **Menu → Range** (Laser On, Run Speed, Power) for frame params — hard **Range** runs them. Some builds place Range under User/elsewhere; hard key always runs preview.
+2016: the **Range** key opens the scale screen (If Laser On, Run Speed, Power, OK/Cancel) — “run scale” / “cutting the scale”, system-default power. TL-A1: hard **Range** runs immediately; **Menu → Range** edits those params; Laser On Yes/No = cut/walk **the border** of the working range. Not the vector contour. Hard key always runs the scale.
 
 ### System Test
 
@@ -221,7 +221,7 @@ System Test
 ### Sys Info / System
 
 ```
-Sys Info  (or System on TL-410C)
+Sys Info  (System in the TL-A1 manual)
 ├── Version
 ├── System Upgrade / Sys. Update     (U Disk .TFL)
 ├── Administrator                    (default pwd 00000000)
@@ -234,7 +234,7 @@ Sys Info  (or System on TL-410C)
 └── Factory Data Reset               (pwd 12344321)
 ```
 
-### Extra top-level on some TL-410C builds
+### Extra names in the TL-A1 manual
 
 ```
 Language     Chinese | English | Trad. Chinese | Korean | Russian | …
@@ -256,7 +256,7 @@ Standby
     then hard Range (or Range on that screen)
 ```
 
-**Framing:** Laser On = **No**. Proven: SMOKE square Range walk OK on this machine.
+**Scale walk:** Laser On = **No**. Proven: SMOKE square Range walk OK on this machine. A path file still Ranges the extents box.
 
 ---
 
@@ -267,7 +267,7 @@ Standby
 ├─ File ────────────────── Memory File → Reading / Edit / UDisk / Delete
 ├─ U-Disk ──────────────── U Disk File → Write to Memory / Delete
 ├─ Axis ────────────────── Single-axis move (Laser On!)
-├─ Range ───────────────── Frame walk/cut (Laser On!)
+├─ Range ───────────────── Job scale walk/cut (Laser On!) — not the path
 ├─ Speed / Power / Origin / Pulse / Start / Pause
 ├─ Enter ───────────────── Layer Param / Clear / Focus [/ Knife…]
 └─ Menu ── Main Menu
@@ -293,7 +293,7 @@ Standby
 
 1. **Official Main Menu figure** — TopWisdom TL-410 User Manual, ManualsLib [page 78 / Fig. 5-12](https://www.manualslib.com/manual/2322055/Topwisdom-Tl-410.html?page=78): Memory File, U Disk File, File Set, Integrate, System Test, Sys Info.
 2. **Integrate children** — same manual §§5.4.x (Laser / Equipment / Axis / Back / User Set).
-3. **Shop PDF extract** — `tl410-full.txt` §3.1–3.3 (TL-410C wording, Language/Records/Network/System detail).
+3. **TL-A1 manual** — `tl410-full.txt` §3.1–3.3 (later menu names: Cooling Check, Display Track, Current Select). Not the TL-410C board book.
 4. **This panel faceplate** — `media/panel-face.jpg` (hard-key map).
 
 Vendor download hub: [topwisdom.com.cn Download](http://www.topwisdom.com.cn/Download/index/l/cn/id/19/p/1.html) (TL-410C 说明书).

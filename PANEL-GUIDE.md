@@ -3,20 +3,31 @@
 Shop: laser PC **msi** (COM3 FTDI), work origin **upper-right**, **tube OFF** unless Funtimesgetfunner says otherwise.  
 **No chiller** → do **not** live-prove Start/cut, Pulse, or Range with Laser On = Yes. Fire/laser-on opcodes are assumed OK and documented untested.  
 The MCU has **no onboard laser-temp sensor**. Tube overheat is only the **WP** water-protect pin (and only if Cooling Check is Open).  
-Photo of *this* panel: [`media/panel-face.jpg`](media/panel-face.jpg). Manual: `E:\autolaser\rea-work\tl410-full.txt` §3.1–3.2.  
+Photo of *this* panel: [`media/panel-face.jpg`](media/panel-face.jpg). Manual: 2016 *TL-410 User's Manual* (`User's Manual for TL-410 Laser Engraving and Cutting Control System.pdf`) — board drawing is labeled **TL-410C**. `tl410-full.txt` is the **TL-A1** book, not this card.  
 **Full stock menu tree (levels):** [`PANEL-MENU.md`](PANEL-MENU.md).
 
-**There is no “Frame” key.** Job-box frame = hard key **Range** (走边框), top-right of the 3×3 block (next to Origin).
+**There is no “Frame” key and no “Contour” key.** Job-box scale = hard key **Range** (走边框), top-right of the 3×3 block (next to Origin).
 
 Chinese in parentheses = common TopWisdom wording; faceplate on this machine is English.
 
 ---
 
-## Range / outline now (laser off)
+## Contour vs Range
+
+| Name | What it is |
+|---|---|
+| **Range** (panel key) | Walk or cut the job **scale** — the extents rectangle. 2016 §5.2.5: “run scale” / “cutting the scale”. TL-A1 §3.2.6: “walk the border” / “cut the border” of the **working range**. Same motion. |
+| **Outline** (PC layer) | Vector stroke exported into the `.out`. **Start** runs it. KB **Kontur** / laser-off Frame (`0x2C`) is this path, not the Range key. |
+| **Contour** (one sentence in the 2016 book, §4.4.4) | CAD **Carve** fills inside the vector contour. Not a key. |
+| **Start** | “Start working” — the file’s Outline and/or Carve layers. |
+
+Range power, if Laser On = Yes, is the **system default**, not the file layer. A laser-on Range does not prove layer power encoding.
+
+## Range / scale now (laser off)
 
 Walk the **±`e3 01` job extents rectangle** without cutting — **not** the design polyline.
 
-**IRL (2026-12-13 America/Tijuana):** Cyrus Ranged AutoLaser **`Tzoutput.OUT`** (LCD preview showed circle + square + red triangle). Head still only drew a **work-area rectangle**. Same for KB Saves with real `0xa1` paths. So panel **Range always frames extents**; path proof is LCD preview / KB **Kontur** (or eventual Start — still gated). Do not treat “Range didn’t follow the circle” as a Save-path bug.
+**IRL (2026-12-13 America/Tijuana):** Funtimesgetfunner Ranged AutoLaser **`Tzoutput.OUT`** (LCD preview showed circle + square + red triangle). Head still only drew a **work-area rectangle**. Same for KB Saves with real `0xa1` paths. So panel **Range always frames extents**; path proof is LCD preview / KB **Kontur** (or eventual Start — still gated). Do not treat “Range didn’t follow the circle” as a Save-path bug.
 
 1. Leave Memory File if you are in it: press **ESC** (middle-right of the 3×3) → standby (`Idle...`).
 2. Confirm a file is selected (standby title + preview). **SMOKE.OUT** (e.g. file 207) shows a small square — enough for framing.
@@ -30,7 +41,7 @@ Walk the **±`e3 01` job extents rectangle** without cutting — **not** the des
 
 If Menu→Range is already Laser On = No: standby → **Range** only.
 
-**Proven on this machine:** Funtimesgetfunner — **SMOKE** square Range (2026-12-12); Cyrus — vendor **Tzoutput** path file still Ranges extents box only (2026-12-13).
+**Proven on this machine:** Funtimesgetfunner — **SMOKE** square Range (2026-12-12); vendor **Tzoutput** path file still Ranges the extents box only (2026-12-13).
 
 ---
 
@@ -64,7 +75,7 @@ If Menu→Range is already Laser On = No: standby → **Range** only.
 | **Arrows** | Jog X/Y (standby) or move cursor; during a job: ◄/► bump power ±1% |
 | **Pulse** | One-shot test fire (duration = User → Pulse Time) — live if tube on |
 | **Origin** | Set work start (定位) for the selected job |
-| **Range** | Frame / 走边框 preview |
+| **Range** | Job **scale** / 走边框 — extents rectangle, not the path |
 | **Axis** | Single-axis / Z·U move UI (also has its own Laser On — keep **No**) |
 | **U-Disk** | USB file shortcut |
 | **ESC** | Back / cancel |
@@ -91,6 +102,8 @@ Also: **U-Disk** hard key, or **Menu → File → Memory File / U Disk File / Fi
 
 U Disk copy-in: open U Disk File → **Enter** → **Write to Memory**, then select it under Memory File.
 
+PC download (2016 §4.1.5): **Output** or **OutFromFile** sends the `.out`. The card **beeps**, and the file shows up **last** in the File list (8.3 name, `NAME.OUT`). **Save** only writes the PC copy. It is not current unless File Set **Save as CurSel** / **Current Select** = Yes. **Save and Execute** runs it immediately — leave that **No**. One program owns the COM port; COM number must be **3–9**.
+
 **File Settings** traps (Menu → File → File Settings):
 
 | Setting | Safe for RE | Risk |
@@ -104,10 +117,10 @@ U Disk copy-in: open U Disk File → **Enter** → **Write to Memory**, then sel
 
 ## Start vs Range
 
-| | **Range** (走边框) | **Start** (开始) |
+| | **Range** (走边框, “run scale”) | **Start** (开始, “start working”) |
 |---|---|---|
-| Purpose | Walk / cut the **±e3 extents box** (never the path) | Process the full file path |
-| Laser | Menu→Range **Laser On** | Layer power — real cut/engrave |
+| Purpose | Walk / cut the **±e3 extents box** (never the path) | Process the file (Outline and/or Carve) |
+| Laser | Range screen **If Laser On**; power = **system default** | Layer power — real cut/engrave |
 | Use for | Align material, check size vs bed | Only when intentional (Start **gated** in KB) |
 | Stop early | **Pause/Run** | Pause, or **RESET** / **EMERGENCY** |
 
@@ -135,6 +148,7 @@ Host software Stop/Pause/Resume (`D1 01`/`02`/`03`) is PC-side; still know these
 
 - **Origin** = job start (定位), not machine home (机器原点).
 - This machine: work origin **upper-right**; blue **+** / PX≈0 PY≈0 there is expected after work-origin home.
+- 2016 Corel coordinate: home at upper right → **Right-Top**. The file is then processed on the **lower-left side of the head** (into the bed from that corner).
 - Jog to start → **Origin** → **Start** only if cutting.
 - Standby **hand/Select** toggles jog **High** / **Slow** (Slow ≈ half of User → Jog Speed).
 - User → **Jog Continue** Open = hold-to-move; Close = step by **Jog Step** mm each press.
@@ -147,9 +161,9 @@ Host software Stop/Pause/Resume (`D1 01`/`02`/`03`) is PC-side; still know these
 | Item | Meaning |
 |---|---|
 | **Laser On** Yes | Cut/engrave border (“cut the border”) |
-| **Laser On** No | Walk only (“take / walk the border”) — **framing default** |
-| **Run Speed** | Border travel (mm/s) |
-| **Power** Min/Max | Only if Laser On = Yes (corners vs full speed) |
+| **Laser On** No | Walk the scale only (TL-A1: “walk the border”) — **framing default** |
+| **Run Speed** | Scale travel (mm/s) |
+| **Power** Min/Max | Only if Laser On = Yes. **System default**, not the layer (2016 §5.2.5) |
 
 Same Laser On trap exists under **Menu → Axis Move** / **Axis** key — keep **No** unless testing fire intentionally.
 
@@ -188,7 +202,7 @@ File name is on the card but body/preview scaffold is empty or incomplete. Re-se
 Scaffold may inherit AutoLaser layer params. Still **do not Start** unless tube intent is clear.
 
 **If the laser / tube gets too hot — is there a cutoff?**  
-**Not on the MCU die.** Official spec is only *environment*: work **5–40 °C**, store **0–50 °C** (`tl410-full.txt` §1.3) — not a firmware trip.
+**Not on the MCU die.** Official spec is only *environment*: work **5–40 °C**, store **0–50 °C** (2016 §1.3 and the TL-A1 book) — not a firmware trip.
 
 CO₂ cooling safety is an **external input**:
 
@@ -238,7 +252,7 @@ Standby → **Enter** → **Clear** (when a file is selected).
 2. File selected + preview OK.
 3. Menu → Range → **Laser On = No** → **Range**.
 4. Hand near **EMERGENCY**; **Pause/Run** to stop the walk.
-5. Never **Start** for outline checks.
+5. Never **Start** to check shape. Range only shows the scale box.
 
 ---
 
@@ -246,12 +260,12 @@ Standby → **Enter** → **Clear** (when a file is selected).
 
 ```
 Select:  File → ▲▼ → Enter → Reading File → ESC
-Frame:   Menu → Range → Laser On=No (hand) → Range
+Scale:   Menu → Range → Laser On=No (hand) → Range
 Stop:    Pause/Run     Abort: RESET / EMERGENCY
-Cut:     Start   (never for framing)
+Cut:     Start   (never to check the box)
 Jog:     arrows; hand = High/Slow
 ```
 
 ---
 
-*Evidence: Funtimesgetfunner panel photo 2026-12-12 America/Tijuana (`media/panel-face.jpg`); SMOKE square Range walk confirmed same day; `tl410-full.txt` §3.1.2, §3.2.2, §3.2.6–3.2.12, §5.4–5.5. Faceplate English; CN names are typical LCD/manual synonyms. Menu→Range LCD photo not required — EN manual text is enough for Laser On Yes/No.*
+*Evidence: Funtimesgetfunner panel photo 2026-12-12 America/Tijuana (`media/panel-face.jpg`); SMOKE square Range walk confirmed same day. 2016 TL-410 manual §5.1.2 / §5.2.5 (“run scale”) and §4.1.1 Outline vs Carve; TL-A1 `tl410-full.txt` §3.2.6 (“walk/cut the border”) is the same scale motion, not a path outline. Faceplate English. Menu→Range LCD photo not required — EN manual text is enough for Laser On Yes/No.*
