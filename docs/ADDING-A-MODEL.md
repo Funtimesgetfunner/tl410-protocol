@@ -93,7 +93,9 @@ Call chains: [`ARCHITECTURE.md`](ARCHITECTURE.md) §C / §D / §E.
 
 1. KB **Save `.out`** or **In Steuerung speichern** (upload-only).
 2. On panel: select file → **Range**, Laser On = **No** ([PANEL-GUIDE](../PANEL-GUIDE.md)).
-3. Range should follow design paths (Save/upload emit polylines/hatch, not bbox-only).
+3. Range walks the **±e3 extents box only** (vendor path files too — 2026-12-13).
+   Confirm paths via LCD preview / KB **Kontur**, not Range. Save/upload should
+   still emit polylines/hatch for cut/preview (Start gated).
 
 Powered **Start** only with shop approval — record as a separate “tube-on” section.
 

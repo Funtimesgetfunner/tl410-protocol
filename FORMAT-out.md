@@ -205,7 +205,7 @@ corroborates the X extent.
 Both AutoLaser bodies (394 B) share **one skeleton**; only ±extent 5-byte blobs
 differ. `tools/walk_scaffold.py` / `walk_rect_scaffold_body` cover **all 394
 bytes** (48 records). Inner payload meaning of `e3 03` / most `e0` ids is still
-unnamed (no speed/power sweep files).
+unnamed. **Speed/power** mapped on the 2026-12-13 100×50 Cut sweep (below).
 
 | At | Kind | Len | Notes |
 |---|---|---|---|
@@ -235,12 +235,14 @@ unnamed (no speed/power sweep files).
 
 ### Job generation (KizamuBeam / live 2026-12-12 America/Tijuana)
 
-**Panel Range (走边框) is live-validated** on an extents-only scaffold `.out`
-(OG SMOKE: reskin of AutoLaser `rectangle.out` / square69-class body). The
-controller walks the outline from the four ±`e3 01` records plus the opaque
-`e3`/`e0`/`c5`/`c0`/`a0` config scaffold — **not** from `0x80`–`0x83` path
-moves. Tail `0x80`/`0x82` in the vendor scaffold are **all-zero** records, not
-a design polyline.
+**Panel Range (走边框) always walks the ±`e3 01` job extents frame** — live-
+validated on extents-only SMOKE (2026-12-12) **and** on AutoLaser path-bearing
+`Tzoutput.OUT` (2026-12-13 America/Tijuana: LCD showed circle+triangle; Range
+still only a work-area rectangle). Same for KB Saves that already contain
+`0xa1` paths. Range is **not** a path-outline check and **not** evidence that
+Save dropped paths. Path proof = panel LCD preview / KB **Kontur** (Start still
+gated). Tail `0x80`/`0x82` in the rect/square scaffold are **all-zero** records,
+not a design polyline.
 
 **Fixture parity (2026-12-13):** reskin of AutoLaser `rectangle.out` to 69×69 mm
 is **byte-identical** to AutoLaser `square69.out` body. Axis-aligned rectangles
@@ -277,28 +279,75 @@ Files: [`ground-truth/circle-triangle/`](ground-truth/circle-triangle/)
 (`Tzoutput.out` 21697 B, SHA-256 `45CCA399…`). Inkscape SVG alongside (red
 circle + green triangle; AutoLaser layer colour may be blue).
 
-This **breaks** the extents-only rule. Two layer sections (`e2 02` at body
+This file **adds real path moves** (cut/preview content) on top of the same
+±`e3 01` extent frame Range always uses. Two layer sections (`e2 02` at body
 `0x0519` and `0x5498`). Combined ±`e3 01` = **72.612 × 128.791 mm** (SVG circle
-⌀72.612 mm + triangle below).
+⌀72.612 mm + triangle below) — that rectangle is what panel **Range** walks.
 
-**Layer cut params vs rect/square** (rect had one table, `c5` 7000/100000, all
-power `c0` 3276 ≈ 20 %):
+**Layer cut params vs rect/square** (legacy square69 / early rect had one table,
+`c5` 7000/100000, all power `c0` 3276 ≈ 20 %):
 
 | | `c5` sub2 / sub4 | `c0` id1 / id2 (and 15/16, 17/18) |
 |---|---|---|
-| Rect/square | 7000 / 100000 | 3276 / 3276 (20 % / 20 %) |
+| Rect/square (legacy) | 7000 / 100000 | 3276 / 3276 (20 % / 20 %) |
 | Layer A (circle outline) | **100000 / 100000** | **3276 / 4915 (20 % / 30 %)** |
 | Layer B (triangle + long `80`/`a0` run) | **300000 / 300000** | **0 / 3276 (0 % / 20 %)** |
 
-**Path packing (CONFIRMED on this file):**
+#### 100×50 Cut speed/power sweep (America/Tijuana 2026-12-13)
+
+Five AutoLaser exports under `rectangle test/` (also
+`kizamubeam-src/.../fixtures/topwisdom/rectangle-100x50/`). Same 430 B / 394 B
+body; **only** `c5` sub2 and `c0` power ids change. Path + ±`e3 01` identical.
+
+| File (label) | `c5` sub2 | `c5` sub4 | `c0` id1 (min %) | `c0` id2 (max %) |
+|---|---|---|---|---|
+| 50cutspeed-50maxpw | **50000** | **100000** | 4915 (**30**) | 8192 (**50**) |
+| 150cutspeed-50maxpw | **150000** | 100000 | 4915 (30) | 8192 (50) |
+| 5cutspeed-50maxpw | **15000**† | 100000 | 4915 (30) | 8192 (50) |
+| 50cutspeed-5maxpw | 50000 | 100000 | 819 (**5**) | 819 (**5**) |
+| 50cutspeed-95maxpw | 50000 | 100000 | 4915 (30) | 15564 (**95**) |
+
+† Filename says `5cutspeed`; bytes are **15 mm/s** (15000 µm/s). Trust bytes.
+
+#### Engrave fill of same 100×50 (secondary; Cyrus settings 2026-12-13)
+
+`base-rectnagle-engrave.out` (22397 B). Work tab: **Layer 9 Engraving**, speed
+**300 mm/s**, **X unidirectional**, accuracy **0.050 mm**, Laser1 **min 20 % /
+max 40 %**.
+
+| Field | Cut 50 mm/s 50% | Engrave |
+|---|---|---|
+| `cd 01` | **00** (Cut) | **02** (Engrave) |
+| `e0 11` | Layer 9 `00 08 … 66 … 7f` | same Layer 9 |
+| `c5` sub2 / sub4 | 50000 / **100000** | **300000 / 300000** |
+| `c0` id1 / id2 | 30 % / 50 % | **20 % / 40 %** |
+| ±`e3 01` | ±100×±50 mm | identical |
+| Path | `80`+`82`+4×`a0` outline | `80`+`82`+`a0`(100 mm,0) then **1000×** `80`/`a0` scanlines |
+
+Hatch packing: every line is horizontal L→R (`x0=0` → `x1=100000`), y = 0, 50,
+100, … 50000 µm (**50 µm** = accuracy 0.050 mm) → **1001** lines. No `a1`/`a2`.
+Engrave `c5` sets **both** slots to speed µm/s (unlike Cut’s fixed sub4=100000).
+
+**Map (CONFIRMED):** Cut `c5` sub2 = cut speed **µm/s** (= mm/s × 1000); sub4 stays
+**100000** on every Cut file in this sweep. `c0` id1 = Work-tab **min** %, id2 =
+**max** % on 14-bit scale (`per_mille_to_14bit`). Ids 0x15/0x17 copy id1; 0x16/0x18
+copy id2. KB Save Cut: `cut_params_from_layer_smin_smax` + `;KB_TW_LAYER=… sMin= sMax=`.
+KB Save Engrave/hatch: `engrave_params_from_layer_smin_smax` (dual `c5`) + `cd 02` +
+vendor hatch packing; 100×50@0.05 mm path ops byte-match this Engrave file.
+
+**AABB rect path (CONFIRMED on all five):** `0x80` Abs(0,0) + pad `0x82 00 00`
+then four `0xa0` absolute corners `(0,50k)→(100k,50k)→(100k,0)→(0,0)` — **no**
+cut-flagged `0xa1`/`0xa2`.
+
+**Path packing (CONFIRMED on circle+triangle file):**
 
 | Opcode | Size | Role |
 |---|---|---|
 | `0x80` | 11 | **absolute** 35-bit XY (µm) |
-| `0x82` | 3 | relative X 14-bit; vendor emits `0x82 00 00` right after the start `0x80` |
+| `0x82` | 3 | relative X 14-bit; vendor emits `0x82 00 00` right after the start `0x80` (circle / empty scaffold) |
 | `0xa1` (`0x81\|0x20`) | 5 | **relative** 14-bit XY — 192 steps around the circle, closing on start |
 | `0x81` / `0xa2` | 5 / 3 | relative XY / X (`0xa2` = `0x82\|0x20`) — triangle outline |
-| `0xa0` + two 35-bit | 11 | hatch/pair form (870 with matching `0x80` in layer B) |
+| `0xa0` + two 35-bit | 11 | absolute waypoint (AABB rect corners) **or** hatch end (with matching `0x80`) |
 
 Circle geometry: start `(72.612, 36.306)` mm, centroid `(36.306, 36.306)`, r≈36.306 mm
 (= SVG radius). `encode_rel_polyline` **byte-matches** body `0x14B..0x519`.

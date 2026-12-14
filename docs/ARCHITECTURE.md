@@ -200,7 +200,7 @@ flowchart TB
 | TS | `jogToLines` / `frameGCode` / Home | G0 / `$J=G90` / `$H` |
 | Streamer | `goto_abs_mm` | bed mm → wire µm |
 | Streamer | `goto_wire_um` | `$H` seeks wire (0,0); settle + cancel poll |
-| Streamer | `run_frame` | laser-off corners via abs |
+| Streamer | `run_frame` | densify + mid-stream `0x2C` fire; settle endpoints |
 | Session | `cmd_0x2c` | |
 | Wire | `encode_cmd_0x2c` | opcode `0x85` + XY + speed% |
 
@@ -368,7 +368,7 @@ Stock menu levels: [`PANEL-MENU.md`](../PANEL-MENU.md). Operator shortcuts: [`PA
 |---|---|
 | Standby jog / Axis | Rel D2 jog |
 | Origin (定位) | Sets panel work origin — KB Home seeks that wire (0,0) |
-| Range | Validates `.out` extents (laser-off) |
+| Range | Always ±`e3` extents frame (laser-off); not path outline (Tzoutput IRL 2026-12-13) |
 | Start | DSP cut — deferred without chiller |
 | File / Memory | Sees uploaded `.out` name |
 | Sys Info | Version strings → model profile |

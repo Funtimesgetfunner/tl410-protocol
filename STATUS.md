@@ -180,6 +180,13 @@ KB Start with S=0 proves transfer + Range geometry only — not a cut.
 
 **Live (America/Tijuana):** first minimal SMOKE blank; scaffold 10 mm SMOKE (430 B) → **panel preview square OK**; Funtimesgetfunner: **panel Range walks the OG scaffold outline** — extents-only geometry **live-validated** (laser off). Y+1 mm OK later. Driver: `build_centred_job_out` in `run_job` (**no** `0x80`–`0x83` polyline injection).
 
+**Panel Range = extents always (2026-12-13 America/Tijuana):** Cyrus Ranged vendor
+**`Tzoutput.OUT`** (preview: circle + square + red triangle). Head drew only the
+**work-area rectangle** — same as KB circle/triangle Saves that already had
+`0xa1` paths. Conclusion: TL-410 **Range = ±`e3 01` frame**, not path outline.
+Not a Save-path failure for Range. Path proof = LCD preview / KB **Kontur**
+(Start still gated). Keep Rel14 polyline subdivision for triangle Abs encoding.
+
 **Done recently:** Devices/Move/Wizard TW UX; extents S>0; Save/Import `.out`; upload-only; **abs Move/Frame via `0x2C`/`0x85`** (AutoLaser Axis; rel pad still D2); build host DESKTOP-9NLC4RM; fire/laser-on **assumed OK, untested**.
 
 ### KizamuBeam TopWisdom workflow checklist (software / laser-off)
@@ -189,7 +196,7 @@ KB Start with S=0 proves transfer + Range geometry only — not a cut.
 | Devices: preset + serial @ 19200, hide GRBL baud/net/fire/homeOnConnect | **done** |
 | Connect (COM, DTR, no GRBL home) | **done** (Rust forces 19200) |
 | Move: relative `$J`→D2; abs G0/click/selection→`0x2C`/`0x85`; Home `$H`; no hold-jog | **done** (abs non-zero **live HIT** msi COM3) |
-| Laser: Frame/Contour laser-off via abs `0x2C` corners | **done** |
+| Laser: Frame/Contour laser-off via abs `0x2C` (densify+stream; IRL stairs OK) | **done** (good-enough; no more densify) |
 | Frame prep: skip GRBL `$$`/Marlin `M400` fence on TW (use D1 12 MPos) | **done** |
 | Laser: Start → `.out` + Start-tail (S from job; cut **untested**) | **done** software |
 | Laser: Save `.out` / Import `.out` | **done** |
@@ -269,13 +276,57 @@ order (2, 4, 9 → file **2, 9, 4**). Save/upload now stable-partitions the same
 (`cd 00` then `cd 02`). `e0 11` rank still uses sorted unique ids, not file order.
 Start **gated**.
 
-Optional extra file-only AutoLaser saves (no Start/cut):
+**Start hazard (keep gated):** if Start were re-enabled on `build_centred_job_out`
+(rectangle scaffold + max layer power), a tube-on Start would cut a **full-power
+extents rectangle**, not the design. Save/upload already use path emit
+(`build_save_out_from_gcode`).
+
+**Contour (2026-12-13 America/Tijuana, IRL on `b710318`):** densify ≤0.8 mm +
+mid-stream `0x2C` fire made Contour **smoother but still stairs**. Cyrus: **skip
+further smoothness** — Contour is **good-enough**; do **not** idle on densify.
+Path proof stays LCD preview / Contour / eventual Start (gated).
+
+**KB Save path proof (circle+triangle, 2026-12-13 ~14:25 America/Tijuana):**
+emitted `ground-truth/circle-triangle/kb-circle-triangle-save.out` via
+`emit_kb_circle_triangle_tz` (Tzoutput placement). Dump
+`tools/dump_kb_vs_tzoutput_paths.py` vs vendor `Tzoutput.out`:
+
+| Check | Result |
+|---|---|
+| Extents ±`e3` | **PASS** 72.612×128.791 mm identical |
+| Layer A circle | **PASS** `80`+`82` + **192×`a1`** (chord phase ≠ vendor; packing OK) |
+| Layer B outline | **PASS** line-style **`81`/`a2`** (not circle `a1`) |
+| `c5` speeds | **PASS** 100000 + 300000 µm/s family |
+| Hatch `a0` | **GAP** vendor ~870 vs KB sample/outline (SVG `fill:none`) |
+| Start | **gated** — Save-only; no ungating without Cyrus OK (incl. 0% Start) |
+
+**Panel LCD Save layout (2026-12-13 ~14:40 America/Tijuana):** blank KB
+`KIZAMU.out` (61×`81`, no `c5` pad) vs USB Tzoutput oval OK. **Fixed KIZAMU LCD
+showed circle** — locked into KB Save emit:
+
+| Lock | Value |
+|---|---|
+| Path | Cut-flagged **`a1`/`a2`** (G-code polylines `flag20=true`) |
+| First `e0 11` | **all zeros** |
+| Filename pad | AutoLaser **`c5 00 00`** at plain `0x1d` (`OutFile::new`) |
+| Fixtures | `KIZAMU-lcd.out` + `KIZAMU-lcd-circle-triangle.out` |
+| msi staging | `upload-staging\KIZAMU-lcd*.out` (store-only re-upload) |
+
+Start **gated**. Contour densify stays parked.
+
+**KB Save vs Tzoutput gaps still open (path encode):** vendor hatch `80`/`a0` fill
+density (~870 segs); optional triangle edge densification byte-identity; `c0`
+1‑LSB rounding (3277 vs 3276). Rel14 long-edge Abs→compact **done**.
+
+Optional extra **file-only** AutoLaser saves (no Start/cut) — drop on msi
+`kizamubeam-tl410\` or USB; we auto-COM3 upload when useful:
 
 | Ask | Why |
 |---|---|
-| Rectangle **100×50 mm** | Distinct-axis parity vs 425.578×240.622 / 69×69 |
-| Same shape @ **two speeds** | Isolate feed (`c5`) vs geometry (we now have two speeds **across layers**) |
-| Same shape @ **two powers** | Confirm `c0` (we now have 0 / 20 / 30 % across slots) |
+| Rectangle **100×50 mm** | Distinct-axis extents parity (rect = extents-only is OK) |
+| **Same** closed shape @ **two speeds** (two files) | Isolate `c5` feed vs geometry |
+| **Same** closed shape @ **two powers** (two files) | Isolate `c0` power encoding |
+| Solo **circle** or **triangle** (if not already in Tzoutput) | One-layer path packing without hatch noise |
 
 Vendor `SendData.dll` decompile / proxy DLL artifacts are **not published** here
 (scrubbed from the tree and history).

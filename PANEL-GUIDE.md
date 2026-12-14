@@ -2,10 +2,11 @@
 
 Shop: laser PC **msi** (COM3 FTDI), work origin **upper-right**, **tube OFF** unless Funtimesgetfunner says otherwise.  
 **No chiller** → do **not** live-prove Start/cut, Pulse, or Range with Laser On = Yes. Fire/laser-on opcodes are assumed OK and documented untested.  
+The MCU has **no onboard laser-temp sensor**. Tube overheat is only the **WP** water-protect pin (and only if Cooling Check is Open).  
 Photo of *this* panel: [`media/panel-face.jpg`](media/panel-face.jpg). Manual: `E:\autolaser\rea-work\tl410-full.txt` §3.1–3.2.  
 **Full stock menu tree (levels):** [`PANEL-MENU.md`](PANEL-MENU.md).
 
-**There is no “Frame” key.** Outline preview = hard key **Range** (走边框), top-right of the 3×3 block (next to Origin).
+**There is no “Frame” key.** Job-box frame = hard key **Range** (走边框), top-right of the 3×3 block (next to Origin).
 
 Chinese in parentheses = common TopWisdom wording; faceplate on this machine is English.
 
@@ -13,7 +14,9 @@ Chinese in parentheses = common TopWisdom wording; faceplate on this machine is 
 
 ## Range / outline now (laser off)
 
-Walk the job box **without cutting**.
+Walk the **±`e3 01` job extents rectangle** without cutting — **not** the design polyline.
+
+**IRL (2026-12-13 America/Tijuana):** Cyrus Ranged AutoLaser **`Tzoutput.OUT`** (LCD preview showed circle + square + red triangle). Head still only drew a **work-area rectangle**. Same for KB Saves with real `0xa1` paths. So panel **Range always frames extents**; path proof is LCD preview / KB **Kontur** (or eventual Start — still gated). Do not treat “Range didn’t follow the circle” as a Save-path bug.
 
 1. Leave Memory File if you are in it: press **ESC** (middle-right of the 3×3) → standby (`Idle...`).
 2. Confirm a file is selected (standby title + preview). **SMOKE.OUT** (e.g. file 207) shows a small square — enough for framing.
@@ -23,11 +26,11 @@ Walk the job box **without cutting**.
    - Toggle with the **hand / Select** key (D-pad center).
 5. Optional: **Run Speed** (mm/s). Power only matters if Laser On = Yes.
 6. Either stay on that screen and press **Range**, or **ESC** to standby then press **Range**.
-7. Head traces the frame. **Pause/Run** stops early. **EMERGENCY** if anything is wrong.
+7. Head traces the **extents frame**. **Pause/Run** stops early. **EMERGENCY** if anything is wrong.
 
 If Menu→Range is already Laser On = No: standby → **Range** only.
 
-**Proven on this machine (2026-12-12 America/Tijuana):** Funtimesgetfunner confirmed the **SMOKE** square walks correctly with panel **Range** (outline OK).
+**Proven on this machine:** Funtimesgetfunner — **SMOKE** square Range (2026-12-12); Cyrus — vendor **Tzoutput** path file still Ranges extents box only (2026-12-13).
 
 ---
 
@@ -103,12 +106,12 @@ U Disk copy-in: open U Disk File → **Enter** → **Write to Memory**, then sel
 
 | | **Range** (走边框) | **Start** (开始) |
 |---|---|---|
-| Purpose | Walk / cut the **bounding box** | Process the full file path |
+| Purpose | Walk / cut the **±e3 extents box** (never the path) | Process the full file path |
 | Laser | Menu→Range **Laser On** | Layer power — real cut/engrave |
-| Use for | Align material, check size vs bed | Only when intentional |
+| Use for | Align material, check size vs bed | Only when intentional (Start **gated** in KB) |
 | Stop early | **Pause/Run** | Pause, or **RESET** / **EMERGENCY** |
 
-Do **not** press **Start** to frame. Frame = **Range** + Laser On = **No**.
+Do **not** press **Start** to frame. Frame = **Range** + Laser On = **No**. Path shape check ≠ Range — use LCD preview / KB Kontur.
 
 ---
 
@@ -183,6 +186,20 @@ File name is on the card but body/preview scaffold is empty or incomplete. Re-se
 
 **Power/Speed non-zero while Idle on a smoke file?**  
 Scaffold may inherit AutoLaser layer params. Still **do not Start** unless tube intent is clear.
+
+**If the laser / tube gets too hot — is there a cutoff?**  
+**Not on the MCU die.** Official spec is only *environment*: work **5–40 °C**, store **0–50 °C** (`tl410-full.txt` §1.3) — not a firmware trip.
+
+CO₂ cooling safety is an **external input**:
+
+| | |
+|---|---|
+| Pin | LASER connector **WP** (pin 4), **active low** |
+| Menu | **User → Cooling Check** Open = detect, Close = ignore |
+| LCD | `"The Laser 1 protection is alarm"` when WP is not happy |
+| What it is | Chiller / flow / water-protect **switch** into WP, not a thermistor on the DSP |
+
+This shop has **no chiller**. Do not treat the board as a thermal fuse. Tube heat is on you (don’t fire without cooling). Closing Cooling Check (or jumpering WP) **disables** that interlock.
 
 **LCD says “Outrange, whether to continue?”**  
 Job extents vs origin exceed table/max range. Re-check Origin, drawing size, and bed limits before Yes.
