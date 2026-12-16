@@ -78,8 +78,9 @@ Searching that stream for `.out` opcode-then-length pairs (`0x80`+11, `0x81`+5, 
 | Dominant halfword `0x761F` | **`MOVW DP, #16bit`** (SPRU430: `0111 0110 0001 1111` + immediate) |
 | Counts (record 0 / 3 / 4) | 18798 + 2054 + 1 = 20853 — entire raw `0xB4DD` population |
 | Following halfword | DP page immediate; top `0x0315` / `0x0318` / `0x0316` / … |
-| Continuity (record 0) | **≈65%** of `MOVW DP`→next-`MOVW DP` gaps fully decode; first insn after DP recognized often `movl`/`mov`/`and`/`tbit`/…; longest greedy streak **468** insns |
-| Other opcodes in those gaps | `movl`, `mov`, `sbf`/`sb`, `lcr`, `cmpb`, `movb`, `addl`, `EALLOW`/`EDIS`, … |
+| Continuity (record 0) | **≈84%** of `MOVW DP`→next gaps fully decode on unambiguous C28 fills (**≈88%** if C27-compat ACC-shift forms included); first-after-DP ≈**98%**; longest greedy streak **1798** |
+| Other opcodes in those gaps | `movl` (incl. `MOVL loc32,XARn`), `mov`, `B …,COND` (`0xFFEx`), `MPYXU`, `movb`/`MOVB XARn`, `sbf`/`sb`, `lcr`, `EALLOW`/`EDIS`, … |
+| Record 3 | Same walker ≈**87%**; **232** LCR-like sites / **89** unique targets (33 shared with record 0’s 5009) — distinct section, not a copy |
 | Marketing / manual | “32-bit … FPU … up to 150 MHz” |
 
 ### Silicon (narrowed, not photo-confirmed)
@@ -99,7 +100,7 @@ Treat as **F28335-likely**. Board marking / JTAG still open.
 | 0 | Primary C28x program |
 | 1 | Panel UI strings |
 | 2 | **Not code** (no `0x761F`); opaque ~12 KB blob |
-| 3 | Second C28x section (same continuity ~66%; not a copy of 0) |
+| 3 | Second C28x section (~87% continuity; 232 LCR-like / 89 unique targets; not a copy of 0) |
 | 6–9 | Version / filename identity |
 
 **Ruled out:** Cortex-M Thumb as the decoded ISA; `0x761F` as non-CPU magic; F28334 as the only on-chip flash target for this image size.
