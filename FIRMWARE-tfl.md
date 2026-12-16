@@ -65,15 +65,30 @@ The string record is UTF-16: `\` between phrases, `|` between languages. `#` is 
 
 ## Program records are not the `.out` opcode table
 
-After the same decode, records 0 and 3 are a 16-bit token stream, not a Cortex-M image (no vector table, no compiler `push {…,lr}`). A Thumb hit on the **still-encoded** file does not survive this decode.
+After the same decode, records 0 and 3 are a **16-bit little-endian halfword stream**, not a Cortex-M image (no vector table; Thumb `push {…,lr}` does not survive decode). A Thumb hit on the **still-encoded** file was a false positive on raw `DD B4` (= encoded `0x761F`).
 
-Observed token shape:
+Searching that stream for `.out` opcode-then-length pairs (`0x80`+11, `0x81`+5, `0x82`+3, `0xA1`+5, `0xC0`+4, `0xC5`+7, `0xE2`+2) finds only scattered hits. Longest packed run is **1**. Start / path dispatch is still **not** lifted; host path bytes stay in [`FORMAT-out.md`](FORMAT-out.md).
 
-- Prefix halfword `0x761F` (on disk `DD B4`): 18798 + 2054 + 1 = 20853, the entire raw `0xB4DD` population.
-- Next halfword is usually `0x03xx` (109 distinct values in record 0; top is `0x0315`).
-- Gap to the next prefix is most often 6, 8, 10, or 12 bytes.
+## ISA hypothesis — TMS320C28x (`MOVW DP`)
 
-Searching that stream for `.out` opcode-then-length pairs (`0x80`+11, `0x81`+5, `0x82`+3, `0xA1`+5, `0xC0`+4, `0xC5`+7, `0xE2`+2) finds only scattered hits. Longest packed run is **1**. The most common decoded bytes are `0x76`, `0x03`, `0x00`, `0x1F` — the token itself. CPU of the stream is unknown, so Start / path dispatch was **not** lifted to instructions.
+**Best fit: Texas Instruments C28x** (C2000 / F2833x-class). Not a custom VM marker.
+
+| Fact | Detail |
+|---|---|
+| Dominant halfword `0x761F` | Exact opcode word for **`MOVW DP, #16bit`** (TI SPRU430: `0111 0110 0001 1111` + immediate) |
+| Counts (record 0 / 3 / 4) | 18798 + 2054 + 1 = 20853 — entire raw `0xB4DD` population |
+| Following halfword | DP page immediate; 109 distinct in record 0; top `0x0315` (3316), `0x0318`, `0x0316`, `0x0339`, `0x0301` |
+| Gap between `0x761F` | most often 6 / 8 / 10 / 12 bytes — short native instruction runs between DP reloads |
+| Other C28x first words seen | `EALLOW` `0x7622`, `EDIS` `0x761A` (paired), `ASP` `0x761B`, `ESTOP0` `0x7625` |
+| Marketing / manual | “32-bit … FPU … up to 150 MHz” matches **TMS320F2833x**; exact SKU unproven (no chip photo) |
+
+DP×64 bases cluster on F2833x-style **L4 SARAM (~0xC000)** and peripheral frames, with some ≥`0x100000` pages (XINTF-like). Record 2 has **no** `MOVW DP` — treat as data, not this code stream.
+
+**Ruled out for the program blob:** Cortex-M Thumb as the decoded ISA; interpreting `0x761F` as a non-CPU “token magic” without the DP immediate.
+
+**Custom flash:** ISA identification unblocks *tooling direction* (C2000/CCS family) but does **not** by itself make a safe custom `.TFL` — packager, flash map, bootloader, and explicit flash authorization remain open. Analysis only here.
+
+Image used for the recount: public TopWisdom `V.L017.110` package, SHA-256 match to the shop file above. Binary stays out of git.
 
 ## File Work names (strings only)
 
