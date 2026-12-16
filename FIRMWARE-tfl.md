@@ -69,26 +69,44 @@ After the same decode, records 0 and 3 are a **16-bit little-endian halfword str
 
 Searching that stream for `.out` opcode-then-length pairs (`0x80`+11, `0x81`+5, `0x82`+3, `0xA1`+5, `0xC0`+4, `0xC5`+7, `0xE2`+2) finds only scattered hits. Longest packed run is **1**. Start / path dispatch is still **not** lifted; host path bytes stay in [`FORMAT-out.md`](FORMAT-out.md).
 
-## ISA hypothesis — TMS320C28x (`MOVW DP`)
+## ISA — TMS320C28x (`MOVW DP`) with continuity
 
-**Best fit: Texas Instruments C28x** (C2000 / F2833x-class). Not a custom VM marker.
+**Texas Instruments C28x** (C2000). Not a custom VM marker. Continuity checked with a length-aware walker (SPRU430 + public goodasm C28x opcode table); **no** full disassembly listing in git.
 
 | Fact | Detail |
 |---|---|
-| Dominant halfword `0x761F` | Exact opcode word for **`MOVW DP, #16bit`** (TI SPRU430: `0111 0110 0001 1111` + immediate) |
+| Dominant halfword `0x761F` | **`MOVW DP, #16bit`** (SPRU430: `0111 0110 0001 1111` + immediate) |
 | Counts (record 0 / 3 / 4) | 18798 + 2054 + 1 = 20853 — entire raw `0xB4DD` population |
-| Following halfword | DP page immediate; 109 distinct in record 0; top `0x0315` (3316), `0x0318`, `0x0316`, `0x0339`, `0x0301` |
-| Gap between `0x761F` | most often 6 / 8 / 10 / 12 bytes — short native instruction runs between DP reloads |
-| Other C28x first words seen | `EALLOW` `0x7622`, `EDIS` `0x761A` (paired), `ASP` `0x761B`, `ESTOP0` `0x7625` |
-| Marketing / manual | “32-bit … FPU … up to 150 MHz” matches **TMS320F2833x**; exact SKU unproven (no chip photo) |
+| Following halfword | DP page immediate; top `0x0315` / `0x0318` / `0x0316` / … |
+| Continuity (record 0) | **≈65%** of `MOVW DP`→next-`MOVW DP` gaps fully decode; first insn after DP recognized often `movl`/`mov`/`and`/`tbit`/…; longest greedy streak **468** insns |
+| Other opcodes in those gaps | `movl`, `mov`, `sbf`/`sb`, `lcr`, `cmpb`, `movb`, `addl`, `EALLOW`/`EDIS`, … |
+| Marketing / manual | “32-bit … FPU … up to 150 MHz” |
 
-DP×64 bases cluster on F2833x-style **L4 SARAM (~0xC000)** and peripheral frames, with some ≥`0x100000` pages (XINTF-like). Record 2 has **no** `MOVW DP` — treat as data, not this code stream.
+### Silicon (narrowed, not photo-confirmed)
 
-**Ruled out for the program blob:** Cortex-M Thumb as the decoded ISA; interpreting `0x761F` as a non-CPU “token magic” without the DP immediate.
+| Clue | Reading |
+|---|---|
+| Record 0 size | **186692** halfwords → larger than F28334 **128K×16** flash; fits **F28335 256K×16** |
+| `EALLOW` windows | `MOVW DP,#0x01C0` → **0x7000** SysCtrl; `DP,#0x01BE` → **0x6F80** GPIO_CTRL |
+| Other DP hits | GPIO data/int, ePWM1–6, PIE — F2833x peripheral map |
 
-**Custom flash:** ISA identification unblocks *tooling direction* (C2000/CCS family) but does **not** by itself make a safe custom `.TFL` — packager, flash map, bootloader, and explicit flash authorization remain open. Analysis only here.
+Treat as **F28335-likely**. Board marking / JTAG still open.
 
-Image used for the recount: public TopWisdom `V.L017.110` package, SHA-256 match to the shop file above. Binary stays out of git.
+### Record roles (brief)
+
+| # | Role |
+|---|---|
+| 0 | Primary C28x program |
+| 1 | Panel UI strings |
+| 2 | **Not code** (no `0x761F`); opaque ~12 KB blob |
+| 3 | Second C28x section (same continuity ~66%; not a copy of 0) |
+| 6–9 | Version / filename identity |
+
+**Ruled out:** Cortex-M Thumb as the decoded ISA; `0x761F` as non-CPU magic; F28334 as the only on-chip flash target for this image size.
+
+**Custom flash:** C2000/CCS is the right tooling family; packager, load map, bootloader, and explicit flash authorization remain open. Analysis only.
+
+Image: public TopWisdom `V.L017.110` package, SHA-256 match above. Binary stays out of git.
 
 ## File Work names (strings only)
 
