@@ -17,7 +17,7 @@ Logical bytes below are **before** TX XOR `0x63`. RX is plaintext. Serial **1920
 | **Status word** | `CE` | Reply `CE` + aux + 35-bit. DLL has **no** Idle/Run enum. Not a substitute for `D1 12`. | layout yes; enum open |
 | **Jog (relative)** | `D2` + param0 + axis + 35-bit µm (`0x24`) | X axis **`0x02`**. Y axis **`0x01`** + `param0=1`. Prefer D2 over `D5` / cmd 7. | yes |
 | **Move (absolute)** | `0x2C` → `0x85` + X µm + Y µm + speed% | Work µm. `(0,0)` and non-zero XY live-proven. Home `$H` is the same opcode at wire `(0,0)`. | yes |
-| **Frame** | repeated laser-off `0x2C`/`0x85` | Walk the job extents / contour with tube off. Panel **Range** is the `±e3 01` scale box, not this stream. | yes (laser-off) |
+| **Frame** | repeated laser-off `0x2C`/`0x85` | Walk the job extents / contour with tube off. Contour densify going forward: **2.0 mm**. Panel **Range** is the `±e3 01` scale box, not this stream. | yes (laser-off) |
 | **Stop** | `D1 01` | Host Stop. Host e-stop is this same byte. | yes (laser-off) |
 | **Pause / Resume** | `D1 02` / `D1 03` | Laser-off mid-`0x2C` TX proven. Cut-time effect uncaptured. | TX yes |
 | **Soft reset** | `D6` + five zeros (`$X`) | TX OK; alarm-clear untested. | TX yes |
@@ -49,7 +49,7 @@ Logical bytes below are **before** TX XOR `0x63`. RX is plaintext. Serial **1920
 | AutoLaser `Tzoutput.out` | ≈ **192** × `0xa1` after `0x80`/`0x82` |
 | KB Save / protocol going forward | **192** chords (`0xa1` Rel14 ring, close on start) |
 
-Circle dumps expect **192×`a1`**.
+Circle dumps expect **192×`a1`**. Contour densify going forward is **2.0 mm**.
 
 ## Policy
 

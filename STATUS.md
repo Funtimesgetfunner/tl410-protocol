@@ -290,6 +290,9 @@ mid-stream `0x2C` fire made Contour **smoother but still stairs**. Cyrus: **skip
 further smoothness** — Contour is **good-enough**; do **not** idle on densify.
 Path proof stays LCD preview / Contour / eventual Start (gated).
 
+**Contour densify going forward:** **2.0 mm** for laser-off PRs and the laser-on
+test branch. Circles stay **192** chords.
+
 **KB Save path proof (circle+triangle, 2026-12-13 ~14:25 America/Tijuana):**
 emitted `ground-truth/circle-triangle/kb-circle-triangle-save.out` via
 `emit_kb_circle_triangle_tz` (Tzoutput placement). Dump

@@ -53,7 +53,7 @@ Start is still bbox-reskin — **do not Start**.
 
 Vs `Tzoutput.out`: extents **PASS**; layer A **192×a1 PASS**; layer B **81/a2 PASS**;
 `c5` 100000/300000 **PASS**; hatch `a0` density **GAP** (expected). Start **gated**.
-Contour IRL: smoother but still stairs — **good-enough**, no further densify.
+Contour IRL: smoother but still stairs — **good-enough**, no further densify. Going forward, Contour densify is **2.0 mm**. Circles stay **192** chords.
 
 ## Panel LCD layout (locked 2026-12-13 ~14:40 America/Tijuana)
 
