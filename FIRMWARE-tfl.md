@@ -83,15 +83,16 @@ Searching that stream for `.out` opcode-then-length pairs (`0x80`+11, `0x81`+5, 
 | Record 3 | Same walker ≈**87%**; **232** LCR-like sites / **89** unique targets (33 shared with record 0’s 5009) — distinct section, not a copy |
 | Marketing / manual | “32-bit … FPU … up to 150 MHz” |
 
-### Silicon (narrowed, not photo-confirmed)
+### Silicon — TMS320F28335PGFA (shop marking)
 
 | Clue | Reading |
 |---|---|
 | Record 0 size | **186692** halfwords → larger than F28334 **128K×16** flash; fits **F28335 256K×16** |
 | `EALLOW` windows | `MOVW DP,#0x01C0` → **0x7000** SysCtrl; `DP,#0x01BE` → **0x6F80** GPIO_CTRL |
 | Other DP hits | GPIO data/int, ePWM1–6, PIE — F2833x peripheral map |
+| Board marking (IRL, 2026-12-19) | **TMS320 F28335PGFA**; lot `G4A-79O0LDW`; rev `G4`; TI logo |
 
-Treat as **F28335-likely**. Board marking / JTAG still open.
+Silicon is **TMS320F28335PGFA** (176-pin LQFP, −40…85 °C). JTAG IDCODE not taken. No firmware binary in git.
 
 ### Record roles (brief)
 
