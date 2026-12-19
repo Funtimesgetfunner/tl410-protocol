@@ -70,11 +70,11 @@ flowchart TB
 | **Connect** | Devices → serial | USB link; panel stays powered |
 | **Status** | Move position readout | LCD X/Y |
 | **Rel jog** | Move pad | Standby arrows / Axis |
-| **Abs move / Frame** | Click bed, Frame | soft move / **Range** (outline) |
+| **Abs move / Frame** | Click bed, Frame | laser-off `0x2C` walk; panel **Range** is the extents box |
 | **Home** | Home / `$H` | work origin (定位), not 机器原点 |
 | **Soft reset** | Unlock / `$X` | RESET-ish / 复位 |
 | **Upload `.out`** | In Steuerung speichern | Memory File write |
-| **Start job** | Start | **Start** (tube-on — shop-deferred) |
+| **Start job** | Start | **disabled** / store-only upload (no Start-tail) |
 | **Stop / Pause** | Stop / Pause | Pause/Run · host stop |
 
 ---

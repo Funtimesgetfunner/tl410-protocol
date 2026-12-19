@@ -4,6 +4,6 @@ Fetched from msi Removable `E:\KIZAMU.out` (NEW VOLUME FAT32), mtime **2026-12-1
 
 SHA-256: `bea3be16e02dc23b65ad4f44fb2f089b95ed6c99aa6f3e6583b4afeb81b89adf`
 
-Path walk (XOR 0x63): `80`+`82`+61×`81` Rel14 polyline — real paths, not AABB scaffold. No `a1`/`a2`. Vs `kb-circle-triangle` / `Tzoutput` (192×`a1` circle).
+Path walk (XOR 0x63): `80`+`82`+61×`81` Rel14 polyline — real paths, not AABB scaffold. No `a1`/`a2`. Vs `kb-circle-triangle` / `Tzoutput` (192×`a1` circle). Going forward, KB circles stay **192** chords.
 
 Author: Funtimesgetfunner. Start gated; no Contour densify in this drop.
