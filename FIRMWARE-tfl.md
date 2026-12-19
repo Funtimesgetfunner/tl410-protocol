@@ -65,15 +65,50 @@ The string record is UTF-16: `\` between phrases, `|` between languages. `#` is 
 
 ## Program records are not the `.out` opcode table
 
-After the same decode, records 0 and 3 are a 16-bit token stream, not a Cortex-M image (no vector table, no compiler `push {…,lr}`). A Thumb hit on the **still-encoded** file does not survive this decode.
+After the same decode, records 0 and 3 are a **16-bit little-endian halfword stream**, not a Cortex-M image (no vector table; Thumb `push {…,lr}` does not survive decode). A Thumb hit on the **still-encoded** file was a false positive on raw `DD B4` (= encoded `0x761F`).
 
-Observed token shape:
+Searching that stream for `.out` opcode-then-length pairs (`0x80`+11, `0x81`+5, `0x82`+3, `0xA1`+5, `0xC0`+4, `0xC5`+7, `0xE2`+2) finds only scattered hits. Longest packed run is **1**. Start / path dispatch is still **not** lifted; host path bytes stay in [`FORMAT-out.md`](FORMAT-out.md).
 
-- Prefix halfword `0x761F` (on disk `DD B4`): 18798 + 2054 + 1 = 20853, the entire raw `0xB4DD` population.
-- Next halfword is usually `0x03xx` (109 distinct values in record 0; top is `0x0315`).
-- Gap to the next prefix is most often 6, 8, 10, or 12 bytes.
+## ISA — TMS320C28x (`MOVW DP`) with continuity
 
-Searching that stream for `.out` opcode-then-length pairs (`0x80`+11, `0x81`+5, `0x82`+3, `0xA1`+5, `0xC0`+4, `0xC5`+7, `0xE2`+2) finds only scattered hits. Longest packed run is **1**. The most common decoded bytes are `0x76`, `0x03`, `0x00`, `0x1F` — the token itself. CPU of the stream is unknown, so Start / path dispatch was **not** lifted to instructions.
+**Texas Instruments C28x** (C2000). Not a custom VM marker. Continuity checked with a length-aware walker (SPRU430 + public goodasm C28x opcode table); **no** full disassembly listing in git.
+
+| Fact | Detail |
+|---|---|
+| Dominant halfword `0x761F` | **`MOVW DP, #16bit`** (SPRU430: `0111 0110 0001 1111` + immediate) |
+| Counts (record 0 / 3 / 4) | 18798 + 2054 + 1 = 20853 — entire raw `0xB4DD` population |
+| Following halfword | DP page immediate; top `0x0315` / `0x0318` / `0x0316` / … |
+| Continuity (record 0) | **≈84%** of `MOVW DP`→next gaps fully decode on unambiguous C28 fills (**≈88%** if C27-compat ACC-shift forms included); first-after-DP ≈**98%**; longest greedy streak **1798** |
+| Other opcodes in those gaps | `movl` (incl. `MOVL loc32,XARn`), `mov`, `B …,COND` (`0xFFEx`), `MPYXU`, `movb`/`MOVB XARn`, `sbf`/`sb`, `lcr`, `EALLOW`/`EDIS`, … |
+| Record 3 | Same walker ≈**87%**; **232** LCR-like sites / **89** unique targets (33 shared with record 0’s 5009) — distinct section, not a copy |
+| Marketing / manual | “32-bit … FPU … up to 150 MHz” |
+
+### Silicon — TMS320F28335PGFA (shop marking)
+
+| Clue | Reading |
+|---|---|
+| Record 0 size | **186692** halfwords → larger than F28334 **128K×16** flash; fits **F28335 256K×16** |
+| `EALLOW` windows | `MOVW DP,#0x01C0` → **0x7000** SysCtrl; `DP,#0x01BE` → **0x6F80** GPIO_CTRL |
+| Other DP hits | GPIO data/int, ePWM1–6, PIE — F2833x peripheral map |
+| Board marking (IRL, 2026-12-19) | **TMS320 F28335PGFA**; lot `G4A-79O0LDW`; rev `G4`; TI logo |
+
+Silicon is **TMS320F28335PGFA** (176-pin LQFP, −40…85 °C). JTAG IDCODE not taken. No firmware binary in git.
+
+### Record roles (brief)
+
+| # | Role |
+|---|---|
+| 0 | Primary C28x program |
+| 1 | Panel UI strings |
+| 2 | **Not code** (no `0x761F`); opaque ~12 KB blob |
+| 3 | Second C28x section (~87% continuity; 232 LCR-like / 89 unique targets; not a copy of 0) |
+| 6–9 | Version / filename identity |
+
+**Ruled out:** Cortex-M Thumb as the decoded ISA; `0x761F` as non-CPU magic; F28334 as the only on-chip flash target for this image size.
+
+**Custom flash:** C2000/CCS is the right tooling family; packager, load map, bootloader, and explicit flash authorization remain open. Analysis only.
+
+Image: public TopWisdom `V.L017.110` package, SHA-256 match above. Binary stays out of git.
 
 ## File Work names (strings only)
 
