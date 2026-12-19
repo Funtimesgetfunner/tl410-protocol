@@ -42,15 +42,14 @@ Logical bytes below are **before** TX XOR `0x63`. RX is plaintext. Serial **1920
 | Cmd 7 `0x80`–`0x83` as jog | Axis Control live step used **D2**, not cmd 7 |
 | Recovery opcodes for LCD `Laser 1 err` | IRL clear unknown |
 
-## Circles — 64 chords going forward
+## Circles — 192 chords going forward
 
 | Source | Circle packing |
 |---|---|
-| AutoLaser `Tzoutput.out` (historical) | ≈ **192** × `0xa1` after `0x80`/`0x82` |
-| Earlier KB Save fixtures (historical) | **192** × `0xa1` (later driver experiment used **128**) |
-| **KB / protocol going forward** | **64** chords (`0xa1` Rel14 ring, close on start) |
+| AutoLaser `Tzoutput.out` | ≈ **192** × `0xa1` after `0x80`/`0x82` |
+| KB Save / protocol going forward | **192** chords (`0xa1` Rel14 ring, close on start) |
 
-Vendor and old KB dumps that count 192 stay valid as **captures**. New Save/upload docs and encoder defaults use **64**.
+Circle dumps expect **192×`a1`**.
 
 ## Policy
 

@@ -224,16 +224,11 @@ def compare(v: dict, k: dict) -> list[str]:
     vc = v["layers"][0]["counts"] if v["layers"] else {}
     kc = k["layers"][0]["counts"] if k["layers"] else {}
     notes.append(f"layer A path counts vendor={vc} KB={kc}")
-    # Historical fixtures: vendor Tzoutput and 2026-12-13 KB Save used 192×a1.
-    # Going-forward KB Save/upload circles use 64 chords (see LASER-OFF-OPCODES.md).
-    va1, ka1 = vc.get("a1", 0), kc.get("a1", 0)
-    if va1 == 192 and ka1 == 192:
-        notes.append("PASS layer A: 192×a1 circle packing (historical fixtures)")
-    elif va1 == 192 and ka1 == 64:
-        notes.append("PASS layer A: vendor 192×a1 historical; KB 64 chords going forward")
+    if vc.get("a1", 0) == 192 and kc.get("a1", 0) == 192:
+        notes.append("PASS layer A: 192×a1 circle packing")
     else:
         notes.append(
-            f"CHECK layer A a1: vendor={va1} KB={ka1} (historical vendor 192; KB going-forward 64)"
+            f"CHECK layer A a1: vendor={vc.get('a1')} KB={kc.get('a1')} (expect 192)"
         )
     if len(v["layers"]) > 1 and len(k["layers"]) > 1:
         vb, kb = v["layers"][1]["counts"], k["layers"][1]["counts"]

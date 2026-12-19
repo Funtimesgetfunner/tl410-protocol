@@ -22,7 +22,7 @@ SVG on disk: **red** circle `#ff0000` (r≈36.306 mm) + **green** triangle `#00f
 
 Extents (±`e3 01`): **72.612 × 128.791 mm** = SVG circle diameter + stacked triangle height.
 
-Path packing (CONFIRMED vs this file): `0xa1` = 5-byte 14-bit XY (`0x81 | 0x20`). Circle ≈ 192 `0xa1` after one absolute `0x80` **in this vendor capture**. Going forward, KB Save/upload circles use **64** chords. Triangle layer uses `0x81`/`0xa2` then a long `0x80`/`0xa0` run (likely fill). Flag `0x20` meaning still INFERENCE.
+Path packing (CONFIRMED vs this file): `0xa1` = 5-byte 14-bit XY (`0x81 | 0x20`). Circle ≈ 192 `0xa1` after one absolute `0x80`. Going forward, KB Save/upload circles stay **192** chords. Triangle layer uses `0x81`/`0xa2` then a long `0x80`/`0xa0` run (likely fill). Flag `0x20` meaning still INFERENCE.
 
 ## Tzoutput-v2 (third orange layer)
 
@@ -51,7 +51,7 @@ Start is still bbox-reskin — **do not Start**.
 | Emit | `kizamubeam-core` example `emit_kb_circle_triangle_tz` | | |
 | Dump | `tools/dump_kb_vs_tzoutput_paths.py` | | |
 
-Vs `Tzoutput.out`: extents **PASS**; layer A **192×a1 PASS** (historical fixture). Going forward, KB circles use **64** chords. Layer B **81/a2 PASS**;
+Vs `Tzoutput.out`: extents **PASS**; layer A **192×a1 PASS**; layer B **81/a2 PASS**;
 `c5` 100000/300000 **PASS**; hatch `a0` density **GAP** (expected). Start **gated**.
 Contour IRL: smoother but still stairs — **good-enough**, no further densify.
 
@@ -61,7 +61,7 @@ Cyrus: fixed KIZAMU LCD **shows circle**. Locked into KB Save:
 
 | File | Size | Notes |
 |---|---|---|
-| `KIZAMU-lcd.out` | 1346 | historical 192×`a1`, `e0 11` zeros, `c5 00 00` pad |
+| `KIZAMU-lcd.out` | 1346 | 192×`a1`, `e0 11` zeros, `c5 00 00` pad |
 | `KIZAMU-lcd-circle-triangle.out` | 1537 | same + cut-flagged triangle (`a1`/`a2`) |
 | Emit | `emit_kizamu_lcd_fix` [`--triangle`] | |
 

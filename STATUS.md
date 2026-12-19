@@ -253,12 +253,11 @@ design paths (`build_save_out_from_gcode`). Upload is **store-only**
 `build_centred_job_out` is not on Start. Laser-off opcode map:
 [`LASER-OFF-OPCODES.md`](LASER-OFF-OPCODES.md).
 
-**Circles going forward:** **64** chords. Vendor `Tzoutput` and the 2026-12-13
-KB Save proofs below remain **192×`a1` historical captures**.
+**Circles going forward:** **192** chords (`0xa1` Rel14 ring).
 
 **Sample in (2026-12-13 10:42 America/Tijuana):** AutoLaser **circle+triangle**
 `.out` (21697 B) + SVG in `ground-truth/circle-triangle/`. Path opcodes are
-real (`0xa1` relative circle ≈192 pts in that vendor file; layer B `0x81`/`0xa2` + `0x80`/`0xa0`). New emits use **64** chords.
+real (`0xa1` relative circle ≈192 pts; layer B `0x81`/`0xa2` + `0x80`/`0xa0`). Going forward, circles stay **192** chords.
 Per-layer `c5`/`c0` differ from rect (100000 @ 20/30 % vs 300000 @ 0/20 %).
 See `FORMAT-out.md` §4F.
 
@@ -299,7 +298,7 @@ emitted `ground-truth/circle-triangle/kb-circle-triangle-save.out` via
 | Check | Result |
 |---|---|
 | Extents ±`e3` | **PASS** 72.612×128.791 mm identical |
-| Layer A circle | **PASS** `80`+`82` + **192×`a1`** historical (chord phase ≠ vendor; packing OK). Going forward: **64** chords. |
+| Layer A circle | **PASS** `80`+`82` + **192×`a1`** (chord phase ≠ vendor; packing OK) |
 | Layer B outline | **PASS** line-style **`81`/`a2`** (not circle `a1`) |
 | `c5` speeds | **PASS** 100000 + 300000 µm/s family |
 | Hatch `a0` | **GAP** vendor ~870 vs KB sample/outline (SVG `fill:none`) |
