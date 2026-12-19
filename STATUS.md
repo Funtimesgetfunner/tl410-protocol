@@ -162,7 +162,7 @@ Preference: drive next safe step; ask only for gantry motion, risky/destructive 
 
 ### Still open on wire
 
-**Usable driver (laser-off):** firmware `topwisdom` — serial @ 19200 on **msi** COM3 (FTDI). MPos poll; Move relative `$J` = D2 (X/`0x02`, Y/`0x01`+`param0=1`). **Absolute Move / Frame** = OnlineOperate **`0x2C`/`0x85`** work µm — `(0,0)` and **non-zero XY live-proven** (`probe_abs_2c` +2/+2 mm HIT). **Start/Job** stays **gated** (no live fire). **Stop/Pause/Resume** = `D1 01`/`02`/`03`. **Home `$H`** = same `0x2C`/`0x85`+(0,0). Host e-stop = Stop/`D1 01`. **Panel LCD:** host OnlineOperate moves update wire/`D1 12` (KB MPos) but the physical LCD paints only on panel key UI — no RE refresh opcode; post-move host re-poll + no-op `0x84` tick do not claim LCD sync.
+**Usable driver (laser-off):** firmware `topwisdom` — serial @ 19200 on **msi** COM3 (FTDI). MPos poll; Move relative `$J` = D2 (X/`0x02`, Y/`0x01`+`param0=1`). **Absolute Move / Frame** = OnlineOperate **`0x2C`/`0x85`** work µm — `(0,0)` and **non-zero XY live-proven** (`probe_abs_2c` +2/+2 mm HIT). **Start/Job** stays **disabled** / store-only (no live fire). **Stop/Pause/Resume** = `D1 01`/`02`/`03`. **Home `$H`** = same `0x2C`/`0x85`+(0,0). Host e-stop = Stop/`D1 01`. **Panel LCD:** host OnlineOperate moves update wire/`D1 12` (KB MPos) but the physical LCD paints only on panel key UI — no RE refresh opcode; post-move host re-poll + no-op `0x84` tick do not claim LCD sync.
 
 **`E1 00` and `E1 01` banned (live, 2026-12-13 America/Tijuana, msi COM3):**
 - ~11:16: `E1 01` → `D1 12` **0-byte**; `D1 03` writes failed; probe hung.
@@ -248,12 +248,17 @@ So for axis-aligned rectangles, “path encoding” **is** the ±`e3 01` extents
 opaque scaffold — our builder already matches vendor files for that class.
 
 **Why Start stays off:** no live fire (no chiller). Save / upload already emit
-design paths (`build_save_out_from_gcode`). Start-tail `E1 04 D1 00` stays
-refused. `build_centred_job_out` is not on Start.
+design paths (`build_save_out_from_gcode`). Upload is **store-only**
+(`;KB_TW_UPLOAD=1`). Start-tail `E1 04 D1 00` stays refused.
+`build_centred_job_out` is not on Start. Laser-off opcode map:
+[`LASER-OFF-OPCODES.md`](LASER-OFF-OPCODES.md).
+
+**Circles going forward:** **64** chords. Vendor `Tzoutput` and the 2026-12-13
+KB Save proofs below remain **192×`a1` historical captures**.
 
 **Sample in (2026-12-13 10:42 America/Tijuana):** AutoLaser **circle+triangle**
 `.out` (21697 B) + SVG in `ground-truth/circle-triangle/`. Path opcodes are
-real (`0xa1` relative circle ≈192 pts; layer B `0x81`/`0xa2` + `0x80`/`0xa0`).
+real (`0xa1` relative circle ≈192 pts in that vendor file; layer B `0x81`/`0xa2` + `0x80`/`0xa0`). New emits use **64** chords.
 Per-layer `c5`/`c0` differ from rect (100000 @ 20/30 % vs 300000 @ 0/20 %).
 See `FORMAT-out.md` §4F.
 
@@ -294,7 +299,7 @@ emitted `ground-truth/circle-triangle/kb-circle-triangle-save.out` via
 | Check | Result |
 |---|---|
 | Extents ±`e3` | **PASS** 72.612×128.791 mm identical |
-| Layer A circle | **PASS** `80`+`82` + **192×`a1`** (chord phase ≠ vendor; packing OK) |
+| Layer A circle | **PASS** `80`+`82` + **192×`a1`** historical (chord phase ≠ vendor; packing OK). Going forward: **64** chords. |
 | Layer B outline | **PASS** line-style **`81`/`a2`** (not circle `a1`) |
 | `c5` speeds | **PASS** 100000 + 300000 µm/s family |
 | Hatch `a0` | **GAP** vendor ~870 vs KB sample/outline (SVG `fill:none`) |

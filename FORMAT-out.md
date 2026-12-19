@@ -350,7 +350,7 @@ cut-flagged `0xa1`/`0xa2`.
 |---|---|---|
 | `0x80` | 11 | **absolute** 35-bit XY (µm) |
 | `0x82` | 3 | relative X 14-bit; vendor emits `0x82 00 00` right after the start `0x80` (circle / empty scaffold) |
-| `0xa1` (`0x81\|0x20`) | 5 | **relative** 14-bit XY — 192 steps around the circle, closing on start |
+| `0xa1` (`0x81\|0x20`) | 5 | **relative** 14-bit XY. Vendor `Tzoutput.out` uses **192** steps around the circle, closing on start. **Going forward, KB Save/upload circles use 64 chords.** Earlier KB fixtures at 192 (and a later 128-step experiment) stay historical. |
 | `0x81` / `0xa2` | 5 / 3 | relative XY / X (`0xa2` = `0x82\|0x20`) — triangle outline |
 | `0xa0` + two 35-bit | 11 | absolute waypoint (AABB rect corners) **or** hatch end (with matching `0x80`) |
 
