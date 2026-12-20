@@ -39,6 +39,7 @@ Firmware id in the app: **`topwisdom`**. Each MCU model gets its own profile und
 | **Add / test another MCU** | [`docs/ADDING-A-MODEL.md`](docs/ADDING-A-MODEL.md) → fill `models/<slug>.md` |
 | **See how the driver is layered** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (expandable call chains) |
 | **Operate the TL-410C panel** | [`PANEL-GUIDE.md`](PANEL-GUIDE.md) · [`PANEL-MENU.md`](PANEL-MENU.md) |
+| **Opcode catalog** | [`OPCODES.md`](OPCODES.md) — known opcodes and bytes whose meaning is still unknown |
 | **Read opcodes / `.out` format** | [`WIRE-online.md`](WIRE-online.md) · [`FORMAT-out.md`](FORMAT-out.md) |
 | **LightBurn Home capture (2026-12-20)** | [`CAPTURE-lb-home-2026-12-20.md`](CAPTURE-lb-home-2026-12-20.md) — `C5`/`C0` + `0x85`+(0,0); RX not captured |
 | **LightBurn command list (2026-12-20)** | [`CAPTURE-lb-commands-2026-12-20.md`](CAPTURE-lb-commands-2026-12-20.md) — absolute `0x85` jogs, Go to X69 Y42, Stop; RX not captured |
