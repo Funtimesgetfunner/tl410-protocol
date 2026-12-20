@@ -62,7 +62,7 @@ Home was sent twice. Same **`0x85`** to **`(0,0)`** as [`CAPTURE-lb-home-2026-12
 
 ## Pause
 
-**`D1 02`** was **not seen** in this log.
+**`D1 02`** was **not seen** in this log. The later circle Frame capture also did not send `D1 02`: [`CAPTURE-lb-frame-2026-12-20.md`](CAPTURE-lb-frame-2026-12-20.md).
 
 ## New polls vs earlier notes — meaning unknown
 

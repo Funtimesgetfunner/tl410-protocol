@@ -232,6 +232,11 @@ Evidence (AutoLaser.exe, Capstone on IAT `TZ_OnlineOperate`, 2026-12-12 America/
   - Home twice: same `0x85` to `(0,0)` as the Home capture.
   - **Likely** Go to Origin: `0x85` to X **0.004** mm, Y **0.002** mm.
   - New TX vs earlier notes, meaning **unknown**: `D1 40 00`, `D1 41 00`, `D1 42 00`, `D1 60`, and `D4` ids `0x222` / `0x232` before the last move.
+- **LightBurn circle Frame (2026-12-20 America/Tijuana, TX XOR `0x63`):** TX only, **RX 0**. No new top-level opcode. Full note: [`CAPTURE-lb-frame-2026-12-20.md`](CAPTURE-lb-frame-2026-12-20.md).
+  - Frame used absolute **`0x85`** moves at **5 mm/s**.
+  - Complete circle loops: **64** unique points, radius about **36.311** mm. Nonzero chords about **3.484** to **3.717** mm. Max sagitta **0.0476** mm. One repeated vertex made a **0.000** mm chord. That stays within LightBurn Curve Tolerance **0.050** mm.
+  - One later stream was a bounding box, corners about **263.849 / 336.461** by **94.822 / 167.434** mm, not a circle.
+  - Pause `D1 02` was **not present**. LightBurn did not allow Pause. Stop `D1 01` appeared twice, plus `CE`.
 - **Absolute live goto (KizamuBeam Move / Frame):** same OnlineOperate **`0x2C` / `0x85`** with non-zero work µm (`FUN_18000ab30`: `param_2[0]==0` → abs; `[1]`/`[2]` = X/Y µm). **Live-proven 2026-12-12 America/Tijuana** (`probe_abs_2c` msi COM3, tube off): from ≈(50.0, 0.0) → target +(2,2) mm → landed ≈(51.989, 2.000), err &lt;0.01 mm; restore to start OK. Relative pad jogs stay D2 `0x24`.
 
 Codec: `encode_job_stop`/`pause`/`resume`; `encode_cmd_0x2b`; `encode_cmd_0x2c`. `D1 01`/`02`/`03` TX confirmed on wire in same smoke (DSP behavior during a running job still thin).
