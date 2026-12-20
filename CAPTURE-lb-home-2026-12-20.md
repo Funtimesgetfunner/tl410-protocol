@@ -62,6 +62,8 @@ These `D1 4x` / `D1 62` frames sit in the previously unnamed `D1 4x/6x` OnlineOp
 - Home completion reply, `0x85` inbound node, and poll replies: **not captured**.
 - Do not treat gantry arrival at 0/0 as a captured wire ACK.
 
+Later same-day command list (jogs, Go to X69 Y42, Stop, extra polls): [`CAPTURE-lb-commands-2026-12-20.md`](CAPTURE-lb-commands-2026-12-20.md).
+
 ## Policy
 
 Docs only. No flash. No COM3 Start. No tube. `机器原点` `0x2B` stays unwired.
