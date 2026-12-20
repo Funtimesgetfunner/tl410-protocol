@@ -8,7 +8,7 @@ Source: SendData.dll RE (`TZ_OnlineOperate` / builders / `GetMsgAnswer`). Vendor
 - Position read = id **5** → `D1 12`; reply 12 bytes with two 35-bit ints.
 - Status layout = id **1/2** → `CE` + aux + 35-bit; **no Idle/Running/Paused/Error enum** in DLL.
 - Stop / pause / resume: **RE-mapped** from AutoLaser call sites + SendData builders (not live-proven).
-- Home: App `$H` = OnlineOperate **`0x2C`/`0x85`+(0,0)** work-origin (live-proven). Panel **机器原点** (`0x2B`/D2 ch3) stays unwired (unsafe). Not a simple `D1`.
+- Home: App `$H` = OnlineOperate **`0x2C`/`0x85`+(0,0)** work-origin (live-proven). LightBurn 2.0.05 Home TX 2026-12-20 America/Tijuana used the same `C5`/`C0` + **`0x85`+(0,0)** burst; see [`CAPTURE-lb-home-2026-12-20.md`](CAPTURE-lb-home-2026-12-20.md). Panel **机器原点** (`0x2B`/D2 ch3) stays unwired (unsafe). Not a simple `D1`.
 - Connect keepalive = `0x45` → `D1 09`; teardown = `0x46` → `D1 0A`.
 
 ## Call shape
@@ -36,7 +36,7 @@ Source: SendData.dll RE (`TZ_OnlineOperate` / builders / `GetMsgAnswer`). Vendor
 | 0x0B | `D1 02` (`FUN_18000a6c0`) | none | yes | not parsed — **pause** (RE) |
 | 0x0C | `D1 03` (`FUN_18000a6d0`) | none | yes | not parsed — **resume** (RE) |
 | 0x0D | `D1 01` (`FUN_18000a6b0`) | none | yes | not parsed — **stop** (RE) |
-| 0x0E–0x1C | various `D1 4x/6x` ± u8 | see agent | mixed | not parsed |
+| 0x0E–0x1C | various `D1 4x/6x` ± u8 | see agent | mixed | not parsed. LightBurn Home 2026-12-20 TX: `D1 44 00`, `D1 62`, then `D1 43` / `D1 45` after `D4` position reads. RX **not captured**. |
 | 0x1D–0x21 | `D1 50`/`70`/`55`/`56`/`5D` | mixed | mixed | not parsed |
 | 0x22 | 154 × `D4 00` (settings dump) | none | no | `D4 01` + id + 35-bit; id 0x22 |
 | 0x23 | many `D4 01` (settings download) | `uint[]` | own wait | then calls 0x22 |
@@ -45,7 +45,7 @@ Source: SendData.dll RE (`TZ_OnlineOperate` / builders / `GetMsgAnswer`). Vendor
 | 0x26–0x29 | various `D4` read/write | mixed | mixed | not parsed |
 | 0x2A | five `D4 00` ids `0x221`/`0x231`/`0x241`/`0x251`/`0x261` | none | no | Axis Control poll; see below |
 | 0x2B | `C5`/`C0`/`D2` block (31) | struct | yes | not parsed — Axis continuous jog + 机器/轴原点 |
-| 0x2C | same prefix + `84`/`85` + two 35-bit | 5× int | yes | `85` → id 8 — Axis plane 原点 |
+| 0x2C | same prefix + `84`/`85` + two 35-bit | 5× int | yes | `85` → id 8 — Axis plane 原点. LightBurn Home TX: `C5`/`C0` prefix + `0x85`+(0,0). |
 | 0x2D | `D1 1F 01` (`FUN_18000ac80`) | none | yes | not parsed |
 | 0x2E–0x31 | `D1 71`/`72`/`73`/`74` | none | yes | **not** Axis 原点 (no Axis map site) |
 | 0x32 | `D1 75` | none | yes | empty; id 0x32 |
@@ -218,6 +218,13 @@ Evidence (AutoLaser.exe, Capstone on IAT `TZ_OnlineOperate`, 2026-12-12 America/
 
   `回原点` remains a STATIC label (class `0x82`), not a button. `D1 71`–`74` (cmds `0x2E`–`0x31`) exist in SendData but have **no** Axis Control 原点 call site — do not treat them as home.
 - **`$H` / work-origin:** Live smoke 2026-12-12 America/Tijuana (`smoke_shared` COM3, tube off): `0x2C`/`0x85`+(0,0) moved gantry from ≈(365.0, 1.0) mm → ≈(0.003, 0.002) mm. **Work-origin proven.** `机器原点` (`0x2B`/D2 ch3) stays unwired (unsafe). Do not invent a home `D1`.
+- **LightBurn Home TX (2026-12-20 America/Tijuana, KH-7050 / TL-410C):** LightBurn **2.0.05**, COM3, **19200 8N1**, TX XOR **`0x63`**. Frida **TX only** (log **32 TX**, **0 RX**). Same 34-byte burst twice (**12:29:49** and **12:30:36** PT):
+
+  `c5 02 00 00 00 00 00 c0 01 00 00 c0 02 00 00 c0 08 00 00 c0 03 00 00 85 00 00 00 00 00 00 00 00 00 00`
+
+  Decode: `C5` sub=`2` value **0**; `C0` ids `01`/`02`/`08`/`03` payloads **`00 00`**; opcode **`0x85`** + X=0 + Y=0. Gantry **reached 0/0 after the second burst**. Full note: [`CAPTURE-lb-home-2026-12-20.md`](CAPTURE-lb-home-2026-12-20.md).
+- **C0 packing on Home / ungated `0x85`:** LightBurn capture payloads are **`00 00`**. KizamuBeam ungated already sends **`0x85`** to `(0,0)`, and at speed **100%** packs C0 payloads **`7f 7f`**. Record both. This capture does **not** prove speed **0** versus an unclamped 100% pack.
+- **Post-Home polls (same LightBurn session, TX only):** after the second burst, `d1 44 00`, `d1 62`, `d4` position reads, then `d1 43` / `d1 45`. **RX / completion replies not captured.**
 - **Absolute live goto (KizamuBeam Move / Frame):** same OnlineOperate **`0x2C` / `0x85`** with non-zero work µm (`FUN_18000ab30`: `param_2[0]==0` → abs; `[1]`/`[2]` = X/Y µm). **Live-proven 2026-12-12 America/Tijuana** (`probe_abs_2c` msi COM3, tube off): from ≈(50.0, 0.0) → target +(2,2) mm → landed ≈(51.989, 2.000), err &lt;0.01 mm; restore to start OK. Relative pad jogs stay D2 `0x24`.
 
 Codec: `encode_job_stop`/`pause`/`resume`; `encode_cmd_0x2b`; `encode_cmd_0x2c`. `D1 01`/`02`/`03` TX confirmed on wire in same smoke (DSP behavior during a running job still thin).
@@ -237,6 +244,7 @@ Live laser-off probes: `tw-probe` **`smoke_opcodes`** ([`SMOKE-OPCODES.md`](SMOK
 
 - Whether `D1 01`/`02`/`03` abort/hold a *running cut* (idle TX confirmed; **laser-off mid-`0x2C`** is in `smoke_opcodes`; cut effect uncaptured)
 - Whether `机器原点` `0x2B`/D2 ch3 is limit-seek vs large move (still unsafe — do not smoke casually)
+- LightBurn Home 2026-12-20: **RX / completion replies not captured** (Frida TX only, 32 TX / 0 RX). `D1 44 00` / `D1 62` / `D1 43` / `D1 45` names stay open. C0 **`00 00`** (LightBurn) vs **`7f 7f`** (KizamuBeam 100%) is recorded; speed **0** vs unclamped 100% pack is **not** decided by this capture.
 - Distinct host e-stop opcode (RE: none — panel HW only)
 - Meaning of `CE` aux / 35-bit status integer (layout + idle samples automated; no DLL enum)
 - Cmd 7 unit and absolute vs relative (packing confirmed; `smoke_opcodes` dual `0x82` +1000 / `0x83` ±1)
