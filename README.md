@@ -40,7 +40,11 @@ Firmware id in the app: **`topwisdom`**. Each MCU model gets its own profile und
 | **See how the driver is layered** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (expandable call chains) |
 | **Operate the TL-410C panel** | [`PANEL-GUIDE.md`](PANEL-GUIDE.md) · [`PANEL-MENU.md`](PANEL-MENU.md) |
 | **Laser-off opcode map** | [`LASER-OFF-OPCODES.md`](LASER-OFF-OPCODES.md) — connect, status, jog, move, frame, stop; Start store-only / off |
+| **Opcode catalog** | [`OPCODES.md`](OPCODES.md) — known opcodes and bytes whose meaning is still unknown |
 | **Read opcodes / `.out` format** | [`WIRE-online.md`](WIRE-online.md) · [`FORMAT-out.md`](FORMAT-out.md) |
+| **LightBurn Home capture (2026-12-20)** | [`CAPTURE-lb-home-2026-12-20.md`](CAPTURE-lb-home-2026-12-20.md) — `C5`/`C0` + `0x85`+(0,0); RX not captured |
+| **LightBurn command list (2026-12-20)** | [`CAPTURE-lb-commands-2026-12-20.md`](CAPTURE-lb-commands-2026-12-20.md) — absolute `0x85` jogs, Go to X69 Y42, Stop; RX not captured |
+| **LightBurn circle Frame (2026-12-20)** | [`CAPTURE-lb-frame-2026-12-20.md`](CAPTURE-lb-frame-2026-12-20.md) — absolute `0x85` circle loops; Pause `D1 02` not present; RX 0 |
 | **TFL container (`V.L017.110`)** | [`FIRMWARE-tfl.md`](FIRMWARE-tfl.md) — strings and record layout; path bytes stay in `FORMAT-out.md` |
 | **Build / COM host split** | [`BUILD-HOST.md`](BUILD-HOST.md) |
 | **Upstream KizamuBeam PR notes** | [`docs/UPSTREAM-PR.md`](docs/UPSTREAM-PR.md) |
