@@ -137,7 +137,7 @@ Live probe: `tl410-protocol/tools/probe_live.py` — **ran successfully on COM3*
 - `D1 12` → **210.437 / 187.969 mm**
 - Axis `0x221`/`0x231` match that X/Y → **A=X, B=Y confirmed**
 
-**TFL analysis (docs only):** [`FIRMWARE-tfl.md`](FIRMWARE-tfl.md) — `V.L017.110` container / XOR `0xAB` notes. **No** `.TFL` binary, full string table, or decoded dumps in git (copyright).
+**TFL analysis (docs only):** [`FIRMWARE-tfl.md`](FIRMWARE-tfl.md) — `V.L017.110` container / XOR `0xAB`; program halfwords are **TMS320C28x** (`0x761F` = `MOVW DP,#imm`, **~84%** gap continuity on C28 fills); silicon **TMS320F28335PGFA** (shop MCU marking). **No** `.TFL` binary, full string table, or decoded dumps in git (copyright).
 
 KizamuBeam session API:
 
