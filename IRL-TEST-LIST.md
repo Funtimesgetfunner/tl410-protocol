@@ -17,7 +17,7 @@ After the next `smoke_shared` job transfer (or hand-push of rebuilt SMOKE.out):
 
 ## Stop / pause / resume (already TX-OK)
 
-Host Stop=`D1 01`, Pause=`D1 02`, Resume=`D1 03`. Home `$H` = `0x2C` work-origin (≈0,0). `机器原点` still unsafe.
+Host Stop=`D1 01`, Pause=`D1 02`, Resume=`D1 03`. Home `$H` = `0x2C` work-origin (≈0,0). LightBurn Home TX 2026-12-20 used the same `0x85`+(0,0) path; RX not captured ([`CAPTURE-lb-home-2026-12-20.md`](CAPTURE-lb-home-2026-12-20.md)). `机器原点` still unsafe.
 
 ## Absolute Move (done 2026-12-12 America/Tijuana)
 

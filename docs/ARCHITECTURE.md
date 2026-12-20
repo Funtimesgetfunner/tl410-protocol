@@ -202,7 +202,7 @@ flowchart TB
 | Streamer | `goto_wire_um` | `$H` seeks wire (0,0); settle + cancel poll |
 | Streamer | `run_frame` | densify + mid-stream `0x2C` fire; settle endpoints |
 | Session | `cmd_0x2c` | |
-| Wire | `encode_cmd_0x2c` | opcode `0x85` + XY + speed% |
+| Wire | `encode_cmd_0x2c` | opcode `0x85` + XY + speed%. LightBurn Home TX 2026-12-20: `C5`/`C0` + `0x85`+(0,0); C0 **`00 00`** vs ungated 100% **`7f 7f`**. See [`../CAPTURE-lb-home-2026-12-20.md`](../CAPTURE-lb-home-2026-12-20.md). RX not captured. |
 
 </details>
 

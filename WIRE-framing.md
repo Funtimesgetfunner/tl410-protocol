@@ -29,7 +29,7 @@ No start/end delimiter, no length prefix. Opcode selects length; unknown bytes s
 | `0x80` | 11 | `80` + 5-byte + 5-byte | `7` |
 | `0x81` | 5 | `81` + 2-byte + 2-byte | `7` |
 | `0x82` / `0x83` | 3 | opcode + 2-byte | `7` |
-| `0x85` | 11 | like `0x80` | `8` |
+| `0x85` | 11 | like `0x80` | `8`. LightBurn Home TX 2026-12-20 packed two 35-bit zeros after `0x85`. Inbound `0x85` reply **not captured** in that Frida log. |
 | `0xce` | 7 | `ce` + `u8 sub` + 5-byte | `1` |
 | `0xd1 0x08` | 2 | | `0x47` |
 | `0xd1 0x12` | 12 | + two 5-byte | `5` |

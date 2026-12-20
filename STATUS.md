@@ -164,6 +164,8 @@ Preference: drive next safe step; ask only for gantry motion, risky/destructive 
 
 **Usable driver (laser-off):** firmware `topwisdom` — serial @ 19200 on **msi** COM3 (FTDI). MPos poll; Move relative `$J` = D2 (X/`0x02`, Y/`0x01`+`param0=1`). **Absolute Move / Frame** = OnlineOperate **`0x2C`/`0x85`** work µm — `(0,0)` and **non-zero XY live-proven** (`probe_abs_2c` +2/+2 mm HIT). **Start/Job** stays **gated** (no live fire). **Stop/Pause/Resume** = `D1 01`/`02`/`03`. **Home `$H`** = same `0x2C`/`0x85`+(0,0). Host e-stop = Stop/`D1 01`. **Panel LCD:** host OnlineOperate moves update wire/`D1 12` (KB MPos) but the physical LCD paints only on panel key UI — no RE refresh opcode; post-move host re-poll + no-op `0x84` tick do not claim LCD sync.
 
+**LightBurn Home TX (2026-12-20 America/Tijuana, Funtimesgetfunner):** KH-7050 / TL-410C, LightBurn **2.0.05**, COM3, 19200 8N1, XOR `0x63`. Frida **TX only** (32 TX, 0 RX). Home burst twice: `C5`/`C0` setup + **`0x85`+(0,0)**. Gantry reached 0/0 after the second burst. C0 payloads in that capture are **`00 00`**; KizamuBeam ungated `0x85` at speed 100% packs **`7f 7f`**. Record both — this capture does **not** prove speed 0 vs an unclamped 100% pack. Post-Home TX: `d1 44 00`, `d1 62`, `d4` position reads, then `d1 43` / `d1 45`. **RX / completion replies not captured.** Note: [`CAPTURE-lb-home-2026-12-20.md`](CAPTURE-lb-home-2026-12-20.md).
+
 **`E1 00` and `E1 01` banned (live, 2026-12-13 America/Tijuana, msi COM3):**
 - ~11:16: `E1 01` → `D1 12` **0-byte**; `D1 03` writes failed; probe hung.
 - Second smoke (no `E1 01`): **`E1 00`** also → `D1 12` **0-byte**; **later Connects FAIL**.
