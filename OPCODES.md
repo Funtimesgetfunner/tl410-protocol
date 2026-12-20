@@ -6,25 +6,32 @@ Author: **Funtimesgetfunner**. America/Tijuana, 2026-12-20.
 
 Logical bytes are **before** TX XOR `0x63` unless a row says otherwise. RX is plaintext where a reply was captured.
 
-Sources used here: [`WIRE-online.md`](WIRE-online.md), [`STATUS.md`](STATUS.md), [`SMOKE-OPCODES.md`](SMOKE-OPCODES.md), PR 8 Home capture [`CAPTURE-lb-home-2026-12-20.md`](CAPTURE-lb-home-2026-12-20.md), PR 9 command-list capture [`CAPTURE-lb-commands-2026-12-20.md`](CAPTURE-lb-commands-2026-12-20.md). Job-file bytes named in `STATUS.md` are listed in a separate table. Detail stays in those notes. This file does not invent meanings.
+Sources used here: [`WIRE-online.md`](WIRE-online.md), [`STATUS.md`](STATUS.md), [`SMOKE-OPCODES.md`](SMOKE-OPCODES.md), PR 8 Home capture [`CAPTURE-lb-home-2026-12-20.md`](CAPTURE-lb-home-2026-12-20.md), PR 9 command-list capture [`CAPTURE-lb-commands-2026-12-20.md`](CAPTURE-lb-commands-2026-12-20.md), and the 2026-12-20 circle Frame capture [`CAPTURE-lb-frame-2026-12-20.md`](CAPTURE-lb-frame-2026-12-20.md). Job-file bytes named in `STATUS.md` are listed in a separate table. Detail stays in those notes. This file does not invent meanings.
 
 **Confirmed** means the notes record live shop evidence for that row. **Unconfirmed** means RE-only, TX-only, partly named, or still unknown.
 
-The circle **Frame** capture is still being decoded. Frame and Pause results from that decode will be added here when it is done. Existing Frame / Pause notes below stay as already recorded.
+## LightBurn circle Frame decode — 2026-12-20
 
-## Pending decode
+TX only, XOR `0x63`, RX 0. Detail: [`CAPTURE-lb-frame-2026-12-20.md`](CAPTURE-lb-frame-2026-12-20.md).
 
-| Item | Status |
+| Item | Decode |
 |---|---|
-| Circle Frame capture | still being decoded |
-| Frame results from that capture | add when the decode is done |
-| Pause results from that capture | add when the decode is done |
+| Frame path | absolute `0x85` moves at 5 mm/s |
+| New top-level opcode | none |
+| Complete circle loops | 64 unique points; radius about 36.311 mm |
+| Nonzero chords | about 3.484 to 3.717 mm |
+| Max sagitta | 0.0476 mm, within LightBurn Curve Tolerance 0.050 mm |
+| Repeated vertex | one repeated vertex, chord 0.000 mm |
+| Later stream | bounding box, not a circle; corners about 263.849 / 336.461 by 94.822 / 167.434 mm |
+| Pause | `D1 02` not present; LightBurn did not allow Pause |
+| Stop | `D1 01` appeared twice, plus `CE` |
+| RX | 0 |
 
 ## Online / wire opcodes
 
 | Bytes | Meaning in the notes | Evidence | Status |
 |---|---|---|---|
-| `CE` | Status request. Reply layout `CE` + aux + 35-bit. No Idle/Run enum in the DLL. Aux / 35-bit meaning still open. | `WIRE-online.md` cmds 1/2; `SMOKE-OPCODES.md`; `STATUS.md` | layout **confirmed**; state enum **unconfirmed** |
+| `CE` | Status request. Reply layout `CE` + aux + 35-bit. No Idle/Run enum in the DLL. Aux / 35-bit meaning still open. LightBurn Stop TX included `CE` on the command list and on the circle Frame capture. | `WIRE-online.md` cmds 1/2; `SMOKE-OPCODES.md`; `STATUS.md`; PR 9; circle Frame capture | layout **confirmed**; state enum **unconfirmed** |
 | `D4 00` id `0x222`, then `0x232` | OnlineOperate cmd 3. Reply not parsed. Meaning unknown. LightBurn command list sent these ids before the last move. | `WIRE-online.md`; PR 9 | **unconfirmed** |
 | `D4 00 05 7F` (id `0x2FF`) | Version read. Reply `D4 01` + C string, shop `V.L017.104`. | `WIRE-online.md` cmd 4; `STATUS.md` connect capture | **confirmed** |
 | `D4 00` ids `0x26` / `0x36` | Connect bed reads. Returned 700000 / 500000 µm. | `WIRE-online.md`; `STATUS.md` | **confirmed** |
@@ -35,8 +42,8 @@ The circle **Frame** capture is still being decoded. Frame and Pause results fro
 | inbound `85` | OnlineOperate cmd 8 accepts inbound `85` as answer id 8. LightBurn Home RX was not captured. | `WIRE-online.md`; `WIRE-framing.md`; PR 8 | inbound reply **unconfirmed** on the 2026-12-20 logs |
 | `D5` + mode + five 35-bit + four 14-bit | Cmd 9, 35-byte frame. Packing confirmed. Mode and full field dictionary still open. Speeds=0: field1 relative X, field3 relative Y. Not stop/home. | `WIRE-online.md`; `STATUS.md`; `SMOKE-OPCODES.md` | packing **confirmed**; mode **unconfirmed** |
 | `D1 00` | OnlineOperate cmd 10. Reply not parsed. `E1 04 D1 00` is the transfer-thread path, not this cmd. | `WIRE-online.md` | **unconfirmed** |
-| `D1 01` | Stop. Host e-stop is this same byte. LightBurn command-list Stop TX was `D1 01` plus `CE`. Cut-time abort still uncaptured. | `WIRE-online.md` cmd `0x0D`; `STATUS.md`; `SMOKE-OPCODES.md`; PR 9 | laser-off TX **confirmed**; cut effect **unconfirmed** |
-| `D1 02` | Pause (RE). Laser-off mid-`0x2C` TX in smoke. LightBurn command list did **not** see `D1 02`. Circle Frame/Pause decode still pending. | `WIRE-online.md` cmd `0x0B`; `STATUS.md`; `SMOKE-OPCODES.md`; PR 9 | laser-off TX **confirmed**; pending Frame/Pause decode |
+| `D1 01` | Stop. Host e-stop is this same byte. LightBurn command-list Stop TX was `D1 01` plus `CE`. Circle Frame capture: `D1 01` appeared twice, plus `CE`. Cut-time abort still uncaptured. | `WIRE-online.md` cmd `0x0D`; `STATUS.md`; `SMOKE-OPCODES.md`; PR 9; circle Frame capture | laser-off TX **confirmed**; cut effect **unconfirmed** |
+| `D1 02` | Pause (RE). Laser-off mid-`0x2C` TX in smoke. LightBurn command list did **not** see `D1 02`. Circle Frame capture: `D1 02` was **not present**. LightBurn did not allow Pause. | `WIRE-online.md` cmd `0x0B`; `STATUS.md`; `SMOKE-OPCODES.md`; PR 9; circle Frame capture | laser-off TX **confirmed**; LightBurn Frame Pause TX **unconfirmed** because it was not sent |
 | `D1 03` | Resume (RE). Laser-off TX noted. Cut-time effect uncaptured. | `WIRE-online.md` cmd `0x0C`; `STATUS.md`; `SMOKE-OPCODES.md` | TX **confirmed**; cut effect **unconfirmed** |
 | `D1 40 00` | Meaning unknown. | PR 9 command list; `WIRE-online.md` | **unconfirmed** |
 | `D1 41 00` | Meaning unknown. | PR 9; `WIRE-online.md` | **unconfirmed** |
@@ -54,10 +61,10 @@ The circle **Frame** capture is still being decoded. Frame and Pause results fro
 | six `D4 00` + `0x2FF` + `CE` | OnlineOperate cmd `0x25`. Trailing `CE` → id 1. | `WIRE-online.md` | **unconfirmed** |
 | various `D4` read/write | Cmds `0x26`–`0x29`. Not parsed. | `WIRE-online.md` | **unconfirmed** |
 | `C5` / `C0` / `D2` 31-byte block | OnlineOperate `0x2B`. Axis continuous jog + 机器/轴原点. `机器原点` uses D2 first=`3`. Limit-seek vs large move unknown. Unsafe / unwired. | `WIRE-online.md`; `STATUS.md`; `SMOKE-OPCODES.md` | **unconfirmed**; do not TX live |
-| `C5` / `C0` prefix + `84` or `85` + two 35-bit | OnlineOperate `0x2C`. Flag 0 → `0x85` + XY µm. Absolute Move / Frame / Home. | `WIRE-online.md`; `STATUS.md`; PR 8; PR 9 | `0x85` path **confirmed** live |
-| `0x85` + X µm + Y µm | Absolute work move. `(0,0)` and non-zero XY live-proven. Home `$H` is `0x85` to `(0,0)`. LightBurn Home used `C5`/`C0` + `0x85` `(0,0)`. LightBurn 10 mm jogs and Go to X69 Y42 used the same prefix. Likely Go to Origin: `0x85` to X 0.004 mm, Y 0.002 mm. | `WIRE-online.md`; `STATUS.md`; PR 8; PR 9 | **confirmed** for recorded moves; Origin label stays **likely** |
+| `C5` / `C0` prefix + `84` or `85` + two 35-bit | OnlineOperate `0x2C`. Flag 0 → `0x85` + XY µm. Absolute Move / Frame / Home. | `WIRE-online.md`; `STATUS.md`; PR 8; PR 9; circle Frame capture | `0x85` path **confirmed** live |
+| `0x85` + X µm + Y µm | Absolute work move. `(0,0)` and non-zero XY live-proven. Home `$H` is `0x85` to `(0,0)`. LightBurn Home used `C5`/`C0` + `0x85` `(0,0)`. LightBurn 10 mm jogs and Go to X69 Y42 used the same prefix. Likely Go to Origin: `0x85` to X 0.004 mm, Y 0.002 mm. LightBurn circle Frame used absolute `0x85` moves at 5 mm/s: 64 unique points, radius about 36.311 mm. | `WIRE-online.md`; `STATUS.md`; PR 8; PR 9; circle Frame capture | **confirmed** for recorded moves; Origin label stays **likely** |
 | `0x84` | Named in `0x2C` as the other trailing opcode beside `0x85`. `STATUS.md` records a no-op `0x84` tick that does not claim LCD sync. | `WIRE-online.md`; `STATUS.md` | LCD sync **unconfirmed** |
-| `C5 02` + 35-bit | Setup / feed field on the `0x2C` / `0x2B` prefix. LightBurn Home used value **0**. LightBurn jogs / Go to used `00 00 00 27 08` = **5000** µm/s. | PR 8; PR 9; `WIRE-online.md` | those two values **confirmed** as TX decode |
+| `C5 02` + 35-bit | Setup / feed field on the `0x2C` / `0x2B` prefix. LightBurn Home used value **0**. LightBurn jogs / Go to used `00 00 00 27 08` = **5000** µm/s. Circle Frame decode records 5 mm/s. The Frame burst hex was not in the decode used here. | PR 8; PR 9; `WIRE-online.md`; circle Frame capture | Home / jog speed bytes **confirmed** as TX decode; Frame 5 mm/s noted, burst bytes not listed |
 | `C0` ids `01` / `02` / `08` / `03` | Prefix tags on `0x2C`. LightBurn captures packed **`00 00`**. KizamuBeam ungated `0x85` at speed 100% packs **`7f 7f`**. Home capture does not prove speed 0 versus an unclamped 100% pack. | PR 8; PR 9; `WIRE-online.md` | byte strings **confirmed**; speed meaning **unconfirmed** |
 | `D1 1F 01` | Cmd `0x2D`. Not parsed. | `WIRE-online.md` | **unconfirmed** |
 | `D1 71` / `72` / `73` / `74` | Cmds `0x2E`–`0x31`. Not Axis 原点. UI mapping open. Smoke TX left MPos unchanged. | `WIRE-online.md`; `SMOKE-OPCODES.md` | TX seen; UI meaning **unconfirmed** |
@@ -117,7 +124,7 @@ These are `.out` body bytes, not `TZ_OnlineOperate` commands.
 | `E1 04 D1 00` | Start-tail bytes named | DSP start/cut effect | `STATUS.md` | **unconfirmed** |
 | XOR `0xAA` | Tried in smoke plan | live `SetMainFramWnd(...,1)` path | `SMOKE-OPCODES.md` | **unconfirmed** |
 | other `D4` param ids | Read-only dump of known ids | names beyond Axis A–E / bed | `SMOKE-OPCODES.md` | **unconfirmed** |
-| inbound `0x85` / LightBurn RX | TX of `0x85` recorded | replies on the 2026-12-20 Frida / MSI logs | PR 8; PR 9 | **unconfirmed** |
+| inbound `0x85` / LightBurn RX | TX of `0x85` recorded | replies on the 2026-12-20 Home, command-list, and circle Frame logs | PR 8; PR 9; circle Frame capture | **unconfirmed** |
 | `0x84` LCD refresh | No-op tick noted | LCD sync | `STATUS.md` | **unconfirmed** |
 | Laser 1 err clear | Stall followed `E1 00` / `E1 01` | recovery opcode | `STATUS.md` | **unconfirmed**; do not send recovery opcodes |
 
