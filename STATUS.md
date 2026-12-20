@@ -166,6 +166,8 @@ Preference: drive next safe step; ask only for gantry motion, risky/destructive 
 
 **LightBurn Home TX (2026-12-20 America/Tijuana, Funtimesgetfunner):** KH-7050 / TL-410C, LightBurn **2.0.05**, COM3, 19200 8N1, XOR `0x63`. Frida **TX only** (32 TX, 0 RX). Home burst twice: `C5`/`C0` setup + **`0x85`+(0,0)**. Gantry reached 0/0 after the second burst. C0 payloads in that capture are **`00 00`**; KizamuBeam ungated `0x85` at speed 100% packs **`7f 7f`**. Record both — this capture does **not** prove speed 0 vs an unclamped 100% pack. Post-Home TX: `d1 44 00`, `d1 62`, `d4` position reads, then `d1 43` / `d1 45`. **RX / completion replies not captured.** Note: [`CAPTURE-lb-home-2026-12-20.md`](CAPTURE-lb-home-2026-12-20.md).
 
+**LightBurn command-list TX (2026-12-20 America/Tijuana, Funtimesgetfunner):** MSI decode, XOR `0x63`, **98 TX**, **0 RX**. No new top-level opcode. 10 mm jogs at 5 mm/s were 12 absolute `0x85` moves (`C5` 5000 µm/s), not `D2`. Go to X69 Y42 used `0x85` at 69000 / 42000 µm. Stop TX: `D1 01` plus `CE`. Home twice matched the Home capture. Likely Go to Origin: `0x85` to 0.004 / 0.002 mm. `D1 02` not seen. New unknown TX: `D1 40 00`, `D1 41 00`, `D1 42 00`, `D1 60`, and `D4` ids `0x222` / `0x232` before the last move. **RX not captured.** Note: [`CAPTURE-lb-commands-2026-12-20.md`](CAPTURE-lb-commands-2026-12-20.md).
+
 **`E1 00` and `E1 01` banned (live, 2026-12-13 America/Tijuana, msi COM3):**
 - ~11:16: `E1 01` → `D1 12` **0-byte**; `D1 03` writes failed; probe hung.
 - Second smoke (no `E1 01`): **`E1 00`** also → `D1 12` **0-byte**; **later Connects FAIL**.
