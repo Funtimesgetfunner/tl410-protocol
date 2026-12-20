@@ -15,7 +15,7 @@ Open protocol notes and driver map for **TopWisdom / TZ** laser controllers used
 |---|---|
 | **License** | [GPL-3.0-or-later](LICENSE) — OK to reuse in KizamuBeam under the same terms |
 | **Not in this repo** | Vendor AutoLaser binaries as a product, **Ghidra decompile trees**, and **proxy DLL builds** (scrubbed from history). Protocol facts stay in the markdown. |
-| **Start / Job** | **Disabled** in the driver until non-rect `.out` path encoding is proven. Axis-aligned rect/square exports are extents-only (scaffold reskin). Frame / Range / motion / upload-without-Start remain. Details: [`STATUS.md`](STATUS.md). |
+| **Start / Job** | **Disabled** / store-only. Upload without Start-tail remains. Laser-off map: [`LASER-OFF-OPCODES.md`](LASER-OFF-OPCODES.md). Details: [`STATUS.md`](STATUS.md). |
 | **Driver fork** | [`Funtimesgetfunner/kizamubeam-tl410`](https://github.com/Funtimesgetfunner/kizamubeam-tl410) branch `topwisdom-tl410` · unsigned beta [`v0.1.0-beta.1`](https://github.com/Funtimesgetfunner/kizamubeam-tl410/releases/tag/v0.1.0-beta.1) |
 | **Upstream PR notes** | [`docs/UPSTREAM-PR.md`](docs/UPSTREAM-PR.md) (also mirrored under the driver tree) |
 
@@ -39,6 +39,7 @@ Firmware id in the app: **`topwisdom`**. Each MCU model gets its own profile und
 | **Add / test another MCU** | [`docs/ADDING-A-MODEL.md`](docs/ADDING-A-MODEL.md) → fill `models/<slug>.md` |
 | **See how the driver is layered** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (expandable call chains) |
 | **Operate the TL-410C panel** | [`PANEL-GUIDE.md`](PANEL-GUIDE.md) · [`PANEL-MENU.md`](PANEL-MENU.md) |
+| **Laser-off opcode map** | [`LASER-OFF-OPCODES.md`](LASER-OFF-OPCODES.md) — connect, status, jog, move, frame, stop; Start store-only / off |
 | **Opcode catalog** | [`OPCODES.md`](OPCODES.md) — known opcodes and bytes whose meaning is still unknown |
 | **Read opcodes / `.out` format** | [`WIRE-online.md`](WIRE-online.md) · [`FORMAT-out.md`](FORMAT-out.md) |
 | **LightBurn Home capture (2026-12-20)** | [`CAPTURE-lb-home-2026-12-20.md`](CAPTURE-lb-home-2026-12-20.md) — `C5`/`C0` + `0x85`+(0,0); RX not captured |

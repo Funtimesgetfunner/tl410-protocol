@@ -22,6 +22,8 @@ See [docs/UPSTREAM-PR.md](docs/UPSTREAM-PR.md). Fork branch: `topwisdom-tl410` o
 
 ## Laser-off opcode smoke
 
+Map: [`LASER-OFF-OPCODES.md`](LASER-OFF-OPCODES.md) (connect, status, jog, move, frame, stop). Start stays store-only / off.
+
 `tw-probe` bin `smoke_opcodes` on **msi COM3** — [`SMOKE-OPCODES.md`](SMOKE-OPCODES.md). No tube, no `0x2B` / D2 `0x03`.
 
 ## Samples that unblock path RE

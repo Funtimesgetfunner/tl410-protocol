@@ -22,7 +22,7 @@ SVG on disk: **red** circle `#ff0000` (r≈36.306 mm) + **green** triangle `#00f
 
 Extents (±`e3 01`): **72.612 × 128.791 mm** = SVG circle diameter + stacked triangle height.
 
-Path packing (CONFIRMED vs this file): `0xa1` = 5-byte 14-bit XY (`0x81 | 0x20`). Circle ≈ 192 `0xa1` after one absolute `0x80`. Triangle layer uses `0x81`/`0xa2` then a long `0x80`/`0xa0` run (likely fill). Flag `0x20` meaning still INFERENCE.
+Path packing (CONFIRMED vs this file): `0xa1` = 5-byte 14-bit XY (`0x81 | 0x20`). Circle ≈ 192 `0xa1` after one absolute `0x80`. Going forward, KB Save/upload circles stay **192** chords. Triangle layer uses `0x81`/`0xa2` then a long `0x80`/`0xa0` run (likely fill). Flag `0x20` meaning still INFERENCE.
 
 ## Tzoutput-v2 (third orange layer)
 
@@ -53,7 +53,7 @@ Start is still bbox-reskin — **do not Start**.
 
 Vs `Tzoutput.out`: extents **PASS**; layer A **192×a1 PASS**; layer B **81/a2 PASS**;
 `c5` 100000/300000 **PASS**; hatch `a0` density **GAP** (expected). Start **gated**.
-Contour IRL: smoother but still stairs — **good-enough**, no further densify.
+Contour IRL: smoother but still stairs — **good-enough**, no further densify. Going forward, Contour densify is **2.0 mm**. Circles stay **192** chords.
 
 ## Panel LCD layout (locked 2026-12-13 ~14:40 America/Tijuana)
 

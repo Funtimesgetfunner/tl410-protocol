@@ -2,6 +2,8 @@
 
 Source: SendData.dll RE (`TZ_OnlineOperate` / builders / `GetMsgAnswer`). Vendor decompile is **not published** in this repo. Write-up from that RE session (Grok 4.7 xhigh), 2026-12-12 America/Tijuana.
 
+Laser-off subset (connect, status, jog, move, frame, stop; Start store-only / off): [`LASER-OFF-OPCODES.md`](LASER-OFF-OPCODES.md).
+
 ## Headline
 
 - Move = command id **7** (`80`/`81`/`82`/`83`); packing = same 7-bit digits as job file; **no ×1000 inside this function**.

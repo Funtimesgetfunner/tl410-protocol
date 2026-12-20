@@ -1,6 +1,6 @@
 # Laser-off opcode smoke (`smoke_opcodes`)
 
-**Tube off / no chiller.** Do not run Pulse, Range Laser On=Yes, powered Start, or a `.out` with non-zero `c0`/PWM. Those DSP effects are **assumed OK from AutoLaser RE, untested**.
+**Tube off / no chiller.** Do not run Pulse, Range Laser On=Yes, powered Start, or a `.out` with non-zero `c0`/PWM. Those DSP effects are **assumed OK from AutoLaser RE, untested**. Opcode map: [`LASER-OFF-OPCODES.md`](LASER-OFF-OPCODES.md).
 
 **Never smoked here:** `机器原点` (`0x2B` / D2 channel `0x03`). **All `E1` subtypes banned live** (`00`/`01`/`03`/`04`/`08`/`09`/`0F`). `E1 00` and `E1 01` (2026-12-13) made `D1 12` 0-byte; `E1 00` then Connect FAIL; `E1 01` LCD **`Laser 1 err`**. Do **not** send extra opcodes to clear. Suite **exits** if `D1 12` dies after a probe.
 
